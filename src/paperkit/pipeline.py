@@ -16,6 +16,7 @@ from paperkit.config import ProjectConfig, load_yaml
 from paperkit.publication import (
     render_bibliography,
     render_claim_table,
+    render_controls,
     render_pandora_study_table,
     render_project_metadata,
     render_source_table,
@@ -322,6 +323,9 @@ def build(root: Path, output_dir: Path | None = None) -> Path:
         )
         (staging / "tables" / "ucp_cost_sensitivity.tex").write_text(
             render_ucp_cost_sensitivity_table(results), encoding="utf-8"
+        )
+        (staging / "tables" / "controls.tex").write_text(
+            render_controls(results), encoding="utf-8"
         )
         (staging / "tables" / "source_context.tex").write_text(
             render_source_table(results), encoding="utf-8"

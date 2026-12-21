@@ -86,7 +86,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full validation workflow.
 
 ## Evidence
 
-The useful result is narrow: **inspection cost changes which policy wins**.
+**The comparison policy and the unit of cost both matter.**
+
+- In an exploratory UCP replay, calibration selected a two-seller cap in each
+  scenario. Each paired interval for adaptive minus fixed normalized loss
+  includes zero. The comparison does not establish equivalence.
+- At the lowest declared workload, adaptive search has lower normalized cost
+  but higher mean dollar cost than exhaustive search. Both include modeled fees.
+  See the [paired controls](paper/generated/controls.tex) and
+  [method](paper/sections/03_model.tex) (`UCP-DEPTH-CONTROL-001`).
+
+The following comparisons use total cost divided by the deck median price.
 
 - In the held-out UCP replay, adaptive stopping beats costed search-all across all
 	three declared real-dollar scenarios over 1,381 SKU clusters

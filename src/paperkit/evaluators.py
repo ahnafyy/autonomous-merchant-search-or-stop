@@ -308,3 +308,31 @@ def evaluate_ucp_panel_quality(results: dict[str, Any], claim: Claim) -> ClaimEv
             "common-mode retrieval discontinuities from offer outcomes."
         ),
     )
+
+def evaluate_fixed_depth(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:
+    replay = results["ucp_direct_panels"].get("pandora_replay", {})
+    rows = replay.get("controls", [])
+    costs = replay.get("cost_results", [])
+    matches = len(rows) == len(costs) == 3 and all(
+        row["scenario"] == cost["cost_scenario"]
+        and row["clusters"] == replay["held_out_product_count"]
+        and row["fixed_k"] == 2
+        and row["arms"]["fixed"]["delta"] > 0
+        and row["arms"]["fixed"]["ci"][0] <= 0 <= row["arms"]["fixed"]["ci"][1]
+        for row, cost in zip(rows, costs, strict=True)
+    )
+    reversal = bool(rows) and (
+        rows[0]["arms"]["search_all"]["delta"] < 0
+        and rows[0]["arms"]["adaptive"]["usd"] > rows[0]["arms"]["search_all"]["usd"]
+    )
+    dollar_pattern = len(rows) == 3 and (
+        rows[0]["arms"]["fixed"]["usd_ci"][1] < 0
+        and rows[1]["arms"]["fixed"]["usd_ci"][0] <= 0 <= rows[1]["arms"]["fixed"]["usd_ci"][1]
+        and rows[2]["arms"]["fixed"]["usd_ci"][0] > 0
+    )
+    return ClaimEvaluation(
+        passed=matches and reversal and dollar_pattern,
+        observed=matches and reversal and dollar_pattern,
+        expected=True,
+        detail="Check tuned depth, paired intervals and first-scenario USD sign reversal.",
+    )

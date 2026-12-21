@@ -3,21 +3,23 @@
   "claims": [
     "UCP-PANDORA-REPLAY-001",
     "UCP-MARKET-RATE-SENSITIVITY-001",
-    "PANDORA-ADVANTAGE-001"
+    "PANDORA-ADVANTAGE-001",
+    "UCP-DEPTH-CONTROL-001"
   ],
   "files": {
-    "claim-results.json": "70f35015b4ea7f583460aebf7fb44a724a18145e6e03eb00806d64b4380d2244",
+    "claim-results.json": "984db7fbdf904273bf8487d35327a01626f655d3f34f73c1dc187febd72a7051",
     "conformance/closed-form.json": "e74707bef1d61443e8f023eecccb5429f2c87f5054a9f9d5cf8876560db8d670",
     "conformance/merchant-search.json": "45df9253be3382e2fd79a666ab717d17aa68c7e21c8c908cd9a051990a4e68a7",
     "data/summary.csv": "bdaf4a9985d8e610ac380457e467e52b5a2bdba5536014109f965febdd0387d6",
-    "results.json": "eb3d8a3115c04aa1eac16b4ada45cf3de6b5ff028ac1934adb582c6691656f3a",
-    "site-data.json": "32388c0df7dc2a78c477f602dc7a27d9acae1d31760ee1388be7a39c832ccaa8",
-    "tables/claim_status.tex": "6fd831d2e5de52417808736d5da67d6f383a7f39ea602d3e615c190ef54b8f70",
+    "results.json": "522832a64bd45e5210a371cd3f896a9462546b91c7719ce693ebe6e409758998",
+    "site-data.json": "91f585e4cc88735c0408683e8c912dcb740b23a1f60421061cadefc9465ce740",
+    "tables/claim_status.tex": "649270641d8ed8de3186e6a94799b96bc2692daf62249c22cebb964fd8608fd2",
+    "tables/controls.tex": "efb25546b4dc8c5dc1fd04082000008078085cb68f9fc7b2717bc992af64d885",
     "tables/pandora_study.tex": "ad00d5e65e556c07df88aa168289f3dba233bf1f54979515982ebe3c0ee1f430",
-    "tables/project_metadata.tex": "173f9a6acd75efab2e9b022ac6d06b078f87a77b40982acefa8a03a25ff4ec48",
+    "tables/project_metadata.tex": "76ef042b5b36c25385f669567d12b215f06b8ad11c92f7928fc39b7cab5c08c0",
     "tables/references.bib": "986366bf5f8496263da317d2d62724690081f71ac15be82ffc2eb3d9a81899f7",
     "tables/result_macros.tex": "c29e8ea6f06d4f1c80606050c50451710d6365eea7cb0b516f1d2f61f0fb8875",
-    "tables/source_context.tex": "cd1cddb39e4817a82522070cda58e4ad6b20498418967e15ccc6e41a80a04e44",
+    "tables/source_context.tex": "f5a9365b28a227753303c6125dd655edd7e1b1d59ceac8f3d041a7aaf3b07160",
     "tables/ucp_cost_sensitivity.tex": "ed06949d112125afb52d2dafaa9994077cfb8589754a6fc9c0bbd2b8854148c5",
     "tables/ucp_pandora_study.tex": "0f944a5744ec92eeb94d03a9103f8334875617a4691074d1562c2a576a80ea1f"
   },

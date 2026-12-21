@@ -1,27 +1,14 @@
 \section{Implications for Shopping Agents}
 \label{sec:implications}
 
-The practical rule is simple: search again only when its expected saving exceeds its
-cost. An agent should estimate that value from the price spread it sees, the sellers
-still reachable, and the resources another inspection consumes. If it can return to
-an earlier offer at the observed price, retain the best card in state; if it must
-revalidate or faces expiry risk, price that transition as part of the next search.
+A team deciding how much search to buy can use a calibrated fixed depth as
+a reference policy. The cap can be implemented with a counter. A learned
+rule also needs a training sample, state tracking and monitoring for shifts
+in prices. Its deployment case depends on the incremental gain over that cap.
 
-An aggregator lowers search cost inside its observed product--seller graph. That is
-precisely where a decision rule can recognize that another reveal is cheap enough to
-earn its keep. A direct merchant lookup, a different aggregator, or a revalidation
-call is a higher-cost expansion step. Agents should use the same calculation to
-decide whether to take it, rather than applying one fixed search depth everywhere.
-
-Our held-out result adds an operational guardrail: adaptive search can beat search-all
-when inspection cost is material because it stops before low-value remaining reveals.
-Retain a best offer, keep calibration separate from evaluation, and include inspection
-cost in total acquisition cost. At near-zero cost, search-all is not reliably worse;
-at exactly zero cost it is reliably better. As the cost rises, adaptation earns its
-complexity by stopping selectively.
-
-For agent hosts, the release also provides the \texttt{agent-shopping-search-or-stop}
- procedure through Skills.sh. The procedure directs an agent to invoke the versioned
- decision runtime with same-product calibration and declared permits; it does not
- dispatch merchant calls, validate checkout terms, or authorize a purchase. This is an
- implementation aid, not additional evidence for the replayed empirical comparison.
+Choose the objective before fitting a policy. If the goal is dollars saved
+per purchase, calibrate and evaluate in dollars. If the goal is to give
+comparable importance to proportional costs across price ranges, a normalized
+loss may be appropriate. In either case, the cost of a reveal should reflect
+the intended deployment. The observed replay measures neither a customer's
+willingness to wait nor a merchant's ability to honor a retained price.

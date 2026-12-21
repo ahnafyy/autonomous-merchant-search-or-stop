@@ -5,18 +5,17 @@ project:
   subtitle: "When is one more merchant inspection worth its cost?"
   slug: "autonomous-merchant-search-or-stop"
   abstract: >-
-    A shopping agent should search again only when the expected saving can repay the
-    cost of another inspection. We turn that intuition into a costly-search decision
-    rule with a retained incumbent offer, seller-specific price evidence, and a
-    product-level held-out evaluation. Shopify Global Catalog seller decks provide
-    competing offers inside an observed product graph, while UCP direct-merchant
-    panels characterize the wider search surface an agent may expand into. Together,
-    they make the value and cost of another search measurable rather than heuristic.
-    Adaptive stopping is compared with costed search-all on held-out product and SKU
-    clusters. On the UCP panel it reliably lowers total cost at every declared
-    real-dollar workload, while a sensitivity analysis finds search-all favorable at
-    zero cost and no reliable separation at two small positive costs. This shows why
-    material search cost makes selective stopping valuable.
+    How many sellers should a shopping agent inspect if it can keep its best offer?
+    We fit a stopping rule on past seller decks and replay it on disjoint products.
+    Across three modeled workloads on a UCP catalog panel, the rule lowers mean
+    price plus inspection cost relative to exhaustive search when each outcome
+    is scaled by its deck median. At the lowest of these costs the ranking reverses
+    in mean dollars. In an exploratory comparison, calibration selects a fixed
+    depth of two in all three workloads. Each paired interval for the normalized
+    difference between adaptive and fixed search includes zero. A smaller Shopify
+    replay uses a revised product match and is exploratory. The data support
+    limiting costly inspections, while the incremental value of conditioning on
+    observed prices remains unresolved.
   keywords:
     - "autonomous shopping"
     - "online search"
@@ -43,10 +42,8 @@ release:
     release_label: "v0.1"
     status: "prepared"
     scope: >-
-      Held-out recall-aware costly-search studies compare adaptive stopping with
-      costed search-all on frozen Shopify and UCP panels. Material declared inspection
-      costs favor selective stopping; zero cost favors search-all and two small positive
-      costs do not reliably separate arms.
+      Normalized UCP replay favors adaptive over exhaustive search under the
+      three modeled workloads. The comparison with tuned fixed depth is inconclusive.
 packages:
   python:
     distribution: "agentic-shopping-search-or-stop"

@@ -3,7 +3,7 @@ claims:
   - id: "UCP-PANDORA-REPLAY-001"
     statement: >-
       Across every registered inspection-cost scenario, adaptive recalled search
-      reliably improves held-out total cost over costed search-all on the frozen
+      reliably improves held-out normalized total cost over costed search-all on the frozen
       September 2026 direct-merchant UCP panel series.
     status: "numerical"
     scope: >-
@@ -28,7 +28,7 @@ claims:
   - id: "UCP-MARKET-RATE-SENSITIVITY-001"
     statement: >-
       In the frozen September 2026 UCP recall-aware panel replay, adaptive search
-      reliably improves held-out total cost at the current catalog-expansion market
+      reliably improves held-out normalized total cost at the current catalog-expansion market
       rate and at ten times that workload. Search-all reliably improves at zero cost,
       while one-hundredth and one-tenth of the workload are inconclusive.
     status: "numerical"
@@ -54,7 +54,7 @@ claims:
     statement: >-
       In an exploratory frozen Shopify seller-deck replay built with a post-collection
       title-identity revision, adaptive recalled search reliably improves held-out
-      total cost over costed search-all in the registered long-horizon scenario, but
+      normalized total cost over costed search-all in the registered long-horizon scenario, but
       not in the two lower-cost scenarios.
     status: "numerical"
     scope: >-
@@ -74,3 +74,22 @@ claims:
       - "Seller-order permutations are repeated replays, not independent products."
       - "Only the complete 39-query prefix of 48 registered deep queries is analyzed."
       - "Inspection costs use declared provider rate cards and workloads, not observed Shopify billing."
+
+  - id: "UCP-DEPTH-CONTROL-001"
+    statement: >-
+      Calibration selects two reveals in each scenario. All three paired normalized
+      intervals against that rule contain zero. In catalog expansion the adaptive
+      mean is lower than exhaustive search in normalized units and higher in USD.
+      Against fixed depth, dollar intervals favor adaptive at low cost, cross zero
+      at the middle cost and favor fixed at high cost.
+    status: "numerical"
+    scope: "Exploratory comparisons on the existing UCP split, equally weighted by SKU."
+    evaluator: "paperkit.evaluators:evaluate_fixed_depth"
+    evidence:
+      - "research/hidden-card-analysis.json"
+      - "packages/python/src/autonomous_shopping_optimizer/controls.py"
+    manuscript_labels: ["sec:results"]
+    site_visible: true
+    limitations:
+      - "Post hoc comparison. Intervals spanning zero do not demonstrate equivalence."
+      - "Scenario costs are modeled. USD means do not measure checkout spend."

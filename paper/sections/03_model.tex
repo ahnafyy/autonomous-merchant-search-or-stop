@@ -28,21 +28,44 @@ reservation price $z_i$ satisfies
   \label{eq:pandora-reservation}
 \end{equation}
 
-The comparison policy opens another card only when its estimated improvement over
-$p^\star$ exceeds its cost; the dynamic policy uses calibration decks to estimate
-the same search-or-stop decision. This follows the reservation-value structure of
-costly inspection, rather than irreversible selection rules
-~\citep{weitzman1979optimal,boodaghians2020pandora}.
+This equation motivates the comparison of marginal benefit and cost
+\citep{weitzman1979optimal,boodaghians2020pandora}. The replay fixes the
+seller order and learns when to stop. It does not optimize seller selection.
 
-\subsection{Replay protocol}
+\subsection{Calibration and evaluation}
+For deck $d$ with median price $m_d$, best price $p_t^\star$ after $t$ reveals,
+and scenario cost $c$ per reveal, the two losses are
+\[
+  L_{dt}=(p_t^\star+tc)/m_d,\qquad D_{dt}=p_t^\star+tc .
+\]
+Prices and fees in $D$ are in dollars. The first reveal also incurs a fee.
+The full median enters training losses and retrospective scoring only.
+An agent never sees it at decision time. Normalization gives a dollar of cost
+more weight on inexpensive decks.
 
-The product-level split prevents a policy from calibrating on the seller prices of a
-held-out title. The reported online control, search-all, reveals every card and pays
-every inspection cost. Adaptive stopping sees the same replay order and can stop after
-any reveal; it retains the cheapest card observed so far. Held-out cards are never
-used by either policy until the replay reveals them.
+We assign 60\% of shuffled SKUs to calibration and keep all dates of a SKU
+together. Each deck has 32 seeded seller orders and a horizon equal to the
+smaller of 14 and its seller count. The state records reveal count, remaining
+sellers, remaining reveal budget and the ratio of best to first price rounded
+down to a multiple of 0.05. Working backward, we average stopping loss within
+each calibration state. Continuation value is the average fitted loss of the
+next states reached from it. We retain the smaller value, continuing only
+on strict improvement. Unseen states and terminal states stop. This grouped
+approximation need not yield the optimal policy for an individual product.
 
-The model is intentionally narrower than commerce. It assumes retained catalog
-offers can be purchased at their observed price and omits shipping, tax, stock
-changes, checkout, and revalidation. Those are state transitions for a future model,
-not evidence supplied by the present data.
+\paragraph{Exploratory controls.}
+Using only calibration SKUs, we minimize mean normalized loss separately for
+each workload over fixed depths 1 through 14, capped at the deck horizon.
+A second rule stops when the best price is at most 70, 80, 85, 90, 95, 97.5
+or 100\% of the first price, selecting the threshold by the same criterion.
+Ties favor earlier stopping. Additional controls take the first quote, draw
+a uniform depth from the feasible range, or exhaust the horizon. A hindsight
+oracle minimizes price plus fees over feasible prefixes of the same order.
+Only this lower bound sees future prices.
+
+\paragraph{Uncertainty.}
+For each policy difference we average permutations and dates within SKU,
+then weight SKUs equally. We resample whole paired SKUs 2,000 times and
+report pointwise percentile intervals. The extra controls were added after
+the exhaustive comparison was known. Their intervals are exploratory,
+conditional on the fitted policies, with no multiple-comparison adjustment.

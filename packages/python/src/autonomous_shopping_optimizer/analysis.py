@@ -455,7 +455,9 @@ def _ucp_pandora_replay(data_dir: Path, config_path: Path) -> dict[str, object]:
             "product_deck_count": len({deck.product_id for deck in decks}),
             "deck_counts_by_date": deck_counts,
         }
-    study = run_hidden_card_study(decks, config, splitter=split_panel_decks)
+    study = run_hidden_card_study(
+        decks, config, splitter=split_panel_decks, include_controls=True
+    )
     return {
         "status": "analyzed_frozen_panel_series",
         "observation_dates": observation_dates,
@@ -463,6 +465,7 @@ def _ucp_pandora_replay(data_dir: Path, config_path: Path) -> dict[str, object]:
         "repeated_date_deck_count": len(decks),
         "deck_counts_by_date": deck_counts,
         **study,
+        "independent_unit": "sku",
     }
 
 
@@ -510,6 +513,7 @@ def _ucp_cost_sensitivity(data_dir: Path, config_path: Path) -> dict[str, object
             "the dated provider-rate card and workload composition fixed."
         ),
         **study,
+        "independent_unit": "sku",
     }
 
 

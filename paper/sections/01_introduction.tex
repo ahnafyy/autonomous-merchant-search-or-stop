@@ -1,44 +1,26 @@
 \section{Introduction}
 \label{sec:introduction}
 
-A shopping agent faces a simple operational question after every useful result: buy
-now, or pay to search once more? Another merchant inspection can lower the eventual
-price, but it consumes time, calls, money, and user attention. The paper is about
-whether that next search action is worth its cost.
+Suppose an agent can inspect three sellers and return to its best quote.
+Skipping the last seller saves an inspection fee. Does the agent need to see
+the first two prices to decide whether to skip it? A fixed cap might capture
+much of the saving. Comparing only with exhaustive search leaves that question open.
 
-We answer that question with a mathematical decision rule and two complementary
-datasets. Contemporaneous seller decks from a frozen Shopify Global Catalog collection
-provide competing offers inside an observed product graph, allowing a held-out
-comparison of adaptive stopping and costed search-all. A UCP direct-merchant panel series
-measures the broader catalog surface an agent may choose to search beyond that graph.
-The implementation retains the best observed seller card; this state detail isolates
-the marginal value of another inspection. Together, the sources turn ``keep looking''
-from a heuristic into a measurable economic action. They are analyzed separately
-because they answer different parts of the same decision.
+We separate two decisions. First, does limiting search improve on inspecting
+every seller? Second, does a stopping rule conditioned on the observed price
+history improve on a depth chosen before the first reveal? We evaluate the
+first question on two frozen sources and add an exploratory comparison for
+the second on the larger UCP panel. Both comparisons use the same seller orders
+within each replay. We also ask whether rankings survive a change from costs
+relative to the typical price of a product to costs in dollars.
 
-\paragraph{Benchmark construction and safeguards.}
-The frozen Shopify collection is transformed into replayable single-currency seller
-decks under the benchmark rules; this construction is not an estimate of all retail
-sellers. The UCP lifecycle-quality procedure records and excludes common-mode
-retrieval discontinuities instead of reclassifying them as offer disappearance.
-
-\paragraph{Registered policy results.}
-The UCP panel favors adaptive stopping over costed search-all in every registered
-real-dollar scenario; the smaller Shopify replay favors it at the long-horizon cost
-and is inconclusive at the two lower costs.
+\paragraph{Contribution.}
+We connect a free-recall stopping model to a reproducible catalog replay,
+with calibration separated by product, repeated dates clustered by SKU, and
+explicit inspection workloads. The empirical contribution is a boundary on
+what the comparison establishes. Adaptive stopping beats exhaustive search
+in normalized cost under the three declared workloads. The data leave its
+advantage over a calibrated fixed depth unresolved. The distinction matters
+for an agent designer deciding whether to maintain a learned policy.
 % Claim UCP-PANDORA-REPLAY-001.
-% Claim PANDORA-ADVANTAGE-001.
-
-\paragraph{Why two sources matter.}
-The sources expose the two levers an agent must price. Shopify shows the value of
-looking among competing sellers already visible for a product. UCP shows that reaching
-outside an observed graph is itself an inspection problem, with collection and
-validation cost. The same mathematics governs both: continue only when the expected
-improvement exceeds the next search cost. This makes the rule useful to an agent that
-searches inside an aggregator, expands beyond it, or does both in sequence.
-
-\paragraph{Scope.}
-Every numerical value is generated from collected data and configured analysis.
-The study asks whether adaptive stopping earns its complexity by avoiding inspections
-that cost more than their expected saving. Section~\ref{sec:limitations} states the
-boundaries of that conclusion.
+% Claim UCP-DEPTH-CONTROL-001.

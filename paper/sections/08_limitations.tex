@@ -14,8 +14,7 @@ their lifecycle analysis is deliberately limited to observability quality. Shopi
 Global Catalog coverage is not universal; an aggregator's visible graph is not the
 set of all sellers a shopper could reach.
 
-Inspection costs are a declared basis-point sensitivity grid, not measured billing or
-user time. Seller prices within a product can be correlated, and random replay order
-is a counterfactual ordering device rather than a record of user traffic. These are
-reasons to preregister a larger collection, not reasons to reinterpret an inconclusive
-interval as evidence of equivalence.
+Inspection costs are modeled from declared workloads and rate cards. Actual billing and user time were not observed. Seller prices within a product can be correlated, and random replay order
+is a counterfactual ordering device rather than a record of user traffic. A split by SKU measures transfer to other products within the observed period.
+It leaves transfer to future dates and dependence across SKUs sharing sellers
+unresolved. A prospective evaluation should freeze the controls before collection.
