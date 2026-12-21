@@ -12,6 +12,36 @@ Raw live responses may be retained only when endpoint terms permit it. Generated
 research artifacts should identify an immutable input snapshot by ID and hash rather
 than copying restricted payloads.
 
+## Replay inputs
+
+The [analysis configuration](../../research/hidden-card-analysis.json) identifies
+the ten replay dates. The broader lifecycle series tracks availability. Historical
+probe counts depend on manifest coverage and fallback domain counts. They do not
+enter the stopping-policy estimates.
+
+<!-- ucp-results:start -->
+## What the replay found
+
+On 1,381 held-out UCP SKUs, the learned policy beat
+exhaustive search on normalized cost across all three modeled workloads.
+Calibration chose a two-seller cap each time. Every paired 95% interval
+for the normalized difference against that cap included zero.
+
+| Fee per inspection | Adaptive | Fixed cap | Search all |
+| ---: | ---: | ---: | ---: |
+| $2.52 | $406.94 | $409.04 | $401.55 |
+| $10.21 | $424.78 | $424.42 | $426.81 |
+| $25.55 | $460.61 | $455.11 | $477.24 |
+
+The table shows mean modeled dollars per SKU, including inspection fees.
+Normalized cost divides each total by its deck median before averaging.
+At the lowest fee, exhaustive search costs less in dollars. The fixed-cap
+comparison is exploratory. The intervals leave the advantage of adapting
+to observed prices unresolved.
+
+[Methods and paired intervals](https://ahnafyy.github.io/autonomous-merchant-search-or-stop/paper/#results)
+<!-- ucp-results:end -->
+
 ## Candidate files
 
 `candidates-2026-04-02.json` was produced by `scripts/build_ucp_inventory.py` from a

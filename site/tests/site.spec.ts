@@ -23,8 +23,12 @@ test("renders the research and package homepage with a working decision tool", a
 
   const interactiveDecision = page.locator("[data-recalled-workbench]");
   await expect(interactiveDecision.getByText("Search again", { exact: true })).toBeVisible();
+  await expect(interactiveDecision.locator("[data-api-cost]")).toHaveText("$0.25");
+  await interactiveDecision.getByLabel("Sellers already checked").fill("2");
+  await expect(interactiveDecision.locator("[data-depth]")).toContainText("stop searching");
+  await expect(interactiveDecision.locator("[data-recalled-action]")).toHaveText("Search again");
   await interactiveDecision.getByLabel("Tool/API spend").fill("10.00");
-  await expect(interactiveDecision.getByText("Buy now", { exact: true })).toBeVisible();
+  await expect(interactiveDecision.getByText("Stop searching", { exact: true })).toBeVisible();
 
   const fontFamily = await page.locator("body").evaluate((element) => getComputedStyle(element).fontFamily);
   expect(fontFamily).toContain("Instrument Sans");
@@ -44,6 +48,13 @@ test("keeps research claims on the paper route", async ({ page }, testInfo) => {
   });
 
   await page.goto("/paper/");
+  const comparison = page.locator("[data-comparison]");
+  await expect(comparison).toContainText("Learned policy: SEARCH. Fixed cap (2 sellers): STOP.");
+  await page.locator("[data-policy-replay] select").selectOption("long_horizon_research_5m");
+  await expect(comparison).toContainText("Learned policy: STOP.");
+  await expect(page.getByText("UCP-DEPTH-CONTROL-001", { exact: true })).toBeVisible();
+  await expect(page.locator("[data-controls] tbody tr")).toHaveCount(3);
+  await expect(page.locator("[data-controls] tbody tr").first()).toContainText("2 sellers");
 
   await expect(page.locator("#paper-title")).toHaveText("When Should a Shopping Agent Stop Searching?");
   await expect(page.getByRole("navigation", { name: "Paper navigation" }).getByRole("link", { name: "Overview", exact: true })).toBeVisible();

@@ -8,6 +8,14 @@ description: "Use when an AI shopping agent must decide whether to inspect anoth
 Use this procedure after a host has revealed one or more offers for the same
 product and can return to its best retained offer.
 
+The decision tool below checks one additional inspection. To reproduce the
+paper, use the separate `ucp_replay_action` or `ucpReplayAction` with its frozen
+workload, seller count, inspection count, first price, best revealed price and
+permission flag. For a separate fixed-depth comparison, use
+`fixed_depth_action` or `fixedDepthAction` with an explicit cap and a host-verified
+permit flag. Never let a comparison override a denied permit. The exploratory
+two-seller result does not establish an optimal default for another workload.
+
 ## Required Host Inputs
 
 Before making a decision, obtain:
