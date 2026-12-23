@@ -1,27 +1,57 @@
-\section{Checks and Boundaries}
+\section{How Much Depends on Product Matching?}
 \label{sec:robustness}
 
-The replay harness has several checks that prevent easy but misleading comparisons.
-Decks have one currency; seller and company identifiers must be unique within a deck;
-seller-order permutations are deterministic from the registered seed; and adaptive
-policy fitting is separated from evaluation by product. Search-all and adaptive
-stopping receive the same replay order and full deck horizon.
+\paragraph{Identity audit.}
+We joined the held-out daily records to the September 2 reference catalog by
+domain and merchant code. A group receives a flag if at least one pair of
+co-observed merchants has unambiguous, nonempty reference titles with no
+alphanumeric words in common after lowercasing and tokenization. This flags
+\FlagCount{} groups. Different wording can describe the same item, and
+different products can share words. The flag is a diagnostic, not an estimate
+of the false-match rate.
 
-The free-recall edge case is also tested directly: with zero inspection cost, opening
-every feasible card is weakly optimal. This is a model check, not an empirical claim
-about a merchant's checkout system. The inspection-cost scenarios in
-Table~\ref{tab:pandora-study} and the market-rate multiplier check in
-Table~\ref{tab:ucp-cost-sensitivity} express a deployment tradeoff. The multiplier
-check changes the complete declared cost, not token, API, or time fields separately;
-it therefore distinguishes a cost-level conclusion from an arbitrary workload change.
+A stricter screen requires one unambiguous title per domain and identical
+normalized titles across all observed merchants. It removes generic items
+such as gift cards, protection, warranties and donations. We keep the
+original product split and seller orders in each screen. We do not retrain
+a learned rule on the screened cohorts.
 
-We check transitions among comparable UCP domains and flag simultaneous losses. The excluded discontinuity is retained in provenance rather
-than silently removed. Repeated daily decks are clustered by SKU before the split and
-bootstrap, protecting against date-level pseudo-replication. This protects the
-interpretation of the panel, but does not turn catalog observations into a
-price-persistence or checkout experiment.
+\begin{table}[htbp]
+\centering
+\small
+\IdentityTable
+\caption{Fee in dollars per inspection at which a two-seller cap and
+exhaustion have equal mean dollar cost. The last column integrates over
+every first pair instead of sampling orders.}
+\label{tab:identity}
+\end{table}
+% Claim UCP-IDENTITY-AUDIT-001.
 
-The strongest remaining falsification is prospective: fix the identity rule,
-collection window, cost model, and advantage criterion before collecting additional
-seller decks. A result that changes under that exercise should stand beside this
-study as a separate registered result, not be silently pooled with it.
+Table~\ref{tab:identity} applies Proposition~\ref{prop:boundary} with $k=2$.
+Each interval recomputes the ratio in 2,000 whole-group bootstrap samples.
+The intervals condition on a post hoc screen. The same combination of
+merchant domains accounts for \CommonSellers{} groups in the strict sample.
+Neither the change in product mix nor dependence between products sharing
+merchants is removed by resampling codes. The nonmonotonic movement in the
+fee is a reason to withhold a deployment threshold. Even identical titles
+cannot recover variant prices missing from the original data.
+
+\paragraph{Live feasibility checks.}
+In a separate December 2026 pilot, \TitleQueries{} title queries yielded
+\TitleRows{} variant records. None carried a separate barcode recognized
+by our parser. We then queried publisher-listed identifiers for
+\EditionCount{} editions. Across \EditionQueries{} requests, \EditionRows{}
+variants were returned. Of \CandidateCount{} candidates passing the title,
+identifier, availability and price screen, only \BindingCount{} explicitly
+confirmed the expected binding in the captured option or title fields.
+A missing binding leaves the edition unresolved. No pilot record enters a
+policy evaluation.
+% Claim UCP-PILOT-001.
+
+Median elapsed search request times were \TitleLatency{} and
+\EditionLatency{} milliseconds, respectively. They exclude discovery,
+deliberate pacing and any agent reasoning. Differences between pilots
+confound query selection, merchant coverage and timing. A catalog call can
+return several prices. Dividing request latency by the number of prices
+would not identify the cost of a marginal inspection. The pilots contain
+no billing observations.

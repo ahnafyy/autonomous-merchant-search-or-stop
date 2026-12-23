@@ -336,3 +336,34 @@ def evaluate_fixed_depth(results: dict[str, Any], claim: Claim) -> ClaimEvaluati
         expected=True,
         detail="Check tuned depth, paired intervals and first-scenario USD sign reversal.",
     )
+
+
+def evaluate_identity_audit(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:
+    """Reconcile legacy means, without requiring a particular sensitivity direction."""
+    audit = results["identity_audit"]
+    base = audit["screens"]["all"]
+    replay = results["ucp_direct_panels"]["pandora_replay"]
+    controls = replay["controls"]
+    errors = []
+    for scenario, c in zip(replay["cost_results"], controls, strict=True):
+        fee = scenario["inspection_cost_usd"]
+        if c["fixed_k"] != 2 or c["scenario"] != scenario["cost_scenario"]:
+            raise ValueError("control differs from two-inspection audit")
+        errors.extend([
+            abs(c["arms"]["fixed"]["usd"] - base["raw_two"] - 2 * fee),
+            abs(c["arms"]["search_all"]["usd"] - base["raw_all"] - (2+base["extra"]) * fee),
+        ])
+    error = max(errors)
+    passed = (base["n"] == replay["held_out_product_count"]
+              and audit["flagged"] + audit["screens"]["no_disjoint"]["n"] == base["n"]
+              and error <= claim.tolerance)
+    return ClaimEvaluation(passed, error, claim.tolerance,
+                           "Largest dollar error across reconstructed fixed and full means.")
+
+
+def evaluate_catalog_pilots(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:
+    data = results["identity_audit"]
+    a, b = data["title_pilot"], data["edition_pilot"]
+    ok = (a["success"] == a["calls"] and b["success"] == b["calls"]
+          and b["with_binding"] <= sum(b["counts"].values()) <= b["variants"])
+    return ClaimEvaluation(ok, ok, True, "Feasibility accounting only. No policy evaluation.")

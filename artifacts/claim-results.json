@@ -11,7 +11,7 @@
       "limitations": [
         "Merchant domains are replay cards, not verified independent sellers or checkout offers.",
         "Inspection costs are declared rate-card scenarios, not observed UCP billing.",
-        "Same-SKU decks establish catalog identity but not shipping, tax, or availability at checkout."
+        "Same-SKU strings can join unrelated products. Historical prices can be parent minima."
       ],
       "observed": [
         true,
@@ -89,6 +89,34 @@
       "scope": "Exploratory comparisons on the existing UCP split, equally weighted by SKU.",
       "site_visible": true,
       "statement": "Calibration selects two reveals in each scenario. All three paired normalized intervals against that rule contain zero. In catalog expansion the adaptive mean is lower than exhaustive search in normalized units and higher in USD. Against fixed depth, dollar intervals favor adaptive at low cost, cross zero at the middle cost and favor fixed at high cost.",
+      "status": "numerical"
+    },
+    {
+      "detail": "Largest dollar error across reconstructed fixed and full means.",
+      "expected": 1e-06,
+      "id": "UCP-IDENTITY-AUDIT-001",
+      "limitations": [
+        "Changes in cohort mix and merchant dependence prevent causal interpretation."
+      ],
+      "observed": 3.979039320256561e-13,
+      "passed": true,
+      "scope": "Post hoc SKU-level sensitivity, without product validation.",
+      "site_visible": false,
+      "statement": "Two-seller and exhaustive dollar costs reconcile under the original grouping.",
+      "status": "numerical"
+    },
+    {
+      "detail": "Feasibility accounting only. No policy evaluation.",
+      "expected": true,
+      "id": "UCP-PILOT-001",
+      "limitations": [
+        "No confirmed cohorts, customer savings or observed billing."
+      ],
+      "observed": true,
+      "passed": true,
+      "scope": "Retrieval checks on selected books only.",
+      "site_visible": false,
+      "statement": "The two catalog pilots reconcile with their archived measurement records.",
       "status": "numerical"
     }
   ]

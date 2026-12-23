@@ -28,7 +28,7 @@ reservation price $z_i$ satisfies
   \label{eq:pandora-reservation}
 \end{equation}
 
-This equation motivates the comparison of marginal benefit and cost
+This motivates comparing expected savings with the fee
 \citep{weitzman1979optimal,boodaghians2020pandora}. The replay fixes the
 seller order and learns when to stop. It does not optimize seller selection.
 
@@ -43,7 +43,7 @@ The full median enters training losses and retrospective scoring only.
 An agent never sees it at decision time. Normalization gives a dollar of cost
 more weight on inexpensive decks.
 
-We assign 60\% of shuffled SKUs to calibration and keep all dates of a SKU
+We assign 60\% of shuffled UCP codes to calibration and keep all dates of a SKU
 together. Each deck has 32 seeded seller orders and a horizon equal to the
 smaller of 14 and its seller count. The state records reveal count, remaining
 sellers, remaining reveal budget and the ratio of best to first price rounded
@@ -69,3 +69,5 @@ then weight SKUs equally. We resample whole paired SKUs 2,000 times and
 report pointwise percentile intervals. The extra controls were added after
 the exhaustive comparison was known. Their intervals are exploratory,
 conditional on the fitted policies, with no multiple-comparison adjustment.
+
+\input{sections/03_economics}

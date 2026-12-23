@@ -58,6 +58,9 @@ works:
     confidence: high
     status: candidate
   - citation_key: "esfandiari2019online"
+    author: "Hossein Esfandiari and MohammadTaghi Hajiaghayi and Brendan Lucier and Michael Mitzenmacher"
+    year: 2019
+    venue: "AAAI Conference on Artificial Intelligence"
     title: "Online Pandora's Boxes and Bandits"
     url: "https://doi.org/10.1609/aaai.v33i01.33011885"
     verified_on: "2026-07-24"
@@ -93,6 +96,9 @@ works:
     confidence: high
     status: candidate
   - citation_key: "boodaghians2020pandora"
+    author: "Shant Boodaghians and Federico Fusco and Philip Lazos and Stefano Leonardi"
+    year: 2020
+    venue: "ACM Conference on Economics and Computation"
     title: "Pandora's Box Problem with Order Constraints"
     url: "https://doi.org/10.1145/3391403.3399501"
     verified_on: "2026-07-24"
@@ -104,6 +110,9 @@ works:
     confidence: high
     status: candidate
   - citation_key: "berger2024pandora"
+    author: "Ben Berger and Tomer Ezra and Michal Feldman and Federico Fusco"
+    year: 2024
+    venue: "AAAI Conference on Artificial Intelligence"
     title: "Pandora's Problem with Deadlines"
     url: "https://doi.org/10.1609/aaai.v38i18.30015"
     verified_on: "2026-07-24"
@@ -114,6 +123,9 @@ works:
     confidence: high
     status: candidate
   - citation_key: "weitzman1979optimal"
+    author: "Martin L. Weitzman"
+    year: 1979
+    venue: "Econometrica"
     title: "Optimal Search for the Best Alternative"
     url: "https://doi.org/10.2307/1910412"
     verified_on: "2026-07-24"
@@ -125,6 +137,9 @@ works:
     confidence: high
     status: candidate
   - citation_key: "rothschild1974searching"
+    author: "Michael Rothschild"
+    year: 1974
+    venue: "Journal of Political Economy"
     title: "Searching for the Lowest Price When the Distribution of Prices Is Unknown"
     url: "https://doi.org/10.1086/260229"
     verified_on: "2026-07-24"
@@ -317,6 +332,9 @@ works:
     confidence: high
     status: established
   - citation_key: "delossantos2012testing"
+    author: "De Los Santos, Babur and Ali Hortaçsu and Matthijs R. Wildenbeest"
+    year: 2012
+    venue: "American Economic Review"
     title: >-
       Testing Models of Consumer Search Using Data on Web Browsing and Purchasing
       Behavior
@@ -401,5 +419,49 @@ works:
     distinction: >-
       A payment-authorisation protocol rather than a search model, but it independently
       confirms that quoted commerce terms are treated as expiring.
+    confidence: high
+    status: established
+  - citation_key: "greenwald1999shopbots"
+    title: "Shopbots and Pricebots"
+    author: "Amy Greenwald and Jeffrey O. Kephart"
+    year: 1999
+    venue: "IJCAI"
+    url: "https://ijcai.org/proceedings/1999/73"
+    verified_on: "2026-12-23"
+    overlap: "Studies search agents and automated pricing."
+    distinction: "Our catalog responses stay fixed during a replay."
+    confidence: high
+    status: established
+  - citation_key: "montgomery2004shopbot"
+    title: "Designing a Better Shopbot"
+    author: "Alan L. Montgomery and Kartik Hosanagar and Ramayya Krishnan and Karen B. Clay"
+    year: 2004
+    venue: "Management Science"
+    url: "https://doi.org/10.1287/mnsc.1030.0151"
+    verified_on: "2026-12-23"
+    overlap: "Trades off information and response delay in comparison shopping."
+    distinction: "We isolate the value of adapting after calibrating a cap."
+    confidence: high
+    status: established
+  - citation_key: "umesh1989time"
+    title: "Shopping Model of the Time-Sensitive Consumer"
+    author: "U. N. Umesh and Kathy L. Pettit and Carl S. Bozman"
+    year: 1989
+    venue: "Decision Sciences"
+    url: "https://doi.org/10.1111/j.1540-5915.1989.tb01415.x"
+    verified_on: "2026-12-23"
+    overlap: "Models time as a shopping cost."
+    distinction: "We separate automated service charges from incremental waiting time."
+    confidence: high
+    status: established
+  - citation_key: "grover2006dark"
+    title: "The Dark Side of Information and Market Efficiency in E-Markets"
+    author: "Varun Grover and Jaejoo Lim and Ramakrishna Ayyagari"
+    year: 2006
+    venue: "Decision Sciences"
+    url: "https://doi.org/10.1111/j.1540-5414.2006.00129.x"
+    verified_on: "2026-12-23"
+    overlap: "Examines information and price dispersion in electronic markets."
+    distinction: "We examine selection and possible false matches before interpreting dispersion."
     confidence: high
     status: established

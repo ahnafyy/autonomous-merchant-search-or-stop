@@ -5,17 +5,19 @@ project:
   subtitle: "When is one more merchant inspection worth its cost?"
   slug: "autonomous-merchant-search-or-stop"
   abstract: >-
-    How many sellers should a shopping agent inspect if it can keep its best offer?
-    We fit a stopping rule on past seller decks and replay it on disjoint products.
-    Across three modeled workloads on a UCP catalog panel, the rule lowers mean
-    price plus inspection cost relative to exhaustive search when each outcome
-    is scaled by its deck median. At the lowest of these costs the ranking reverses
-    in mean dollars. In an exploratory comparison, calibration selects a fixed
-    depth of two in all three workloads. Each paired interval for the normalized
-    difference between adaptive and fixed search includes zero. A smaller Shopify
-    replay uses a revised product match and is exploratory. The data support
-    limiting costly inspections, while the incremental value of conditioning on
-    observed prices remains unresolved.
+    How much does an agent gain by reacting to prices after a fixed search depth
+    has already been optimized? We derive a break-even inspection fee for a fixed
+    cap, isolate the value of adapting to the final quote opportunity, and examine
+    how parallel requests change the cost comparison. In a retrospective catalog
+    replay a learned rule lowers normalized cost relative to exhaustive search
+    under three modeled workloads, but its incremental benefit over a calibrated
+    two-seller cap remains unresolved. An audit identifies unrelated products
+    grouped under the same merchant code and prices inherited from parent
+    listings. Screening changes both the sample composition and the estimated
+    break-even fee. Separate catalog pilots measure retrieval latency and the
+    availability of edition evidence. The results show why a platform needs to
+    establish offer comparability and marginal waiting cost before using an
+    offline search benchmark to justify a purchasing policy.
   keywords:
     - "autonomous shopping"
     - "online search"

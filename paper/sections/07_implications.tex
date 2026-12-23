@@ -1,14 +1,30 @@
 \section{Implications for Shopping Agents}
 \label{sec:implications}
 
-A team deciding how much search to buy can use a calibrated fixed depth as
-a reference policy. The cap can be implemented with a counter. A learned
-rule also needs a training sample, state tracking and monitoring for shifts
-in prices. Its deployment case depends on the incremental gain over that cap.
+\paragraph{Decide when to spend on information.}
+A platform can start with the best fixed depth selected on earlier queries.
+It should log the first quotes, the state used to continue, the elapsed time
+on the critical path, and the price and availability of the retained offer.
+A separate audit sample that completes the search is necessary to learn about
+prices that the deployed rule would have skipped.
 
-Choose the objective before fitting a policy. If the goal is dollars saved
-per purchase, calibrate and evaluate in dollars. If the goal is to give
-comparable importance to proportional costs across price ranges, a normalized
-loss may be appropriate. In either case, the cost of a reveal should reflect
-the intended deployment. The observed replay measures neither a customer's
-willingness to wait nor a merchant's ability to honor a retained price.
+Suppose the next call costs two cents and adds three seconds of user waiting
+valued at \$36 per hour. The expected price improvement must exceed five
+cents. If the same request finishes behind another task and adds no delay,
+the threshold falls to two cents. These values illustrate how scheduling
+affects the decision. They are not billing observations.
+
+\paragraph{Budget for adaptation.}
+If a learned rule saves an estimated $g$ dollars per query over a calibrated
+cap, and deploying it adds $F$ dollars of fixed cost and $v$ dollars per
+query, then $Q$ queries justify the system on expected cost grounds only
+when $Q(g-v)>F$. Forecast uncertainty, fallback behavior and changes in
+seller coverage all matter near that boundary. Our historical intervals
+give no basis for assuming a positive $g$ in a new deployment.
+
+\paragraph{Protect the purchase decision.}
+A price comparison should start with a verifiable variant, unit quantity,
+condition and seller identity. A locally assigned code can help retrieve
+a candidate. The agent should defer a recommendation when product identity
+or the ability to obtain the quoted price remains unresolved. Revalidating
+the winning quote would introduce another decision cost.

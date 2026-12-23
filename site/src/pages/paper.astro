@@ -42,11 +42,11 @@ const studyRows = shopify.cost_results ?? [];
         <div class="article-kicker">
           <span>Computational research</span>
           <span>Version {release.version}</span>
-          <span>Shopify analysis is exploratory</span>
+          <span>Both catalog replays are exploratory</span>
         </div>
         <h1 id="paper-title">{project.title}</h1>
         <p class="subtitle">{project.subtitle}</p>
-        <p class="hero-result"><span>Measured result</span><strong>A two-seller cap left no clear normalized cost advantage for the learned stopping rule.</strong></p>
+        <p class="hero-result"><span>Historical comparison</span><strong>A two-seller cap left no clear normalized cost advantage for the learned stopping rule.</strong></p>
         <div class="author-block"><p class="byline">{authorNames}</p></div>
         <div class="abstract-block"><p class="abstract-label">Abstract</p><p class="abstract">{project.abstract}</p></div>
       </div>
@@ -100,7 +100,7 @@ const studyRows = shopify.cost_results ?? [];
     <section class="section" id="sources" aria-labelledby="sources-title">
       <div class="section__heading"><p class="section-number">3</p><div><span class="eyebrow">Evidence design</span><h2 id="sources-title">Two sources, separate roles</h2></div></div>
       <div class="prose-grid">
-        <div class="prose"><h3>UCP direct-merchant panels</h3><p>{ucp.pandora_replay.held_out_product_count.toLocaleString()} held-out SKU clusters support the primary replay. Dates for a SKU stay together during calibration or evaluation, and declared inspection costs are not observed billing.</p></div>
+        <div class="prose"><h3>UCP direct-merchant panels</h3><p>{ucp.pandora_replay.held_out_product_count.toLocaleString()} held-out SKU clusters form the historical replay. Some codes combine unrelated products. The original collector could substitute the parent minimum for a variant price. Dates for a SKU stay together during calibration or evaluation, and declared inspection costs are not observed billing.</p></div>
         <div class="prose"><h3>Shopify Global Catalog (exploratory)</h3><p>{shopify.product_deck_count} title-normalized decks and {shopify.seller_card_count} cards support a smaller replay with {shopify.held_out_product_count} held-out products. Identity matching changed after collection, and seller domains do not establish independent companies or checkout equivalence.</p></div>
       </div>
     </section>

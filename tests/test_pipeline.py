@@ -61,6 +61,8 @@ def test_build_is_deterministic_and_claims_pass(tmp_path: Path) -> None:
     ] == [False, False, False, True, True]
     claim_statuses = {claim["id"]: claim["status"] for claim in site_data["claims"]}
     assert claim_statuses == {
+        "UCP-IDENTITY-AUDIT-001": "numerical",
+        "UCP-PILOT-001": "numerical",
         "UCP-DEPTH-CONTROL-001": "numerical",
         "PANDORA-ADVANTAGE-001": "numerical",
         "UCP-MARKET-RATE-SENSITIVITY-001": "numerical",

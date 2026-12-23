@@ -1,26 +1,30 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Suppose an agent can inspect three sellers and return to its best quote.
-Skipping the last seller saves an inspection fee. Does the agent need to see
-the first two prices to decide whether to skip it? A fixed cap might capture
-much of the saving. Comparing only with exhaustive search leaves that question open.
+An agent has checked two merchants and can still buy the better quote.
+Should it pay to inspect a third? A retailer deciding how to build the agent
+faces a second question. Would a counter that always stops at two perform
+nearly as well as a learned rule that responds to prices?
 
-We separate two decisions. First, does limiting search improve on inspecting
-every seller? Second, does a stopping rule conditioned on the observed price
-history improve on a depth chosen before the first reveal? We evaluate the
-first question on two frozen sources and add an exploratory comparison for
-the second on the larger UCP panel. Both comparisons use the same seller orders
-within each replay. We also ask whether rankings survive a change from costs
-relative to the typical price of a product to costs in dollars.
+Those questions have different economic answers. A cap can beat an exhaustive
+policy simply by avoiding fees. The extra value of learning comes from
+identifying \emph{which} searches should continue. At the same time, a catalog
+can manufacture apparent savings by joining a low price for one item to an
+expensive quote for another. A decision rule can look particularly valuable
+on exactly those mistaken comparisons.
 
-\paragraph{Contribution.}
-We connect a free-recall stopping model to a reproducible catalog replay,
-with calibration separated by product, repeated dates clustered by SKU, and
-explicit inspection workloads. The empirical contribution is a boundary on
-what the comparison establishes. Adaptive stopping beats exhaustive search
-in normalized cost under the three declared workloads. The data leave its
-advantage over a calibrated fixed depth unresolved. The distinction matters
-for an agent designer deciding whether to maintain a learned policy.
+We study three decisions a platform must make before delegating search. It
+chooses which offers qualify as substitutes, how it prices a marginal
+inspection, and whether to make later calls contingent on earlier prices.
+For a given set of offers we derive a break-even fee for a fixed cap and
+show how the boundary changes with the objective and execution schedule.
+For one remaining seller we isolate the value of conditioning on history.
+
+We use the original catalog replay as a diagnostic of how these choices
+affect a benchmark. An audit found cross-product collisions and prices taken
+from parent listings. We retain the original comparisons for reproducibility
+and quantify their sensitivity to screening. Separately, we test whether
+live catalog calls return enough evidence to identify a particular book
+edition. Neither exercise estimates realized customer savings.
 % Claim UCP-PANDORA-REPLAY-001.
 % Claim UCP-DEPTH-CONTROL-001.

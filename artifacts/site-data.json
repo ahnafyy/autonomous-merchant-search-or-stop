@@ -20,7 +20,7 @@
       "limitations": [
         "Merchant domains are replay cards, not verified independent sellers or checkout offers.",
         "Inspection costs are declared rate-card scenarios, not observed UCP billing.",
-        "Same-SKU decks establish catalog identity but not shipping, tax, or availability at checkout."
+        "Same-SKU strings can join unrelated products. Historical prices can be parent minima."
       ],
       "observed": [
         true,
@@ -99,6 +99,34 @@
       "site_visible": true,
       "statement": "Calibration selects two reveals in each scenario. All three paired normalized intervals against that rule contain zero. In catalog expansion the adaptive mean is lower than exhaustive search in normalized units and higher in USD. Against fixed depth, dollar intervals favor adaptive at low cost, cross zero at the middle cost and favor fixed at high cost.",
       "status": "numerical"
+    },
+    {
+      "detail": "Largest dollar error across reconstructed fixed and full means.",
+      "expected": 1e-06,
+      "id": "UCP-IDENTITY-AUDIT-001",
+      "limitations": [
+        "Changes in cohort mix and merchant dependence prevent causal interpretation."
+      ],
+      "observed": 3.979039320256561e-13,
+      "passed": true,
+      "scope": "Post hoc SKU-level sensitivity, without product validation.",
+      "site_visible": false,
+      "statement": "Two-seller and exhaustive dollar costs reconcile under the original grouping.",
+      "status": "numerical"
+    },
+    {
+      "detail": "Feasibility accounting only. No policy evaluation.",
+      "expected": true,
+      "id": "UCP-PILOT-001",
+      "limitations": [
+        "No confirmed cohorts, customer savings or observed billing."
+      ],
+      "observed": true,
+      "passed": true,
+      "scope": "Retrieval checks on selected books only.",
+      "site_visible": false,
+      "statement": "The two catalog pilots reconcile with their archived measurement records.",
+      "status": "numerical"
     }
   ],
   "initialized": true,
@@ -120,7 +148,7 @@
     }
   },
   "project": {
-    "abstract": "How many sellers should a shopping agent inspect if it can keep its best offer? We fit a stopping rule on past seller decks and replay it on disjoint products. Across three modeled workloads on a UCP catalog panel, the rule lowers mean price plus inspection cost relative to exhaustive search when each outcome is scaled by its deck median. At the lowest of these costs the ranking reverses in mean dollars. In an exploratory comparison, calibration selects a fixed depth of two in all three workloads. Each paired interval for the normalized difference between adaptive and fixed search includes zero. A smaller Shopify replay uses a revised product match and is exploratory. The data support limiting costly inspections, while the incremental value of conditioning on observed prices remains unresolved.",
+    "abstract": "How much does an agent gain by reacting to prices after a fixed search depth has already been optimized? We derive a break-even inspection fee for a fixed cap, isolate the value of adapting to the final quote opportunity, and examine how parallel requests change the cost comparison. In a retrospective catalog replay a learned rule lowers normalized cost relative to exhaustive search under three modeled workloads, but its incremental benefit over a calibrated two-seller cap remains unresolved. An audit identifies unrelated products grouped under the same merchant code and prices inherited from parent listings. Screening changes both the sample composition and the estimated break-even fee. Separate catalog pilots measure retrieval latency and the availability of edition evidence. The results show why a platform needs to establish offer comparability and marginal waiting cost before using an offline search benchmark to justify a purchasing policy.",
     "arxiv_categories": [
       "cs.AI"
     ],
@@ -147,6 +175,67 @@
   },
   "results": {
     "empirical_claims_ready": false,
+    "identity_audit": {
+      "edition_pilot": {
+        "calls": 20,
+        "counts": {
+          "9780143127741": 4,
+          "9780143130727": 4,
+          "9780735211292": 4,
+          "9780743273565": 4
+        },
+        "explicit_codes": 0,
+        "median_ms": 286.58,
+        "refusals": 0,
+        "success": 20,
+        "variants": 17,
+        "with_binding": 4
+      },
+      "flagged": 950,
+      "most_common_strict_seller_set": 29,
+      "screens": {
+        "all": {
+          "exact": 8.217252178743456,
+          "extra": 1.286610806523913,
+          "fee": 8.349041001125611,
+          "high": 11.69924078431868,
+          "low": 6.226499199310257,
+          "n": 1381,
+          "raw_all": 393.2538241784766,
+          "raw_two": 403.995790554636
+        },
+        "exact_title": {
+          "exact": 0.3332986111111096,
+          "extra": 1.0212765957446808,
+          "fee": 0.3541243489583333,
+          "high": 0.974406887755102,
+          "low": 0.0,
+          "n": 47,
+          "raw_all": 109.28744680851064,
+          "raw_two": 109.64910571808511
+        },
+        "no_disjoint": {
+          "exact": 9.797130326690889,
+          "extra": 1.1490001104850294,
+          "fee": 10.11244433379649,
+          "high": 21.01377167648086,
+          "low": 3.2893681605162417,
+          "n": 431,
+          "raw_all": 1225.369984532096,
+          "raw_two": 1236.9891841889018
+        }
+      },
+      "title_pilot": {
+        "calls": 6,
+        "counts": {},
+        "explicit_codes": 0,
+        "median_ms": 680.78,
+        "refusals": 0,
+        "success": 6,
+        "variants": 58,
+        "with_binding": 0
+      }
+    },
     "pandora": {
       "candidate_price_samples_minor": [
         8500,

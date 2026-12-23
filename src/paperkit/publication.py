@@ -100,12 +100,7 @@ def render_claim_table(claims: list[Claim]) -> str:
 
 
 def render_bibliography(literature_path: Path) -> str:
-    """Build a BibTeX file from verified literature records only.
-
-    Only fields actually recorded during the verified search are emitted. Author and
-    year are not stored, so they are not guessed; entries are numeric-cited `@misc`
-    records carrying the title and the DOI that was checked.
-    """
+    """Render verified author, venue and year when available, retaining legacy records."""
     raw = load_yaml(literature_path)
     works = raw.get("works")
     if not isinstance(works, list):
@@ -117,6 +112,19 @@ def render_bibliography(literature_path: Path) -> str:
         key = _required_text(record, "citation_key", f"works[{index}]")
         title = _required_text(record, "title", key)
         url = _required_text(record, "url", key)
+        if record.get("author") and record.get("year") and record.get("venue"):
+            author = record["author"].replace("ç", r"{\c c}")
+            lines.extend([
+                f"@misc{{{key},",
+                f"  author = {{{author}}},",
+                f"  year = {{{record['year']}}},",
+                f"  title = {{{{{title}}}}},",
+                f"  howpublished = {{{record['venue']}}},",
+                f"  note = {{\\url{{{url}}}}}",
+                "}",
+                "",
+            ])
+            continue
         verified = record.get("verified_on")
         note = f"Verified {verified}" if isinstance(verified, str) else "Verified record"
         lines.extend(
@@ -286,3 +294,33 @@ def render_controls(results: dict[str, Any]) -> str:
             )
     lines.extend([r"\bottomrule", r"\end{tabular}"])
     return "\n".join(lines) + "\n"
+
+
+def render_diagnostics(results: dict[str, Any]) -> str:
+    a = results["identity_audit"]
+    first = a["title_pilot"]
+    second = a["edition_pilot"]
+    fields = {
+        "FlagCount": a["flagged"],
+        "CommonSellers": a["most_common_strict_seller_set"],
+        "TitleQueries": first["calls"],
+        "TitleRows": first["variants"],
+        "TitleLatency": round(first["median_ms"]),
+        "EditionQueries": second["calls"],
+        "EditionRows": second["variants"],
+        "EditionLatency": round(second["median_ms"]),
+        "EditionCount": len(second["counts"]),
+        "CandidateCount": sum(second["counts"].values()),
+        "BindingCount": second["with_binding"],
+    }
+    lines = [_newcommand(k, str(v)) for k,v in fields.items()]
+    lines += [r"\newcommand{\IdentityTable}{\begin{tabular}{lrrrr}", r"\toprule",
+              r"Screen & Groups & Fee & 95\% interval & All pairs \\", r"\midrule"]
+    names = {"all":"Original codes", "no_disjoint":"No disjoint pair flag",
+             "exact_title":"Identical titles"}
+    for k,name in names.items():
+        r = a["screens"][k]
+        lines.append(f"{name} & {r['n']:,} & {r['fee']:.2f} & "
+                     f"[{r['low']:.2f}, {r['high']:.2f}] & {r['exact']:.2f} " + r"\\")
+    lines += [r"\bottomrule", r"\end{tabular}}"]
+    return "\n".join(lines)+"\n"

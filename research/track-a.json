@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "stage": "development, prospective scoring not authorized by this configuration",
+  "design": "fixed-order, free-recall policy replay with separately reported feasibility studies",
+  "actors": {
+    "agent": {
+      "observes": [
+        "current and earlier quotes",
+        "known number of sellers",
+        "fee",
+        "remaining calls"
+      ],
+      "hidden": [
+        "future prices",
+        "whole deck median",
+        "hindsight oracle"
+      ],
+      "actions": [
+        "stop and retain lowest quote",
+        "inspect next merchant in seeded order"
+      ]
+    },
+    "operator": "chooses objective and feasible budget before calibration",
+    "merchant": "provides a variant-specific, time stamped USD catalog quotation"
+  },
+  "audit": {
+    "metadata": "panel-2026-09-02-expanded.jsonl.gz",
+    "seed": 20261223,
+    "resamples": 2000,
+    "unit": "SKU, averaged within dates and orders",
+    "source": "research/hidden-card-analysis.json",
+    "screens": [
+      "all",
+      "no_disjoint",
+      "exact_title"
+    ],
+    "endpoint": "mean price gap divided by mean additional inspections, USD per reveal",
+    "inference": "post hoc paired SKU percentile intervals, conditional on screening and shared merchants",
+    "tolerance_usd": 0.000001
+  },
+  "pilot": {
+    "inputs": [
+      "data/pilots/books-01",
+      "data/pilots/books-02"
+    ],
+    "purpose": "observation feasibility and latency only",
+    "exclusions": "all pilot editions and historical observations excluded from confirmation",
+    "billing": "unobserved",
+    "run_count": 2,
+    "expected": "record digests match, calls and returned counts reconcile",
+    "review": "blind to price, use edition identifiers and option evidence, resolve corporate ownership independently"
+  },
+  "prospective": {
+    "status": "unfrozen",
+    "primary": "paired dollar cost difference, scale-aware minus best fixed depth chosen on calibration",
+    "secondary": "refit for normalized loss separately; do not interpret as dollar savings",
+    "policies": [
+      "first",
+      "two",
+      "tuned-fixed",
+      "exhaustive",
+      "ratio-only",
+      "scale-aware",
+      "batched"
+    ],
+    "comparison": "keep merchant order and feasible horizon identical for the sequential policies; account for all launched calls in batches",
+    "uncertainty": "paired product bootstrap with separate calibration refits; report sensitivity to shared merchants and later dates",
+    "success": "negative upper 95% endpoint for improvement; no equivalence conclusion without predefined margin",
+    "pre_score": [
+      "define deployment fee and primary contrast",
+      "choose economically relevant difference and simulate precision on independent calibration",
+      "freeze plan and sample size with input hashes",
+      "verify ownership, product identity, data permissions and pre-excluded cases",
+      "later held-out dates with disjoint products"
+    ]
+  },
+  "invalidating_conditions": [
+    "price expiry or changing stock",
+    "ambiguous variants or merchant aliases",
+    "unreported marginal charges",
+    "adaptive retrieval order",
+    "selection of outcomes after evaluation"
+  ]
+}

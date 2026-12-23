@@ -20,6 +20,10 @@ A stop decision leaves purchase approval with the host.
 <!-- ucp-results:start -->
 ## What the replay found
 
+**Exploratory historical results.** Some merchant codes join unrelated products.
+A parent listing minimum could also stand in for an individual variant price.
+These comparisons cannot establish realized savings on an identical purchase.
+
 On 1,381 held-out UCP SKUs, the learned policy beat
 exhaustive search on normalized cost across all three modeled workloads.
 Calibration chose a two-seller cap each time. Every paired 95% interval

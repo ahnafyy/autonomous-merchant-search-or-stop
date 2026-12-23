@@ -1,20 +1,43 @@
 \section{Related Work}
 \label{sec:related}
 
-Weitzman's costly-search model supplies the reservation-value intuition: pay to
-inspect an alternative and retain the best observed value~\citep{weitzman1979optimal}.
-Pandora variants study order constraints, deadlines, and online presentation
-~\citep{boodaghians2020pandora,berger2024pandora,esfandiari2019online}. Our work does
-not claim a new Pandora theorem. It adapts the recalled-card state to a shopping
-replay and tests whether a cap selected on other products can explain the advantage over exhaustive search.
+\paragraph{What should a shopping agent optimize?}
+Research on time-sensitive consumers treats time spent shopping as one part of
+the cost of acquiring goods \citep{umesh1989time}. A delegated agent changes
+whose time is scarce. A background search can incur service charges while its
+user does something else. In an interactive session the same request may
+delay the decision. A measured response time alone identifies neither the
+user's opportunity cost nor the platform's marginal bill.
 
-Consumer search also studies price discovery when price distributions are uncertain
-~\citep{rothschild1974searching}. The empirical distinction here is that policies are
-calibrated on a disjoint set of product decks rather than assumed to know a universal
-price distribution.
+Automated comparison shopping predates language-model tools.
+\citet{greenwald1999shopbots} study the interaction between shopping agents
+and automated pricing. The closest design comparison is
+\citet{montgomery2004shopbot}, who consider how a shopping service can
+manage search and delay. Our narrower decision takes the order of merchants
+as given and asks how much is gained by reacting to returned prices after
+a fixed cap has already been tuned. We hold merchant responses fixed,
+so the replay cannot capture a seller's strategic response to a new policy.
 
-Irrevocable secretary and no-recall stopping results answer a different question:
-they reject an observed option before seeing later ones. They should not be used to
-model a shopping agent that can return to its retained card. Conversely, the current
-free-recall replay does not establish the persistence or revalidation conditions that
-would make recall appropriate at checkout.
+\paragraph{Which comparison isolates the value of information?}
+\citet{weitzman1979optimal} characterize search with costly inspection
+and recall. Other formulations change the allowed order, timing or arrival
+process \citep{boodaghians2020pandora,berger2024pandora,esfandiari2019online}.
+The reservation equation motivates a marginal comparison here. Its optimality
+conditions do not automatically hold for correlated merchant quotes.
+\citet{rothschild1974searching} examine the role of an unknown price law.
+Our rule approximates conditional values across historical groups and
+therefore depends on their transfer to new queries.
+
+\citet{delossantos2012testing} distinguish fixed-sample and sequential
+consumer search using browsing and purchase records. We compare these
+classes as design choices for a machine with recall. Consequently the
+baseline must be allowed to choose its depth on calibration data. We make
+no inference about how a human would actually shop from randomized orders.
+
+\paragraph{What counts as a price comparison?}
+\citet{grover2006dark} examine how information affects dispersion in
+electronic markets. The interpretation of dispersion requires comparable
+goods. With a local code as a join key, a different product can appear to
+offer an exceptional bargain. This study makes that measurement problem
+visible by holding the replay rules fixed and varying the inclusion screen.
+The resulting contrasts combine selection and possible matching error.

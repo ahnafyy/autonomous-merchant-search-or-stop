@@ -47,7 +47,7 @@ const shopifyClaim = claims.find((claim) => claim.id === "PANDORA-ADVANTAGE-001"
         </div>
         <h1 id="research-title">{project.title}</h1>
         <p class="subtitle">{project.subtitle}</p>
-        <p class="product-summary">Does an agent need to react to prices, or can it simply check two sellers? We tested both on {ucpReplay.held_out_product_count.toLocaleString("en-US")} held-out SKUs. The replay found no clear advantage for adaptive search over the two-seller cap on normalized cost.</p>
+        <p class="product-summary">Does an agent need to react to prices, or can it simply check two sellers? We tested both on {ucpReplay.held_out_product_count.toLocaleString("en-US")} held-out SKUs. Some SKU codes join unrelated products. This historical replay cannot establish savings on an identical purchase.</p>
         <div class="product-actions">
           <a class="action-link action-link--primary" href={paperHref}>Read the paper</a>
           <a class="action-link" href="#package">Explore the package</a>
@@ -91,7 +91,7 @@ const shopifyClaim = claims.find((claim) => claim.id === "PANDORA-ADVANTAGE-001"
         <p class="section-number">2</p>
         <div><span class="eyebrow">Evidence</span><h2 id="evidence-title">What changes when we cap search?</h2></div>
       </div>
-      <p class="section-intro">The adaptive rule beat exhaustive search on cost relative to each product’s median price under all three modeled workloads. In dollars, exhaustive search was cheaper on average at the lowest fee. The choice of objective matters.</p>
+      <p class="section-intro">The adaptive rule beat exhaustive search on cost relative to each product’s median price under all three modeled workloads. In dollars, exhaustive search was cheaper on average at the lowest fee. The original data can assign a parent minimum to a variant. Both the objective and the product match matter.</p>
       <div class="evidence-grid">
         <article class="evidence-panel evidence-panel--primary">
           <span class="evidence-panel__label">UCP panel study</span>

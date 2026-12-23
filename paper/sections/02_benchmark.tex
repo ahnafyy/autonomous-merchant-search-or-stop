@@ -36,12 +36,16 @@ rules. This is benchmark construction, not a population or policy-superiority cl
 
 The direct-merchant series repeatedly observes read-only merchant catalog surfaces
 discovered through UCP capability records. For each date, the replay constructs a
-deck when a SKU has USD offers from at least three merchant domains. The same SKU
+deck when a SKU has USD offers from at least three merchant domains. A merchant code
 can therefore yield repeated daily decks, while all of its dates remain together in
 either calibration or held-out evaluation. This supplies the main repeated-date policy comparison distinct from, and not pooled with, the Shopify snapshot.
 
 The ten replay dates are a subset of the wider lifecycle series. The lifecycle-quality analysis explicitly excludes dates with common-mode retrieval
 discontinuities. This matters because a collector failure affecting many domains is
-missing observation, not synchronized merchant delisting. UCP cards represent
-catalog observations rather than checkout offers; same-SKU matching does not establish
-shipping, tax, returns, or availability equivalence.
+missing observation, not synchronized merchant delisting. The original collector
+assigned the minimum price of a parent listing to its variants. The product
+code was local to each merchant. For example, one common code joined a
+bracelet, a dog bed, a camera lens and disposable cups in the reference
+catalog. Accordingly, a historical SKU cluster denotes a collection of
+records, potentially for different items. We cannot reconstruct an exact
+variant price from the retained parent minimum.

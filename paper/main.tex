@@ -3,10 +3,15 @@
 \input{preamble}
 \input{generated/project_metadata}
 \input{generated/result_macros}
+\input{generated/diagnostics}
 
 \title{\textbf{\PaperTitle}\\[0.35em]\large \PaperSubtitle}
+\ifdefined\AnonymousReview
+\author{Anonymous manuscript for Decision Sciences, Track A}
+\else
 \author{\PaperAuthors}
-\date{\today}
+\fi
+\date{}
 
 \begin{document}
 \maketitle
@@ -15,8 +20,8 @@
 \PaperAbstract
 \end{abstract}
 
-\noindent\textbf{Keywords:} \PaperKeywords\\
-\textbf{Suggested arXiv categories:} \PaperArxivCategories
+\noindent\textbf{Keywords:} \PaperKeywords
+
 
 \input{sections/01_introduction}
 \input{sections/02_benchmark}

@@ -23,7 +23,7 @@ claims:
     limitations:
       - "Merchant domains are replay cards, not verified independent sellers or checkout offers."
       - "Inspection costs are declared rate-card scenarios, not observed UCP billing."
-      - "Same-SKU decks establish catalog identity but not shipping, tax, or availability at checkout."
+      - "Same-SKU strings can join unrelated products. Historical prices can be parent minima."
 
   - id: "UCP-MARKET-RATE-SENSITIVITY-001"
     statement: >-
@@ -93,3 +93,28 @@ claims:
     limitations:
       - "Post hoc comparison. Intervals spanning zero do not demonstrate equivalence."
       - "Scenario costs are modeled. USD means do not measure checkout spend."
+
+  - id: "UCP-IDENTITY-AUDIT-001"
+    statement: "Two-seller and exhaustive dollar costs reconcile under the original grouping."
+    status: "numerical"
+    scope: "Post hoc SKU-level sensitivity, without product validation."
+    evaluator: "paperkit.evaluators:evaluate_identity_audit"
+    tolerance: 0.000001
+    evidence:
+      - "data/ucp/panel-2026-09-02-expanded.jsonl.gz"
+      - "packages/python/src/autonomous_shopping_optimizer/identity_audit.py"
+    manuscript_labels: ["sec:robustness"]
+    site_visible: false
+    limitations: ["Changes in cohort mix and merchant dependence prevent causal interpretation."]
+
+  - id: "UCP-PILOT-001"
+    statement: "The two catalog pilots reconcile with their archived measurement records."
+    status: "numerical"
+    scope: "Retrieval checks on selected books only."
+    evaluator: "paperkit.evaluators:evaluate_catalog_pilots"
+    evidence:
+      - "data/pilots/books-01/measurements.json"
+      - "data/pilots/books-02/editions.json"
+    manuscript_labels: ["sec:robustness"]
+    site_visible: false
+    limitations: ["No confirmed cohorts, customer savings or observed billing."]
