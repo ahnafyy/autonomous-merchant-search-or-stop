@@ -101,6 +101,23 @@ def annotate(product, row, edition):
     }
 
 
+def comparison(row):
+    """Keep equality information for independent checks without copying merchant text."""
+    return {
+        "version": 1,
+        "variant_token": digest([row["domain"], row["variant_id"]]),
+        "options": digest(row["options"]),
+        "sale_basis": digest(row["sale_basis"]),
+        "brand": digest(clean(row["brand"])) if row["brand"] else "",
+        "model": digest(clean(row["model"])) if row["model"] else "",
+        "gtin": row["gtin"],
+        "identifiers_ok": not row["identifier_conflict"],
+        "options_valid": row["options"] is not None,
+        "condition_ok": row["condition"] in ("", "new"),
+        "unit_ok": row["sale_basis"] in ("each", {"unit": "each"}),
+    }
+
+
 def split(row, edition, screened):
     """The packet ID binds eligibility-independent attributes, never price or availability."""
     facts = row["facts"]
@@ -111,6 +128,7 @@ def split(row, edition, screened):
         "fingerprint": fingerprint(row),
         "flags": screened["flags"],
         "facts": facts,
+        "comparison": comparison(row),
     }
     token = digest(identity)
     # The price-blind side contains no analyst-assigned inclusion decision.

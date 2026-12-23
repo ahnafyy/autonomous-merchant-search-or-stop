@@ -182,3 +182,43 @@ The global catalog layer currently loads an archived report. Its upstream
 collection has not been regenerated. Keep the draft cover letter and disclosure
 worksheet outside the anonymous supplement. Confirm all author attestations
 and the permitted license before using the cover letter.
+
+## Future development batches
+
+The first four batches remain ineligible for policy evaluation. In particular,
+the split archives from books-03 and books-04 lack the option and model
+comparison fields required for a reviewed replay. Do not retrofit those files.
+The pilot collector now adds equality checks for normalized brand, model,
+selected options and sale basis, along with identifier checks and a per-store
+variant token. Hashes can be linkable and must still pass a release review.
+
+The next high-value step is to establish independent evidence of seller
+ownership and of a single new copy for the same edition before expanding
+the sample. A check of general store descriptions did not resolve either
+condition or quantity for the fourth pilot. Missing evidence remains unresolved.
+An access problem in a search index does not establish a merchant refusal.
+Keep the declared-catalog access limits in data/ucp/README.md.
+
+For a new development run, save the exact SHA-256 of summary.json outside the
+batch when it is collected. Give the reviewer only identities.json and the
+references. Freeze one decision per packet ID, including exclusions. Each
+entry must give the original fingerprint, a unique review_id and a decision
+of match, exclude or unresolved. For a match, record the key as isbn13:
+followed immediately by the 13 digits. Supply company_id, condition new,
+integer pack 1, and all eight verifiable references. These are evidence
+for the listing, company_evidence, identifier_evidence, author_evidence,
+binding_evidence, condition_evidence, pack_evidence and option_evidence.
+The separate companies map must link each domain to its canonical owner.
+Independently verify the sources. A nonempty reference alone proves nothing.
+
+After freezing these inputs, load both halves together with
+`scripts.review_handoff.development_decks(folder, summary_sha256=pin, decisions=decisions, companies=companies)`.
+The loader validates the batch, quote times, review bindings and public
+comparison attributes. It reports exclusions and drops duplicate owners
+and conflicting groups. It labels its outputs as development only. The
+prospective evaluation rejects these identifiers. A separate, independently
+locked evaluation is still required.
+
+Run `python -m pytest tests/test_review_handoff.py` offline. The synthetic
+test compares the derived observations with the raw variant pipeline and
+exercises rejection paths. It contributes no market observations.

@@ -213,6 +213,29 @@ def reject(row: dict) -> str | None:
     return None
 
 
+def review_complete(review: dict, company: str, pack: object) -> bool:
+    """Require the same evidence from raw and derived observations."""
+    references = (
+        "evidence",
+        "key",
+        "review_id",
+        "company_evidence",
+        "condition_evidence",
+        "pack_evidence",
+        "option_evidence",
+    )
+    return (
+        bool(text(company))
+        and review.get("decision") == "match"
+        and all(text(review.get(field)) for field in references)
+        and review.get("company_id") == company
+        and review.get("condition") == "new"
+        and type(review.get("pack")) is int
+        and review["pack"] == 1
+        and (pack is None or (type(pack) is int and pack == 1))
+    )
+
+
 def match_offers(
     rows: Iterable[dict],
     *,
@@ -241,25 +264,7 @@ def match_offers(
         review = reviews.get(fingerprint(row), {})
         code = gtin(row.get("gtin"))
         if require_review:
-            if (
-                not company
-                or review.get("decision") != "match"
-                or not text(review.get("evidence"))
-                or not text(review.get("key"))
-                or not text(review.get("review_id"))
-                or review.get("company_id") != company
-                or not text(review.get("company_evidence"))
-                or review.get("condition") != "new"
-                or not text(review.get("condition_evidence"))
-                or type(review.get("pack")) is not int
-                or review.get("pack") != 1
-                or not text(review.get("pack_evidence"))
-                or not text(review.get("option_evidence"))
-                or (
-                    row.get("pack") is not None
-                    and (type(row["pack"]) is not int or row["pack"] != 1)
-                )
-            ):
+            if not review_complete(review, company, row.get("pack")):
                 excluded["unreviewed"] += 1
                 continue
             key = "review:" + text(review["key"])
@@ -272,6 +277,13 @@ def match_offers(
         company = company or ".".join(domain.split(".")[-2:])
         groups[key].append({**row, "company_id": company, "sku": key})
 
+    return resolve_groups(groups, excluded, minimum=minimum)
+
+
+def resolve_groups(groups: Mapping[str, list[dict]], excluded: Counter, *, minimum: int = 3):
+    """Drop whole groups for duplicate ownership or conflicting comparison attributes."""
+    if minimum < 2:
+        raise ValueError("need multiple merchants")
     output = {}
     for key, items in sorted(groups.items()):
         # No cheapest-row or last-row selection for duplicate stores or variants.
