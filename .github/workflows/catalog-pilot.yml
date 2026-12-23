@@ -1,0 +1,32 @@
+name: Bounded catalog pilot
+on:
+  push:
+    branches: [research/catalog-pilot]
+    paths: ['research/pilots/books-01.json']
+permissions:
+  contents: read
+jobs:
+  sample:
+    if: github.repository == 'ahnafyy/autonomous-merchant-search-or-stop' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: packages/python/src
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Check frozen scope
+        run: python scripts/catalog_pilot.py --plan research/pilots/books-01.json
+      - name: Collect one catalog page per eligible store
+        run: python scripts/catalog_pilot.py --plan research/pilots/books-01.json --live
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: catalog-feasibility
+          path: pilot-output/*.json
+          retention-days: 30
+          if-no-files-found: error
