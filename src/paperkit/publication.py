@@ -114,16 +114,25 @@ def render_bibliography(literature_path: Path) -> str:
         url = _required_text(record, "url", key)
         if record.get("author") and record.get("year") and record.get("venue"):
             author = record["author"].replace("ç", r"{\c c}")
-            lines.extend([
-                f"@misc{{{key},",
-                f"  author = {{{author}}},",
-                f"  year = {{{record['year']}}},",
-                f"  title = {{{{{title}}}}},",
-                f"  howpublished = {{{record['venue']}}},",
-                f"  note = {{\\url{{{url}}}}}",
-                "}",
-                "",
-            ])
+            kind = record.get("entry_type", "misc")
+            venues = {"article": "journal", "inproceedings": "booktitle", "misc": "howpublished"}
+            if kind not in venues:
+                raise ConfigurationError(f"Unsupported reference type for {key}")
+            fields = {
+                "author": author,
+                "year": record["year"],
+                "title": "{" + title + "}",
+                venues[kind]: record["venue"],
+                "volume": record.get("volume"),
+                "number": record.get("issue"),
+                "pages": record.get("pages"),
+                "note": f"\\url{{{url}}}",
+            }
+            lines.append(f"@{kind}{{{key},")
+            lines.append(",\n".join(
+                f"  {name} = {{{value}}}" for name, value in fields.items() if value is not None
+            ))
+            lines.extend(["}", ""])
             continue
         verified = record.get("verified_on")
         note = f"Verified {verified}" if isinstance(verified, str) else "Verified record"

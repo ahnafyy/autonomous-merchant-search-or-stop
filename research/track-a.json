@@ -36,7 +36,7 @@
     ],
     "endpoint": "mean price gap divided by mean additional inspections, USD per reveal",
     "inference": "post hoc paired SKU percentile intervals, conditional on screening and shared merchants",
-    "tolerance_usd": 0.000001
+    "tolerance_usd": 1e-06
   },
   "pilot": {
     "inputs": [
@@ -80,5 +80,63 @@
     "unreported marginal charges",
     "adaptive retrieval order",
     "selection of outcomes after evaluation"
+  ],
+  "type": [
+    "analytical model",
+    "retrospective observational replay",
+    "separate live feasibility checks"
+  ],
+  "execution": {
+    "actor": "Deterministic, fitted stopping policies conditional on a seeded seller order.",
+    "model_service": "No language model acts as the subject. Model prices enter declared workload assumptions only.",
+    "prompts": null,
+    "tools": "The replay exposes the next merchant quote only. Feasibility calls use a declared read-only search_catalog capability. No checkout or payment.",
+    "order_effects": "Use identical orders across arms. Shuffle the sorted seller IDs with Python random.Random seeded by seed:deck_id:replicate. Replicates start at 0.",
+    "environment": "Python 3.11 or newer, random.Random, project Python code and PyYAML 6.0.2 or newer. Typeset with latexmk, pdfTeX and BibTeX.",
+    "failed_calls": "During the first two feasibility runs, record failures separately, never fill an absent quote, and do not retry a refusal. Search timing excludes discovery and deliberate pacing.",
+    "stochasticity": "Recalculate using the archived data and fixed seeds. New live calls are a new sample, with no expected equality of prices or durations."
+  },
+  "data_provenance": {
+    "ucp": "Load the ten configured USD daily catalog observation files. Require presence, an SKU, domain and positive integer amount. Use the first qualifying price per domain and code and at least three domains. Prices can be parent minima and products can differ. The unit of inference is a historical code, not an authenticated product.",
+    "global_catalog": "Load the frozen study report for the recovered prefix of 39 of 48 queries. The title rule replaced a zero-yield match. This build reads its stored study results. Independent reconstruction from raw source responses has not been established.",
+    "matched_reference": "Join the earlier reference panel on merchant domain and code. Lowercase titles, replace runs outside a-z and 0-9 with spaces. Flag a group if any pair observed together has two unambiguous nonempty titles with disjoint words. Strict inclusion requires a single identical nonempty title across domains after removing generic services.",
+    "feasibility": "The first two live studies queried six sellers by title and five sellers for four publisher editions. Validate the summary digests against the archived derived records. Early parser recognition excludes barcode arrays. Later collection development and all pilot products are excluded from policy scoring.",
+    "access": "This internal configuration records digests, not access permission. Archive and rights review are pending. It is not sufficient for external replication without input data."
+  },
+  "historical_replication": {
+    "split": "Sort distinct product IDs, shuffle with random.Random(random_seed), use round(0.6 * count) in calibration, with all dates together. Shuffle each source independently.",
+    "agent": "Group by prefix length, remaining sellers, remaining budget and incumbent-to-first ratio rounded down in 0.05 increments. Fit backward using the lower of mean stopping loss and average fitted value of next states. Stop on ties, unseen states and the final reveal.",
+    "objective": "Normalize incumbent cents plus cumulative inspection fees by each deck median. Include the first call. Average orders and dates per product before taking equal-weight product means. Score dollars on the same policies as a separate outcome.",
+    "comparators": "Cap at the feasible horizon. Minimize calibration normalized loss over integer depths one to fourteen and separately over the declared relative thresholds. Favor earlier stops on ties. Report first, uniform random depth, exhaustion and a hindsight lower bound.",
+    "uncertainty": "Resample paired product codes with replacement 2000 times, conditioning on the fitted rule. Use pointwise percentile endpoints. The separate identity diagnostic uses the audit seed and recomputes ratios within draws.",
+    "tolerances": {
+      "group_counts": "exact",
+      "order_counts": "exact",
+      "primary_mean_absolute_error": 1e-06,
+      "table_values": "agree after rounding to displayed precision using the same implementation and seeds",
+      "intervals": "diagnose seed ordering and percentile convention if rounded endpoints differ"
+    }
+  },
+  "questions": [
+    {
+      "id": "cap",
+      "target": "mean retained-price gap divided by mean avoided calls for two versus exhaustion",
+      "decision": "A constant fee at least as high as this ratio favors the cap under the stated weighting. Recompute on each screen. Do not use the historical value as a market prescription."
+    },
+    {
+      "id": "increment",
+      "target": "paired loss of adaptive minus the calibration-selected cap",
+      "decision": "An upper interval endpoint below zero favors the adaptive rule for that objective. A zero-crossing interval establishes neither equivalence nor superiority. Historical controls were added post hoc."
+    },
+    {
+      "id": "one_remaining",
+      "target": "minimum of expected positive and expected negative parts of the conditional net gain",
+      "decision": "Positive exactly when both signs occur with positive probability under the final-reveal assumptions."
+    },
+    {
+      "id": "metadata",
+      "target": "number of observed variants, recognized identifiers and confirmed binding fields, plus median successful search time",
+      "decision": "Use for feasibility only. Do not convert latency to spend without independent evidence."
+    }
   ]
 }

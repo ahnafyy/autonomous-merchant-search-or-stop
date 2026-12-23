@@ -38,14 +38,16 @@ cannot recover variant prices missing from the original data.
 
 \paragraph{Live feasibility checks.}
 In a separate December 2026 pilot, \TitleQueries{} title queries yielded
-\TitleRows{} variant records. None carried a separate barcode recognized
-by our parser. We then queried publisher-listed identifiers for
+\TitleRows{} variant records. Our early parser checked individual identifier
+fields and detected no separate barcode. It did not inspect barcode arrays,
+so this count cannot establish what merchants supplied. We then queried
+publisher-listed identifiers for
 \EditionCount{} editions. Across \EditionQueries{} requests, \EditionRows{}
 variants were returned. Of \CandidateCount{} candidates passing the title,
 identifier, availability and price screen, only \BindingCount{} explicitly
 confirmed the expected binding in the captured option or title fields.
-A missing binding leaves the edition unresolved. No pilot record enters a
-policy evaluation.
+A missing binding leaves the edition unresolved under this screen.
+No pilot record enters a policy evaluation.
 % Claim UCP-PILOT-001.
 
 Median elapsed search request times were \TitleLatency{} and

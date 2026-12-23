@@ -5,7 +5,9 @@ The artifact separates three tasks that use different information. The first
 reconstructs a historical catalog replay. The second measures the sensitivity
 of a fixed search cap to record linkage. The third documents what two
 small live catalog pilots could observe about product variants and request
-duration. Neither pilot supplies policy performance evidence.
+duration. The early collector
+did not inspect barcode arrays. Later parser development remains outside
+the reported analysis. No pilot supplies policy performance evidence.
 
 The structured configuration describes what the agent can observe, the
 actions available after each reveal, the aggregation unit and the limits of
@@ -30,7 +32,7 @@ Then it should regenerate the sensitivity table and confirm the feasibility
 counts against the archived records. Repeating a live search is unnecessary
 and could change the evidence.
 
-An extension can replace local codes with adjudicated variants, fit for a
+The companion reasoning file describes why a tuned cap matters and where\nthe assumption of free recall fails. An extension can replace local codes with adjudicated variants, fit for a
 specified monetary objective and compare serial with batched acquisition.
 The analysis should retain all launched calls in the cost and count only
 incremental waiting time. Shared merchant infrastructure, changing availability,

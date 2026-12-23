@@ -55,6 +55,30 @@ alone does not identify the gain from adapting. For weighted loss the sign
 test uses $\mathbb E[w((M_t-P_{t+1})^+-c)\mid H]$, because the full-deck
 median can be unknown and correlated with the next price.
 
+\paragraph{How much estimation error can the agent afford?}
+Suppose that a fitted rule uses estimate $\widehat X(H)$ and continues
+only if that estimate is positive. Let $A$ be the event that its decision
+differs from the one using $X$, with ties resolved by stopping. Its gain
+against the better unconditional decision, after an incremental policy
+cost $v$ per query, is exactly
+\[
+ \min\{\mathbb E[X^+],\mathbb E[(-X)^+]\}
+ -\mathbb E[|X|\mathbf{1}_A]-v .
+\]
+Indeed, a wrong decision gives up $|X|$ in conditional net benefit, and
+all other decisions give up zero. On $A$ the error
+$|\widehat X-X|$ is at least $|X|$. Hence an upper bound on mean absolute
+estimation error plus $v$ below the gross value suffices for a positive
+gain. Classification accuracy alone cannot certify that inequality.
+
+For example, suppose two equally likely histories imply expected price
+improvements of zero and ten cents. At a five-cent fee, committing to
+either action has the same expected cost. The informed rule saves
+2.5 cents per query. If the fitted rule takes the wrong action on a fifth
+of queries, it gives up one cent per query. Only 1.5 cents remains to
+cover its operating cost. This example illustrates the calculation and
+uses no observed prices.
+
 \paragraph{Execution schedule.}
 Let $b$ denote the spend per launched call, $\lambda$ the cost per second
 of incremental waiting and $T_j$ the time on the critical path for $j$ calls.

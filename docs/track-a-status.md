@@ -160,3 +160,25 @@ pilot attrition in sample planning. Seek non-book comparators only among
 eligible merchants. Stop repeating feasibility pulls that cannot resolve
 these deficiencies. The manuscript covers pilots one and two. Pilots three
 and four are collection development, separate from its reported analysis.
+
+## Internal review package
+
+The [call for papers](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
+allows rolling Track A submissions. The January 15, 2027 fast-track date
+does not justify shortening the evidence plan.
+
+After rebuilding the evidence and both PDFs, run
+`python -m scripts.track_a_draft --out ../review-draft`
+from the repository root, using a new directory. The checker uses Poppler's
+pdfinfo and pdftotext. It verifies the archived checks, split, digests,
+bibliography keys, note length and common identifying strings. It stages
+only the anonymous PDF, a structured study file with historical parameters,
+a reasoning file and the note. The output is an internal draft. It does not
+ship the raw data, release code or a signed public-deposit commitment.
+
+Revisit the references and visual rendering, supply a permitted anonymous
+input-access path and test the reproduction independently before submission.
+The global catalog layer currently loads an archived report. Its upstream
+collection has not been regenerated. Keep the draft cover letter and disclosure
+worksheet outside the anonymous supplement. Confirm all author attestations
+and the permitted license before using the cover letter.
