@@ -1,0 +1,129 @@
+from copy import deepcopy
+
+import pytest
+from autonomous_shopping_optimizer.ucp_pandora import build_reviewed_decks, build_ucp_panel_decks
+from autonomous_shopping_optimizer.variant_evidence import (
+    fingerprint,
+    gtin,
+    match_offers,
+    unique_rows,
+    variant_rows,
+)
+
+from scripts import deep_isbn_scan as scan
+
+STAMP = "2026-12-23T13:00:00+00:00"
+BARCODE = "036000291452"
+
+
+def product():
+    return {
+        "id": "book",
+        "title": "Test book",
+        "price_range": {"min": {"amount": 1}},
+        "variants": [
+            {
+                "id": "v1",
+                "sku": "11734",
+                "barcode": BARCODE,
+                "price": {"amount": 999, "currency": "USD"},
+                "availability": {"available": True},
+                "options": [{"name": "Cover", "label": "Hardback"}],
+            }
+        ],
+    }
+
+
+def sample():
+    return [variant_rows(d, [product()], STAMP)[0] for d in ["a.example", "b.example", "c.example"]]
+
+
+def test_scanner_reads_each_variant_price(monkeypatch):
+    p = product()
+    v = p["variants"][0]
+    p["variants"] += [
+        dict(v, id="v2", price={"amount": 111, "currency": "USD"}),
+        dict(v, id="v3", price=None),
+    ]
+    monkeypatch.setattr(scan, "search_catalog_page", lambda *a, **k: ([p], None, False))
+    rows, status = scan.deep_scan_domain(
+        "a.example", "mock", max_pages=1, page_size=2, delay_seconds=0
+    )
+    assert status == "ok"
+    assert [r["price_amount"] for r in rows] == [999, 111, None]
+    assert not unique_rows(rows)
+
+
+def test_local_skus_do_not_identify_products():
+    rows = []
+    for d, title in zip("abc", ["Bangle", "Lens", "Dog crate"], strict=True):
+        p = product()
+        p["title"] = title
+        del p["variants"][0]["barcode"]
+        rows.extend(variant_rows(d + ".example", [p], STAMP))
+    assert len({r["sku"] for r in rows}) == 3
+    assert match_offers(rows)[0] == {}
+    assert gtin(BARCODE) == gtin("00" + BARCODE) == "00036000291452"
+    assert not gtin("036000291451")
+    assert not gtin("000000000000")
+    assert not gtin(36000291452)
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [
+        ("price_amount", False),
+        ("price_amount", -1),
+        ("price_currency", "CAD"),
+        ("title", "E-Gift Card"),
+        ("condition", "used"),
+        ("available", None),
+        ("available", False),
+        ("identifier_conflict", True),
+        ("pack", 5),
+        ("options", []),
+        ("price_source", "price_range.min"),
+    ],
+)
+def test_invalid_and_conflicting_rows_do_not_make_a_deck(key, value):
+    rows = sample()
+    rows[1][key] = value
+    assert not match_offers(rows)[0]
+
+
+def test_review_required_and_bound_to_variant():
+    rows = sample()
+    assert len(match_offers(rows)[0]) == 1
+    companies = {r["domain"]: r["domain"] for r in rows}
+    approved = {
+        fingerprint(r): {"key": "test-book", "decision": "match", "evidence": "fixture"}
+        for r in rows
+    }
+
+    def build(reviews):
+        return build_reviewed_decks(
+            rows, observation_date=STAMP[:10], reviews=reviews, companies=companies
+        )
+
+    assert not build({}).decks
+    rows[0]["price_amount"] = 200
+    assert build(approved).decks[0].cards[0].price_minor == 200
+    companies["b.example"] = "a.example"
+    assert not build(approved).decks
+    companies["b.example"] = "b.example"
+    rows[0]["title"] = "A different title"
+    assert not build(approved).decks
+    with pytest.raises(ValueError):
+        build_reviewed_decks(
+            rows, observation_date="2026-12-24", reviews=approved, companies=companies
+        )
+
+
+def test_conflicting_barcode_and_legacy_isolation(tmp_path):
+    p = deepcopy(product())
+    p["variants"][0]["gtin"] = "4006381333931"
+    assert variant_rows("a.example", [p], STAMP)[0]["identifier_conflict"]
+    path = tmp_path / "observations.jsonl"
+    path.write_text('{"schema_version": 2}\n')
+    with pytest.raises(ValueError, match="reviewed"):
+        build_ucp_panel_decks(path, observation_date=STAMP[:10])

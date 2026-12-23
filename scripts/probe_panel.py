@@ -27,6 +27,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from autonomous_shopping_optimizer.variant_evidence import unique_rows  # noqa: E402
 from deep_isbn_scan import (  # noqa: E402
     DATA_DIR,
     deep_scan_domain,
@@ -42,6 +43,8 @@ def load_panel(path: Path) -> dict[str, set[str]]:
     with gzip.open(path, "rt", encoding="utf-8") as handle:
         for line in handle:
             row = json.loads(line)
+            if row.get("schema_version") != 2 or not row["sku"].startswith("gtin:"):
+                raise ValueError("legacy panel needs rediscovery before re-probing")
             tracked[row["domain"]].add(row["sku"])
     return tracked
 
@@ -76,6 +79,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     args = parser.parse_args(argv)
 
+    if (args.data_dir / f"panel-observations-{args.date}.jsonl.gz").exists():
+        parser.error("refusing to overwrite dated observations")
     tracked = load_panel(args.panel)
     denied = load_denylist()
     targets = {d: skus for d, skus in tracked.items() if d not in denied}
@@ -127,16 +132,21 @@ def main(argv: list[str] | None = None) -> int:
         futures = [executor.submit(run_one, item) for item in targets.items()]
         for future in as_completed(futures):
             domain, rows, status, skus, started_at = future.result()
-            seen = {row["sku"]: row for row in rows}
+            seen = unique_rows(rows)
+            ambiguous = {r["sku"] for r in rows} - seen.keys()
             with lock:
                 domain_status[domain] = status
                 domain_elapsed_ms[domain] = round((time.monotonic() - started_at) * 1000)
                 # A tracked offer is only "gone" when the merchant answered.
                 if status in ("ok", "truncated"):
                     for sku in sorted(skus):
+                        if sku in ambiguous:
+                            continue
                         row = seen.get(sku)
                         observations.append(
                             {
+                                **(row or {}),
+                                "schema_version": 2,
                                 "sku": sku,
                                 "domain": domain,
                                 "present": row is not None,

@@ -186,3 +186,26 @@ listed domain is never contacted again, by any script. The crawler identifies it
 with a contact URL, stops immediately on 401, 403, 405 or 429, backs off
 exponentially only for server errors and timeouts, and paces calls to a single
 merchant.
+
+## Prospective variant records
+
+The September SKU replay above is a frozen diagnostic. Local identifiers collided
+across stores, and product minima could be attached to multiple variants. Do not
+interpret it as verified purchase savings. Keep its ten input files unchanged.
+
+New discovery emits schema 2 offers. Read price.amount and price.currency only
+from the individual variant and keep availability, source IDs, option labels,
+title, timestamp and merchant-local SKU. Missing prices stay null. The shared
+discovery key requires an explicit barcode field and valid check digit. Other
+records have local keys, even when a merchant SKU looks like a barcode.
+Rediscover before probing. Old panels cannot safely identify a merchant variant.
+
+The discovery manifest (schema 3) and extracted panel contain candidates.
+A candidate does not establish product identity or independent ownership.
+For analysis, give build_reviewed_decks a domain-to-company map and reviews
+keyed by variant_evidence.fingerprint(row). Each accepted review has decision
+"match", a stable cross-store product key in "key" and an "evidence" reference.
+Compare identifiers, brand, manufacturer model, condition, pack quantity and
+variant options without price or split labels. Verify aliases and reject ambiguous
+or generic items. Price changes preserve the fingerprint. Metadata changes require
+new review. Do not combine these batches with legacy observations.
