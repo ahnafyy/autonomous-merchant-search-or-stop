@@ -134,3 +134,41 @@ def test_structured_descriptions_and_identifiers_are_examined_but_not_stored():
         assert packet["facts"][key]
     assert not packet["facts"]["explicit_single"]
     assert "private body" not in json.dumps(packet)
+
+
+def test_structured_pilot_archive_and_price_blind_queue():
+    folder = Path("data/pilots/books-04")
+    plan = json.loads(Path("research/pilots/books-04.json").read_text())
+    summary = json.loads((folder / "summary.json").read_text())
+    assert summary["plan"] == plan
+    assert summary["billing_usd"] is None and not summary["refusals"]
+    assert all(c["status"] == "ok" for c in summary["calls"])
+    assert {(c["domain"], c["isbn"]) for c in summary["calls"]} == {
+        (d, e["isbn"]) for d in plan["domains"] for e in plan["editions"]
+    }
+    report = rp.audit(folder)
+    assert report["calls"] == report["rows"] == report["candidates"] == 12
+    assert report["descriptions"] == 12 and report["explicit_codes"] == 0
+    packets = json.loads((folder / "identities.json").read_text())
+    queue = rp.review_queue(packets)
+    assert len(queue) == 12
+    assert all("condition" in q["check"] and "quantity" in q["check"] for q in queue.values())
+    assert all(
+        "author" not in q["check"] and q["status"] == "needs_evidence" for q in queue.values()
+    )
+    for e in plan["editions"]:
+        assert (
+            len(
+                {
+                    q["domain"]
+                    for q in queue.values()
+                    if q["edition"] == e["isbn"] and "binding" not in q["check"]
+                }
+            )
+            == 3
+        )
+    with pytest.raises(ValueError, match="duplicate"):
+        rp.review_queue(packets[:1] * 2)
+    packets[0]["facts"]["explicit_new"] = True
+    with pytest.raises(ValueError, match="altered"):
+        rp.review_queue(packets)

@@ -1,0 +1,206 @@
+{
+  "started": "2026-12-23T23:12:06.942956+00:00",
+  "purpose": "identity_signal_feasibility_only",
+  "plan": {
+    "id": "books-04",
+    "purpose": "identity_signal_feasibility_only",
+    "domains": [
+      "massivebookshop.com",
+      "pastforward.org",
+      "whiterainbookhouse.com",
+      "booksby.splitshops.com"
+    ],
+    "editions": [
+      {
+        "isbn": "9780593655030",
+        "title": "The Anxious Generation",
+        "format": "hardcover",
+        "author": "Jonathan Haidt",
+        "publisher": "https://www.penguinrandomhouse.com/books/729231/the-anxious-generation-by-jonathan-haidt/"
+      },
+      {
+        "isbn": "9780307887894",
+        "title": "The Lean Startup",
+        "format": "hardcover",
+        "author": "Eric Ries",
+        "publisher": "https://www.penguinrandomhouse.com/books/210088/the-lean-startup-by-eric-ries/9780307887894/"
+      },
+      {
+        "isbn": "9781476753836",
+        "title": "Salt, Fat, Acid, Heat",
+        "format": "hardcover",
+        "author": "Samin Nosrat",
+        "publisher": "https://www.simonandschuster.com/books/Salt-Fat-Acid-Heat/Samin-Nosrat/9781476753836"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "domain": "massivebookshop.com",
+      "isbn": "9780593655030",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:09.872253+00:00",
+      "search_request_ms": 629.58,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "massivebookshop.com",
+      "isbn": "9780307887894",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:14.806696+00:00",
+      "search_request_ms": 551.12,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "massivebookshop.com",
+      "isbn": "9781476753836",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:19.555463+00:00",
+      "search_request_ms": 407.13,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "pastforward.org",
+      "isbn": "9780593655030",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:22.522585+00:00",
+      "search_request_ms": 596.95,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "pastforward.org",
+      "isbn": "9780307887894",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:27.457481+00:00",
+      "search_request_ms": 594.24,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "pastforward.org",
+      "isbn": "9781476753836",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:32.241410+00:00",
+      "search_request_ms": 461.52,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "whiterainbookhouse.com",
+      "isbn": "9780593655030",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:35.217318+00:00",
+      "search_request_ms": 656.21,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "whiterainbookhouse.com",
+      "isbn": "9780307887894",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:40.155553+00:00",
+      "search_request_ms": 523.43,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "whiterainbookhouse.com",
+      "isbn": "9781476753836",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:44.975620+00:00",
+      "search_request_ms": 444.66,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "booksby.splitshops.com",
+      "isbn": "9780593655030",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:47.739294+00:00",
+      "search_request_ms": 455.09,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "booksby.splitshops.com",
+      "isbn": "9780307887894",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:52.503705+00:00",
+      "search_request_ms": 430.39,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "booksby.splitshops.com",
+      "isbn": "9781476753836",
+      "status": "ok",
+      "observed_at": "2026-12-23T23:12:57.186236+00:00",
+      "search_request_ms": 352.4,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    }
+  ],
+  "refusals": [],
+  "billing_usd": null,
+  "candidates_by_isbn": {
+    "9780593655030": 4,
+    "9780307887894": 4,
+    "9781476753836": 4
+  },
+  "variants": 12,
+  "finished": "2026-12-23T23:12:57.187438+00:00",
+  "identities_sha256": "e7f869c81a29cd8540e14ff6c97a289aaa58790c8f9e1e52ecae6232a4d710bf",
+  "quotes_sha256": "87124a46461321bd4d5ecd4dca5f43916856fc5e054183f7dd1b455e4ac98b57"
+}

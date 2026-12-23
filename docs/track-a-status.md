@@ -114,3 +114,49 @@ the [catalog specification](https://ucp.dev/2026-04-08/specification/catalog/).
 The raw responses were discarded. Preserve these outputs and use new products
 for the updated parser. Do not add this development run to the two original
 manuscript pilots without updating the claim ledger and build together.
+
+## Fourth pilot and current handoff
+
+[Run 51460898196](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51460898196)
+used structured descriptions and typed barcodes, with three new editions and
+four storefronts. The 12 requests produced 12 candidates and zero refusals.
+All records contained descriptions and an author match in metadata. Six titles
+or options and three other descriptions mentioned the expected binding.
+Each edition thus had a binding signal at three domains. Six descriptions
+also included the ISBN. There were no explicit variant barcodes detected.
+No structured condition or single-pack signal was captured. No offers are
+admitted to the policy comparison. None of these results identifies the effect
+of changing the parser because query and merchant composition also changed.
+
+For a price-free task list, run the following from the repository root with
+the local Python package installed.
+
+```python
+import json
+from pathlib import Path
+from scripts.review_packets import review_queue
+
+records = json.loads(Path("data/pilots/books-04/identities.json").read_text())
+queue = review_queue(records)
+```
+
+The initial four pilots comprise 63 search requests. The development data
+are publicly linked so independent blinding cannot be assumed. Keep all 12
+queried editions out of confirmation. Retain every new refusal even if no
+products are returned. Use the existing store whitelist and denylist.
+
+Before increasing volume, obtain product-page or independently corroborated
+evidence for condition, pack quantity, edition, selected option and company.
+A request for one unit does not establish how many items it contains. Do not
+convert missing labels to new. A content fingerprint is distinct from a
+reviewer decision. Keep the raw identity fields needed for later adjudication
+only where permitted, with a release-safe identifier and citation trail.
+The current price-free queue is a screen. It does not create reviewed decks.
+Record each decision with a stable review ID, the matching canonical key,
+the company's canonical ID and separate listing, ownership, option, condition
+and pack references. Validate the handoff from adjudication to analysis on
+development products before freezing any study. Include owner dependence and
+pilot attrition in sample planning. Seek non-book comparators only among
+eligible merchants. Stop repeating feasibility pulls that cannot resolve
+these deficiencies. The manuscript covers pilots one and two. Pilots three
+and four are collection development, separate from its reported analysis.

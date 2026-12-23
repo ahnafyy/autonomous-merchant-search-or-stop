@@ -178,3 +178,44 @@ def audit(folder):
         "explicit_new": sum(r["facts"]["explicit_new"] for r in identities),
         "explicit_single": sum(r["facts"]["explicit_single"] for r in identities),
     }
+
+
+def review_queue(packets):
+    """Produce a price-free queue. A documented decision is still required for every item."""
+    queue = {}
+    for packet in packets:
+        token = packet["packet_id"]
+        if token in queue or digest({k: v for k, v in packet.items() if k != "packet_id"}) != token:
+            raise ValueError("duplicate or altered packet")
+        flags, facts = packet["flags"], packet["facts"]
+        needs = ["company", "options"]
+        conflict = (
+            flags["conflicting_binding"]
+            or flags["other_edition"]
+            or facts["other_binding_in_description"]
+            or facts["additional_isbn"]
+            or facts["other_pack"]
+            or facts["format_or_condition_warning"]
+            or facts.get("ambiguous_variant_id", True)
+        )
+        if not facts["explicit_new"]:
+            needs.append("condition")
+        if not facts["explicit_single"]:
+            needs.append("quantity")
+        if not flags["binding_agrees"] and not facts["description_has_binding"]:
+            needs.append("binding")
+        if not facts["author_in_metadata"]:
+            needs.append("author")
+        if not (flags["explicit_code"] or facts["description_has_isbn"]):
+            needs.append("independent_identifier")
+        if not flags["title_agrees"] or not (flags["explicit_code"] or flags["sku_equals_isbn"]):
+            conflict = True
+        queue[token] = {
+            "domain": packet["domain"],
+            "edition": packet["isbn"],
+            "listing": facts["listing"],
+            "publisher": packet["publisher"],
+            "status": "conflicting_or_missing_metadata" if conflict else "needs_evidence",
+            "check": needs,
+        }
+    return queue
