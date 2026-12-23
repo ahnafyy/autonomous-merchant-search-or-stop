@@ -54,3 +54,35 @@ pair once. The secondary bootstrap uses Python random.choices and the fixed
 seed in research/track-a.json, so its endpoints can differ slightly from
 earlier independent runs. The active decision model and its JavaScript
 counterpart still encode the historical policy.
+
+## Development replay, PR after the first Track A draft
+
+The Python module `autonomous_shopping_optimizer.prospective` is exercised with
+synthetic prices in `tests/test_prospective.py`. No development or confirmatory
+effect estimate exists yet. To exercise it, run `python -m pytest tests/test_prospective.py`.
+
+Feed each day's reviewed outputs of `build_reviewed_decks` to `compare_reviewed`
+as lists of calibration and evaluation decks, together with a seed, order count
+and reveal limit as in the tests. Evaluation requires different products observed
+after all calibration dates. Enforce the external split manifest and all
+exclusions before calling this function. No one should relabel pilot observations
+as reviewed inputs.
+
+A Schedule charges cents per call and cents per round. Width one is serial.
+Larger widths model equal-duration calls, all paid for at launch. Batch decisions
+observe the whole returned batch. Any fixed cap may end with a smaller batch.
+The adaptive arms learn by backward comparison with realized continuation loss,
+with equal total weight for each calibration product. Both have a 5% relative
+price grid. The richer arm adds base-two bins of incumbent cents and incremental
+charge divided by incumbent price. An unseen state stops. Report its frequency.
+Refit for each objective. Only the original serial comparator retains its
+historical normalized training rule. Its descriptive point estimate is separate.
+
+The paired 95% interval resamples whole products independently on the two sides,
+refitting the adaptive policies and choosing the cap again. It targets only the
+scale-aware versus fixed contrast and conditions on merchant coverage. Use
+`company_influence` to omit one owner at a time, reapply the three-seller minimum,
+regenerate orders and refit. A missing result indicates too few surviving groups.
+This diagnostic cannot establish merchant-independent sampling. The planning
+simulator estimates conditional precision only. Before locking a sample size,
+include calibration variability and owner dependence in the design simulation.
