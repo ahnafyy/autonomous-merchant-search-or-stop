@@ -50,9 +50,24 @@ def _listing(product, domain):
     return f"https://{link.netloc}{link.path}"
 
 
+def _description(item):
+    value = item.get("description")
+    if isinstance(value, dict):
+        value = next(
+            (text(value.get(k)) for k in ("plain", "markdown", "html") if text(value.get(k))), ""
+        )
+    return clean(html.unescape(re.sub("<[^>]*>", " ", text(value))))
+
+
 def annotate(product, row, edition):
     """Evaluate facts in memory. Do not export descriptions, raw IDs or URL parameters."""
-    desc = clean(html.unescape(re.sub("<[^>]*>", " ", text(product.get("description")))))
+    variants = [
+        v
+        for v in product["variants"]
+        if isinstance(v, dict) and text(v.get("id")) == row["variant_id"]
+    ]
+    variant = variants[0] if len(variants) == 1 else {}
+    desc = " ".join(filter(None, [_description(product), _description(variant)]))
     details = " ".join(clean(row[k]) for k in ("title", "variant_title", "brand"))
     options = clean(str(row["options"]))
     all_text = " ".join((details, options, desc))
@@ -60,7 +75,11 @@ def annotate(product, row, edition):
     bindings = {key for key, pattern in BINDINGS.items() if re.search(pattern, desc)}
     pack = row.get("pack")
     return {
-        "listing": _listing(product, row["domain"]),
+        "listing": _listing(variant, row["domain"]) or _listing(product, row["domain"]),
+        "barcode_array_present": row.get("barcode_array_present", False),
+        "ambiguous_variant_id": len(variants) != 1,
+        "condition_reported": bool(row["condition"]),
+        "variant_description_present": bool(_description(variant)),
         "only_variant_in_result": len(product["variants"]) == 1,
         "author_in_metadata": clean(edition["author"]) in all_text,
         "description_present": bool(desc),
@@ -148,6 +167,8 @@ def audit(folder):
         raise ValueError("record counts differ")
     return {
         "calls": len(summary["calls"]),
+        "explicit_codes": sum(r["flags"]["explicit_code"] for r in identities),
+        "descriptions": sum(r["facts"]["description_present"] for r in identities),
         "refusals": summary["refusals"],
         "rows": len(identities),
         "candidates": sum(q["candidate"] for q in quotes),

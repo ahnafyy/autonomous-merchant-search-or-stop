@@ -1,8 +1,8 @@
 name: Bounded catalog pilot
 on:
   push:
-    branches: [research/edition-verification]
-    paths: ['research/pilots/books-03.json']
+    branches: [research/structured-catalog-fields]
+    paths: ['research/pilots/books-04.json']
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 7
     env:
       PYTHONPATH: packages/python/src
-      PLAN: research/pilots/books-03.json
+      PLAN: research/pilots/books-04.json
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,7 +25,7 @@ jobs:
         run: |
           git rev-parse --verify HEAD^
           if git cat-file -e "HEAD^:$PLAN" 2>/dev/null; then exit 1; fi
-          echo "7e9043f72758dc5e90d9a6aba81dfd788555ca0860a7dceecde12f2a2471f53c  $PLAN" | sha256sum --check
+          echo "0b8c70a1bd7219823a4d25bd15451a432f7fa22316d1d4f4530f30fdb1a16b9e  $PLAN" | sha256sum --check
           python -m scripts.edition_pilot --plan "$PLAN"
       - name: Collect once, no retries or redirects
         run: python -m scripts.edition_pilot --plan "$PLAN" --live

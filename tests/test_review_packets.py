@@ -107,3 +107,30 @@ def test_third_pilot_archive():
     assert report["links"] == 20
     assert report["explicit_new"] == report["explicit_single"] == 0
     assert len({r["packet_id"] for r in json.loads((folder / "identities.json").read_text())}) == 25
+
+
+def test_structured_descriptions_and_identifiers_are_examined_but_not_stored():
+    p = product()
+    p["description"] = {"html": "<em>Paperback</em>"}
+    v = p["variants"][0]
+    v.update(
+        description={"plain": E["isbn"] + " " + E["author"] + " private body"},
+        barcodes=[{"type": "ISBN", "value": E["isbn"]}],
+        condition=["new"],
+        sku="local",
+    )
+    row = variant_rows(DOMAIN, [p], "now")[0]
+    row["facts"] = rp.annotate(p, row, E)
+    packet, details = rp.split(row, E, ep.screen(row, E))
+    assert details["candidate"] and packet["flags"]["explicit_code"]
+    for key in [
+        "description_has_isbn",
+        "description_has_binding",
+        "barcode_array_present",
+        "variant_description_present",
+        "author_in_metadata",
+        "explicit_new",
+    ]:
+        assert packet["facts"][key]
+    assert not packet["facts"]["explicit_single"]
+    assert "private body" not in json.dumps(packet)

@@ -54,6 +54,65 @@ def _options(variant: dict) -> list[list[str]] | None:
     return [[k, v] for k, v in sorted(result.items())]
 
 
+def _codes(variant: dict) -> tuple[str, bool]:
+    """Validate *every* identifier, retaining only unambiguous GTIN-compatible codes."""
+    ids = [
+        gtin(variant[k])
+        for k in ("gtin", "barcode", "upc", "ean", "isbn13")
+        if variant.get(k) not in ("", None)
+    ]
+    barcodes = variant.get("barcodes", [])
+    if not isinstance(barcodes, list):
+        return "", True
+    lengths = {
+        "gtin": {8, 12, 13, 14},
+        "ean": {8, 13},
+        "jan": {8, 13},
+        "upc": {12},
+        "isbn": {13},
+        "isbn13": {13},
+        "isbn-13": {13},
+    }
+    for entry in barcodes:
+        if not isinstance(entry, dict):
+            return "", True
+        kind, value = clean(entry.get("type")), text(entry.get("value"))
+        if len(value) not in lengths.get(kind, set()):
+            return "", True
+        if kind.startswith("isbn") and not value.startswith(("978", "979")):
+            return "", True
+        ids.append(gtin(value))
+    code = ids[0] if ids and len(set(ids)) == 1 else ""
+    return code, bool(ids and not code)
+
+
+def _condition(variant: dict, product: dict) -> str:
+    raw = variant.get("condition", product.get("condition"))
+    if raw is None:
+        return ""
+    if isinstance(raw, list):
+        # Only an unqualified new label supports the new-item cohort.
+        if len(raw) != 1 or not clean(raw[0]):
+            return "unresolved"
+        return clean(raw[0])
+    return clean(raw) or "unresolved"
+
+
+def _basis(variant: dict, product: dict):
+    basis = variant.get("sale_basis", product.get("sale_basis", "each"))
+    unit = variant.get("quantity_unit", product.get("quantity_unit"))
+    if unit is None:
+        return basis
+    if not isinstance(unit, dict) or unit.get("unit") != "C62":
+        return "unresolved"
+    if any(
+        type(unit.get(k, v)) is not int or unit.get(k, v) != v
+        for k, v in (("scale", 0), ("increment", 1))
+    ):
+        return "unresolved"
+    return basis
+
+
 def variant_rows(domain: str, products: list[dict], observed_at: str) -> list[dict]:
     """Keep missing values as missing. Price range minima belong to the parent."""
     rows = []
@@ -68,13 +127,7 @@ def variant_rows(domain: str, products: list[dict], observed_at: str) -> list[di
             available = variant.get("availability")
             if isinstance(available, dict):
                 available = available.get("available")
-            ids = [
-                variant[k]
-                for k in ("gtin", "barcode", "upc", "ean", "isbn13")
-                if variant.get(k) not in ("", None)
-            ]
-            codes = {gtin(item) for item in ids}
-            code = next(iter(codes)) if len(codes) == 1 else ""
+            code, conflict = _codes(variant)
             brand = variant.get("brand") or product.get("brand")
             if isinstance(brand, dict):
                 brand = brand.get("name")
@@ -95,10 +148,11 @@ def variant_rows(domain: str, products: list[dict], observed_at: str) -> list[di
                 "model": text(variant.get("mpn") or variant.get("model")),
                 "options": _options(variant),
                 "gtin": code,
-                "identifier_conflict": bool(ids and not code),
-                "condition": clean(variant.get("condition") or product.get("condition")),
+                "identifier_conflict": conflict,
+                "barcode_array_present": "barcodes" in variant,
+                "condition": _condition(variant, product),
                 "pack": variant.get("pack_quantity", product.get("pack_quantity")),
-                "sale_basis": variant.get("sale_basis", product.get("sale_basis", "each")),
+                "sale_basis": _basis(variant, product),
                 "available": available if type(available) is bool else None,
                 "price_amount": amount if type(amount) is int and amount > 0 else None,
                 "price_currency": currency,
@@ -192,10 +246,24 @@ def match_offers(
                 or review.get("decision") != "match"
                 or not text(review.get("evidence"))
                 or not text(review.get("key"))
+                or not text(review.get("review_id"))
+                or review.get("company_id") != company
+                or not text(review.get("company_evidence"))
+                or review.get("condition") != "new"
+                or not text(review.get("condition_evidence"))
+                or type(review.get("pack")) is not int
+                or review.get("pack") != 1
+                or not text(review.get("pack_evidence"))
+                or not text(review.get("option_evidence"))
+                or (
+                    row.get("pack") is not None
+                    and (type(row["pack"]) is not int or row["pack"] != 1)
+                )
             ):
                 excluded["unreviewed"] += 1
                 continue
-            key = "review:" + review["key"]
+            key = "review:" + text(review["key"])
+            row = {**row, "condition": "new", "pack": 1}
         elif code:
             key = "gtin:" + code
         else:

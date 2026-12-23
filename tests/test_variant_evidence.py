@@ -96,7 +96,19 @@ def test_review_required_and_bound_to_variant():
     assert len(match_offers(rows)[0]) == 1
     companies = {r["domain"]: r["domain"] for r in rows}
     approved = {
-        fingerprint(r): {"key": "test-book", "decision": "match", "evidence": "fixture"}
+        fingerprint(r): {
+            "key": "test-book",
+            "decision": "match",
+            "evidence": "fixture",
+            "review_id": "fixture",
+            "company_id": r["domain"],
+            "company_evidence": "fixture",
+            "condition": "new",
+            "condition_evidence": "fixture",
+            "pack": 1,
+            "pack_evidence": "fixture",
+            "option_evidence": "fixture",
+        }
         for r in rows
     }
 
@@ -106,10 +118,25 @@ def test_review_required_and_bound_to_variant():
         )
 
     assert not build({}).decks
+    for field in (
+        "review_id",
+        "company_id",
+        "company_evidence",
+        "condition_evidence",
+        "pack_evidence",
+        "option_evidence",
+        "condition",
+        "pack",
+    ):
+        incomplete = deepcopy(approved)
+        del incomplete[fingerprint(rows[0])][field]
+        assert not build(incomplete).decks
     rows[0]["price_amount"] = 200
     assert build(approved).decks[0].cards[0].price_minor == 200
     companies["b.example"] = "a.example"
-    assert not build(approved).decks
+    shared = deepcopy(approved)
+    shared[fingerprint(rows[1])]["company_id"] = "a.example"
+    assert not build(shared).decks
     companies["b.example"] = "b.example"
     rows[0]["title"] = "A different title"
     assert not build(approved).decks
@@ -127,3 +154,46 @@ def test_conflicting_barcode_and_legacy_isolation(tmp_path):
     path.write_text('{"schema_version": 2}\n')
     with pytest.raises(ValueError, match="reviewed"):
         build_ucp_panel_decks(path, observation_date=STAMP[:10])
+
+
+def test_nested_catalog_codes_normalize_without_promoting_ambiguous_ids():
+    p = product()
+    v = p["variants"][0]
+    v.pop("barcode")
+    v["barcodes"] = [{"type": "UPC", "value": BARCODE}, {"type": "GTIN", "value": gtin(BARCODE)}]
+    assert variant_rows("a.example", [p], STAMP)[0]["gtin"] == gtin(BARCODE)
+    for malformed in (
+        None,
+        "foo",
+        True,
+        [{}],
+        ["bad"],
+        [{"type": "ISBN", "value": "4006381333931"}],
+        [{"type": "UPC", "value": "036000291451"}],
+        [{"type": "EAN", "value": "4006381333931"}, {"type": "UPC", "value": BARCODE}],
+    ):
+        v["barcodes"] = malformed
+        row = variant_rows("a.example", [p], STAMP)[0]
+        assert row["identifier_conflict"] and not row["gtin"]
+
+
+def test_unit_and_condition_labels():
+    from autonomous_shopping_optimizer.variant_evidence import reject
+
+    p = product()
+    v = p["variants"][0]
+    v["quantity_unit"] = {"unit": "C62", "scale": 0, "increment": 1}
+    v["condition"] = ["new"]
+
+    def row():
+        return variant_rows("a.example", [p], STAMP)[0]
+
+    assert row()["condition"] == "new" and reject(row()) is None
+    for labels in (["refurbished"], ["new", "secondhand"], [], ["unfamiliar"], False):
+        v["condition"] = labels
+        assert reject(row()) == "condition"
+    del v["condition"]
+    assert row()["condition"] == ""
+    for unit in [{"unit": "KGM"}, {"unit": "C62", "scale": 1}, {"unit": "C62", "increment": 2}]:
+        v["quantity_unit"] = unit
+        assert reject(row()) == "non_unit_or_unknown_basis"
