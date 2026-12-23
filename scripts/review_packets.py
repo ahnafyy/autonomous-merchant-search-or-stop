@@ -1,0 +1,159 @@
+"""Price-blind edition screening for the third pilot. No automatic product approvals."""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from autonomous_shopping_optimizer.variant_evidence import clean, digest, fingerprint, text
+
+BINDINGS = {"paperback": r"\b(paperback|softcover)\b", "hardcover": r"\b(hardcover|hardback)\b"}
+PURPOSE = "identity_signal_feasibility_only"
+
+
+def check_plan(plan, root=Path("research/pilots")):
+    if plan["purpose"] != PURPOSE or not re.fullmatch(r"books-\d{2}", plan["id"]):
+        raise ValueError("unknown pilot purpose or ID")
+    old = set()
+    for file in root.glob("books-*.json"):
+        if file.stem == plan["id"]:
+            continue
+        other = json.loads(file.read_text())
+        old.update(item["isbn"] for item in other.get("editions", []))
+    for e in plan["editions"]:
+        ref = urlsplit(e["publisher"])
+        if not clean(e.get("author")) or e["isbn"] in old:
+            raise ValueError("missing author or previously attempted edition")
+        if ref.scheme != "https" or ref.netloc not in {
+            "www.penguinrandomhouse.com",
+            "www.simonandschuster.com",
+        }:
+            raise ValueError("unrecognized reference")
+
+
+def _listing(product, domain):
+    source = text(product.get("url"))
+    try:
+        link = urlsplit(source)
+    except ValueError:
+        return None
+    hosts = {domain, "www." + domain}
+    if link.scheme != "https" or link.netloc not in hosts:
+        return None
+    if not re.fullmatch(r"/products/[a-zA-Z0-9_-]{1,250}/?", link.path):
+        return None
+    return f"https://{link.netloc}{link.path}"
+
+
+def annotate(product, row, edition):
+    """Evaluate facts in memory. Do not export descriptions, raw IDs or URL parameters."""
+    desc = clean(html.unescape(re.sub("<[^>]*>", " ", text(product.get("description")))))
+    details = " ".join(clean(row[k]) for k in ("title", "variant_title", "brand"))
+    options = clean(str(row["options"]))
+    all_text = " ".join((details, options, desc))
+    description_ids = set(re.findall(r"(?<!\d)97[89][0-9]{10}(?!\d)", desc))
+    bindings = {key for key, pattern in BINDINGS.items() if re.search(pattern, desc)}
+    pack = row.get("pack")
+    return {
+        "listing": _listing(product, row["domain"]),
+        "only_variant_in_result": len(product["variants"]) == 1,
+        "author_in_metadata": clean(edition["author"]) in all_text,
+        "description_present": bool(desc),
+        "description_has_isbn": edition["isbn"] in description_ids,
+        "additional_isbn": bool(description_ids - {edition["isbn"]}),
+        "description_has_binding": edition["format"] in bindings,
+        "other_binding_in_description": bool(bindings - {edition["format"]}),
+        "format_or_condition_warning": bool(
+            re.search(
+                r"\b(pre[- ]?owned|second[- ]hand|damaged|remainder copy|used copy|"
+                r"boxed set|large print|signed edition|multiple copies|audiobook|e[- ]?book)\b",
+                all_text,
+            )
+        ),
+        "explicit_new": row["condition"] == "new",
+        "explicit_single": type(pack) is int and pack == 1,
+        "other_pack": pack is not None and not (type(pack) is int and pack == 1),
+        "option_count": len(row["options"]) if row["options"] is not None else None,
+    }
+
+
+def split(row, edition, screened):
+    """The packet ID binds eligibility-independent attributes, never price or availability."""
+    facts = row["facts"]
+    identity = {
+        "isbn": edition["isbn"],
+        "domain": row["domain"],
+        "publisher": edition["publisher"],
+        "fingerprint": fingerprint(row),
+        "flags": screened["flags"],
+        "facts": facts,
+    }
+    token = digest(identity)
+    # The price-blind side contains no analyst-assigned inclusion decision.
+    quote = {
+        "packet_id": token,
+        "observed_at": row["observed_at"],
+        "price_minor": row["price_amount"],
+        "source": row["price_source"],
+        "currency": row["price_currency"],
+        "available": row["available"],
+        "candidate": screened["candidate"],
+        "rejection": screened["rejection"],
+    }
+    return {"packet_id": token, **identity}, quote
+
+
+def _encode(rows):
+    return (json.dumps(rows, indent=2, sort_keys=True) + "\n").encode()
+
+
+def write_packets(out, pairs, metrics):
+    for filename, rows in [
+        ("identities", [i for i, _ in pairs]),
+        ("quotes", [q for _, q in pairs]),
+    ]:
+        raw = _encode(rows)
+        metrics[filename + "_sha256"] = hashlib.sha256(raw).hexdigest()
+        (out / (filename + ".json")).write_bytes(raw)
+
+
+def audit(folder):
+    """Check one saved batch offline without fitting a policy or reporting prices."""
+    summary = json.loads((folder / "summary.json").read_text())
+    if summary["purpose"] != PURPOSE:
+        raise ValueError("not an identity pilot")
+
+    def load(key):
+        raw = (folder / (key + ".json")).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != summary[key + "_sha256"]:
+            raise ValueError("bad archive digest")
+        return json.loads(raw)
+
+    identities, quotes = load("identities"), load("quotes")
+    counts = Counter()
+    for row, quote in zip(identities, quotes, strict=True):
+        token = row.pop("packet_id")
+        if digest(row) != token or token != quote["packet_id"]:
+            raise ValueError("misaligned records")
+        counts[row["domain"], row["isbn"]] += 1
+    expected = {
+        (c["domain"], c["isbn"]): c["variants"] for c in summary["calls"] if c["status"] == "ok"
+    }
+    if counts != Counter(expected) or len(identities) != summary["variants"]:
+        raise ValueError("record counts differ")
+    return {
+        "calls": len(summary["calls"]),
+        "refusals": summary["refusals"],
+        "rows": len(identities),
+        "candidates": sum(q["candidate"] for q in quotes),
+        "binding_in_title_or_option": sum(r["flags"]["binding_agrees"] for r in identities),
+        "binding_in_description": sum(r["facts"]["description_has_binding"] for r in identities),
+        "links": sum(bool(r["facts"]["listing"]) for r in identities),
+        "explicit_new": sum(r["facts"]["explicit_new"] for r in identities),
+        "explicit_single": sum(r["facts"]["explicit_single"] for r in identities),
+    }

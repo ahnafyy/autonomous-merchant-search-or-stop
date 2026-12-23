@@ -9,14 +9,15 @@ import re
 import time
 import urllib.error
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from autonomous_shopping_optimizer.variant_evidence import clean, fingerprint, gtin, reject
 
+from scripts import review_packets
 from scripts.catalog_pilot import collect, preflight
-
-BINDINGS = {"paperback": r"\b(paperback|softcover)\b", "hardcover": r"\b(hardcover|hardback)\b"}
+from scripts.review_packets import BINDINGS
 
 
 def screen(row, edition):
@@ -64,7 +65,7 @@ def screen(row, edition):
     }
 
 
-def run(plan, out):
+def validate(plan):
     targets = preflight(plan)
     editions = plan["editions"]
     if len(editions) != len({e["isbn"] for e in editions}):
@@ -81,11 +82,21 @@ def run(plan, out):
         for e in editions
     ):
         raise ValueError("invalid edition plan")
+    if plan.get("purpose"):
+        review_packets.check_plan(plan)
+    return targets
+
+
+def run(plan, out):
+    targets = validate(plan)
+    editions = plan["editions"]
+    separate = plan.get("purpose") == review_packets.PURPOSE
+    pairs = []
     out.mkdir(parents=True, exist_ok=False)
     start = datetime.now(UTC).isoformat()
     metrics = {
         "started": start,
-        "purpose": "edition_feasibility_only",
+        "purpose": plan.get("purpose", "edition_feasibility_only"),
         "plan": plan,
         "calls": [],
         "refusals": [],
@@ -98,11 +109,18 @@ def run(plan, out):
                 time.sleep(2.1)
             record = {"domain": domain, "isbn": edition["isbn"]}
             try:
-                offers, status = collect(domain, pin, edition["isbn"])
+                describe = partial(review_packets.annotate, edition=edition) if separate else None
+                offers, status = collect(domain, pin, edition["isbn"], describe=describe)
                 candidates = [screen(r, edition) for r in offers]
                 if sum(c["candidate"] for c in candidates) > 1:
                     for c in candidates:
                         c.update(candidate=False, rejection="ambiguous_results")
+                if separate:
+                    result_pairs = [
+                        review_packets.split(row, edition, c)
+                        for row, c in zip(offers, candidates, strict=True)
+                    ]
+                    pairs.extend(result_pairs)
                 rows.extend(candidates)
                 record.update(status, candidates=sum(c["candidate"] for c in candidates))
             except urllib.error.HTTPError as exc:
@@ -120,11 +138,16 @@ def run(plan, out):
     }
     metrics["variants"] = len(rows)
     metrics["finished"] = datetime.now(UTC).isoformat()
-    payload = json.dumps(rows, indent=2, sort_keys=True) + "\n"
-    metrics["records_sha256"] = hashlib.sha256(payload.encode()).hexdigest()
-    (out / "editions.json").write_text(payload)
+    if separate:
+        review_packets.write_packets(out, pairs, metrics)
+    else:
+        payload = json.dumps(rows, indent=2, sort_keys=True) + "\n"
+        metrics["records_sha256"] = hashlib.sha256(payload.encode()).hexdigest()
+        (out / "editions.json").write_text(payload)
     (out / "summary.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps({k: v for k, v in metrics.items() if k not in ("calls", "plan")}))
+    if separate:
+        print(json.dumps(review_packets.audit(out)))
     return int(not rows)
 
 
@@ -134,6 +157,6 @@ if __name__ == "__main__":
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
-    preflight(plan)
+    validate(plan)
     if args.live:
         raise SystemExit(run(plan, Path("pilot-output")))

@@ -63,7 +63,7 @@ def preflight(plan, data=DATA):
         and e["side_effect_free"] is True
         and e["exact_product_lookup"] is True
         and not e.get("auth_env_var")
-        and e["rate_limit_per_minute"] >= 1
+        and e["rate_limit_per_minute"] >= 30
     }
     history = json.loads((data / "gtin-scan-2026-08-02.json").read_text())
     pins = {item["domain"]: item.get("mcp_endpoint") for item in history["domains"]}
@@ -71,6 +71,10 @@ def preflight(plan, data=DATA):
         s.split("#")[0].strip().lower()
         for s in (data / "crawler-denylist.txt").read_text().splitlines()
     }
+    # The fixed pause is valid only for endpoints allowing at least 30/minute.
+    # Persisted pilot refusals apply even before the next denylist sync.
+    for prior in (data.parent / "pilots").glob("*/summary.json"):
+        deny.update(json.loads(prior.read_text())["refusals"])
     targets = {}
     if not 1 <= len(plan["domains"]) <= 10 or len(set(plan["domains"])) != len(plan["domains"]):
         raise ValueError("invalid pilot size")
@@ -102,7 +106,7 @@ def parse_response(data):
     return parsed["products"]
 
 
-def collect(domain, pin, query):
+def collect(domain, pin, query, *, describe=None):
     ucp = request(f"https://{domain}/.well-known/ucp")["ucp"]
     services = ucp.get("services", {}).get("dev.ucp.shopping", [])
     if not ucp.get("capabilities", {}).get(CAP):
@@ -127,7 +131,12 @@ def collect(domain, pin, query):
     latency = round((time.monotonic_ns() - start) / 1e6, 2)
     stamp = datetime.now(UTC).isoformat()
     items = parse_response(response)
-    rows = variant_rows(domain, items, stamp)
+    rows = []
+    for item in items:
+        for row in variant_rows(domain, [item], stamp):
+            if describe is not None:
+                row["facts"] = describe(item, row)
+            rows.append(row)
     return rows, {
         "status": "ok",
         "observed_at": stamp,
