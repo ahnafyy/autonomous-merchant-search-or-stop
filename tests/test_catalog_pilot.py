@@ -60,3 +60,23 @@ def test_refusal_and_denylist(monkeypatch, tmp_path):
     assert m["variant_count"] == 0
     with pytest.raises(ValueError):
         p.preflight({"domains": ["not-in-inventory.example"]})
+
+
+def test_publisher_anchor_is_required():
+    from autonomous_shopping_optimizer.variant_evidence import variant_rows
+
+    from scripts.edition_pilot import screen
+
+    edition = {"isbn": "9780743273565", "title": "The Great Gatsby", "format": "paperback"}
+    v = {
+        "sku": edition["isbn"],
+        "id": "v",
+        "availability": {"available": True},
+        "price": {"currency": "USD", "amount": 1200},
+    }
+    p = {"title": "The Great Gatsby", "variants": [v]}
+    row = variant_rows("store.example", [p], "2026-12-23T00:00:00Z")[0]
+    assert screen(row, edition)["candidate"]
+    assert not screen(dict(row, merchant_sku="11734"), edition)["candidate"]
+    for title in ("A different edition", "The Great Gatsby Hardcover", "The Great Gatsby Workbook"):
+        assert not screen(dict(row, title=title), edition)["candidate"]

@@ -2,7 +2,7 @@ name: Bounded catalog pilot
 on:
   push:
     branches: [research/catalog-pilot]
-    paths: ['research/pilots/books-01.json']
+    paths: ['research/pilots/books-02.json']
 permissions:
   contents: read
 jobs:
@@ -20,9 +20,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Check frozen scope
-        run: python scripts/catalog_pilot.py --plan research/pilots/books-01.json
-      - name: Collect one catalog page per eligible store
-        run: python scripts/catalog_pilot.py --plan research/pilots/books-01.json --live
+        run: python -m scripts.edition_pilot --plan research/pilots/books-02.json
+      - name: Collect one page per eligible store and edition
+        run: python -m scripts.edition_pilot --plan research/pilots/books-02.json --live
       - uses: actions/upload-artifact@v7
         if: always()
         with:
