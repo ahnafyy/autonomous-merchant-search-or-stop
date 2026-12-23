@@ -90,3 +90,20 @@ def test_duplicate_plan_or_bad_author_and_reference_fail_offline():
     ):
         with pytest.raises(ValueError):
             ep.validate({**PLAN, "editions": [{**E, **replacement}]})
+
+
+def test_third_pilot_archive():
+    folder = Path("data/pilots/books-03")
+    summary = json.loads((folder / "summary.json").read_text())
+    assert summary["plan"] == PLAN
+    assert summary["billing_usd"] is None
+    assert summary["refusals"] == []
+    assert all(c["status"] == "ok" for c in summary["calls"])
+    pairs = {(c["domain"], c["isbn"]) for c in summary["calls"]}
+    assert pairs == {(d, e["isbn"]) for d in PLAN["domains"] for e in PLAN["editions"]}
+    report = rp.audit(folder)
+    assert report["calls"] == report["candidates"] == report["rows"] == 25
+    assert report["binding_in_title_or_option"] == 10
+    assert report["links"] == 20
+    assert report["explicit_new"] == report["explicit_single"] == 0
+    assert len({r["packet_id"] for r in json.loads((folder / "identities.json").read_text())}) == 25

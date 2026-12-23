@@ -86,3 +86,31 @@ regenerate orders and refit. A missing result indicates too few surviving groups
 This diagnostic cannot establish merchant-independent sampling. The planning
 simulator estimates conditional precision only. Before locking a sample size,
 include calibration variability and owner dependence in the design simulation.
+
+## Third pilot, held out of policy scoring
+
+[Run 51459777103](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51459777103)
+completed 25 searches for five new editions at five sellers on December 23.
+It returned 25 candidates. Ten identified the expected binding in title or
+option text and 20 supplied a same-store listing link retained by the filter.
+The median catalog request took 272.47 ms. No refusal was recorded.
+No quote is authorized for scoring. Neither an explicit new condition nor an
+explicit single-pack field was recognized. The identity and quote files in
+data/pilots/books-03 are separate to facilitate screening. Both are public
+development data. Separation alone does not establish independent blinding.
+
+The ISBN Agency [distinguishes edition and product form](https://www.isbn-international.org/index.php/node/10).
+A SKU matching the publisher's ISBN is still a merchant-local field. Two example
+listings for Educated, [Past Forward](https://pastforward.org/products/educated-a-memoir-9780399590528)
+and [WR Book House](https://www.whiterainbookhouse.com/products/educated-tara-westover-9780399590528),
+show the paperback and ISBN on a product page. These spot checks do not verify
+pack, condition or owner independence. No third seller has been adjudicated.
+The next stage must record evidence separately for each listing and seller.
+
+The first three pilots checked scalar variant identifiers. The third also
+checked plain string descriptions. These historical counts measure parser
+coverage. They cannot exclude signals in arrays or nested fields, as in
+the [catalog specification](https://ucp.dev/2026-04-08/specification/catalog/).
+The raw responses were discarded. Preserve these outputs and use new products
+for the updated parser. Do not add this development run to the two original
+manuscript pilots without updating the claim ledger and build together.
