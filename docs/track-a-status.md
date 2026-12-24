@@ -324,9 +324,11 @@ The helper checks digests, accounting, canonical overlap including ISBN/GTIN
 aliases, chronological separation, minimum observed coverage and the frozen
 schedule. It returns the primary comparison, owner omission diagnostics and
 each declared secondary fit. The recorded calendar duration and the number of
-distinct observed evaluation days are separate quantities. Secondary intervals
-are pointwise within each schedule. They do not quantify a serial-versus-batch
-difference. Finish the inclusion protocol and independent eligibility review
+distinct observed evaluation days are separate quantities. The runner also returns secondary-minus-primary adaptive loss when the
+two schedules use the same objective. Each refit uses the same calibration
+and holdout product resamples and the same seller orders for those schedules.
+Different objectives have different units. All intervals are pointwise and
+do not adjust for shared owners. Finish the inclusion protocol and independent eligibility review
 before issuing a lock.
 
 ## December 24, 2026 · sensitivity and retrieval reconciliation
@@ -435,7 +437,8 @@ hashes for the complete frozen archive. Commit any additional pilot plans
 before the freeze and canonical exclusions for exploratory products that
 were absent from those plans. A synthetic test shows how a serial dollar
 primary analysis can be accompanied by a separate normalized fit and a
-two-call parallel schedule. The runner reports actual observed days in
+two-call parallel schedule. It checks the paired parallel-minus-serial
+estimate with varying product prices on synthetic data. The runner reports actual observed days in
 addition to the elapsed window. There is no empirical lock or result.
 
 Checked the five feasibility jobs' logs and artifact metadata on December
@@ -448,3 +451,38 @@ pass did not obtain enough eligible independent sellers to start a live
 batch. Use listing-specific evidence and disjoint product codes to design
 the next pilot. Keep the seven historical claim checks within their existing
 scope.
+
+## Input access audit
+
+The working archive contains 26 pinned input files. The standalone checker
+can read all of them from the existing checkout. A new reader needs the
+files as well as their hashes. Keep the internal bundle separate from the
+public author-identified repository when evaluating reviewer access.
+
+| Inputs | Provenance and access to resolve |
+|---|---|
+| 10 September daily observation files | Project collection records with seller domain, local code, price and presence. Identify source terms at collection, and assess whether the specific derived price and presence records can be deposited. |
+| September 2 expanded catalog | Merchant-derived titles link domains and codes to the screen. Review rights and disclosure separately for the titles. A derived flag alone can rerun deletion logic but cannot reproduce the title screen. |
+| Observation quality log | Project-produced date and pipeline evidence. Inspect for identifiers and references before sharing. |
+| Archived global-catalog report | Project-produced report from a recovered query prefix. Its retained summaries can be verified as inputs. The original external responses cannot currently be reconstructed. |
+| 13 files across five pilots | Original project metrics, edition/search observations and split packets. Verify permitted use of listing-specific URLs and identifier evidence. Document which observations may be redistributed and preserve the disjoint pilot status. |
+
+The repository's code and manuscript licenses do not establish rights to
+archive merchant-derived data. The next milestone is an author-independent
+read test of a permitted anonymous archive, including confirmation that a
+reader can obtain every file required by the stated scope. The journal
+[requires data accessibility for Track A](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions).
+Record each source decision and its supporting terms before finalizing the
+artifact or attesting to public deposit.
+
+[Open Prices](https://huggingface.co/datasets/openfoodfacts/open-prices) is a
+documented open-data lead for a separate retail-price benchmark. Its dataset
+card specifies ODbL for price data and a distinct license for proof images.
+It supplies barcode, unit, currency, store location, date and proof type.
+Receipt and shelf-tag observations cannot establish a live online quote or
+availability at a particular time. Coverage across independent US sellers
+and same-day products has not been measured. A future bounded feasibility
+check would need to screen discounts, packaged units, same-day overlap and
+independent ownership. Avoid copying receipt images, contributor identifiers
+or location fields unnecessary to the study. This lead has not been added to
+the locked design or collected in this pass.

@@ -191,16 +191,16 @@ def _contrast(products):
     return fmean(v["scale_aware"]["loss"] - v["fixed"]["loss"] for v in products.values())
 
 
-def compare_reviewed(calibration, evaluation, config, schedule, objective, *, refits):
-    """Bootstrap both disjoint sets independently. One fit per replicate and objective."""
-    validate_split(calibration, evaluation)
-    if type(refits) is not int or refits < 40:
-        raise ValueError("at least 40 draws needed for percentile endpoints")
-    if config["permutations_per_product"] < 1 or config["maximum_reveals"] < 2:
-        raise ValueError("invalid replay budget")
-    train = list(paths(calibration, config))
-    test = list(paths(evaluation, config))
-    fixed, products = _score(train, test, schedule, objective)
+def _arm_loss(products, name):
+    return fmean(v[name]["loss"] for v in products.values())
+
+
+def _pointwise_interval(draws):
+    endpoints = quantiles(draws, n=40, method="inclusive")
+    return [endpoints[0], endpoints[-1]]
+
+
+def _reviewed_summary(calibration, test, config, schedule, objective, fixed, products):
     averages = {
         name: {
             metric: fmean(v[name][metric] for v in products.values())
@@ -208,14 +208,6 @@ def compare_reviewed(calibration, evaluation, config, schedule, objective, *, re
         }
         for name in next(iter(products.values()))
     }
-    fitting, scoring = _by_product(train), _by_product(test)
-    if min(len(fitting), len(scoring)) < 2:
-        raise ValueError("insufficient independent product groups")
-    rng = random.Random(config["random_seed"])
-    draws = []
-    for _ in range(refits):
-        _, boot = _score(_resample(fitting, rng), _resample(scoring, rng), schedule, objective)
-        draws.append(_contrast(boot))
     # Replay the historical implementation as a separate descriptive comparator.
     # It fits normalized deck-level losses, even when evaluated in dollars.
     historical = None
@@ -237,19 +229,87 @@ def compare_reviewed(calibration, evaluation, config, schedule, objective, *, re
             "calls": fmean(fmean(v[1] for v in obs) for obs in totals.values()),
             "fit": "historical normalized deck-level rule",
         }
-    percentiles = quantiles(draws, n=40, method="inclusive")
     return {
         "objective": objective,
         "fixed_depth": fixed,
         "original_serial": historical,
-        "calibration_groups": len(fitting),
-        "groups": len(scoring),
+        "groups": len(products),
         "arms": averages,
         "scale_aware_minus_fixed": _contrast(products),
-        "refits": refits,
-        "pointwise_interval": [percentiles[0], percentiles[-1]],
         "dependence": "product resampling only, shared merchant sensitivity required",
     }
+
+
+def compare_reviewed_design(calibration, evaluation, config, primary, secondary, *, refits):
+    """Refit declared comparisons using common product and seller-order draws.
+
+    Within each replicate, sample calibration and evaluation products separately.
+    Use both samples in every scenario. A cross-schedule contrast compares the
+    scale-aware policies and requires the same outcome units.
+    """
+    validate_split(calibration, evaluation)
+    if type(refits) is not int or refits < 40:
+        raise ValueError("at least 40 draws needed for percentile endpoints")
+    if config["permutations_per_product"] < 1 or config["maximum_reveals"] < 2:
+        raise ValueError("invalid replay budget")
+    if "primary" in secondary:
+        raise ValueError("reserve the primary comparison name")
+    train = list(paths(calibration, config))
+    test = list(paths(evaluation, config))
+    fitting, scoring = _by_product(train), _by_product(test)
+    if min(len(fitting), len(scoring)) < 2:
+        raise ValueError("insufficient independent product groups")
+
+    specs = {"primary": primary, **secondary}
+    matched = [name for name, spec in secondary.items() if spec[0] == primary[0]]
+    summaries = {}
+    for name, (objective, schedule) in specs.items():
+        fixed, products = _score(train, test, schedule, objective)
+        summaries[name] = _reviewed_summary(
+            calibration, test, config, schedule, objective, fixed, products
+        )
+
+    rng = random.Random(config["random_seed"])
+    within_draws = {name: [] for name in specs}
+    paired_draws = {name: [] for name in matched}
+    for _ in range(refits):
+        train_draw = _resample(fitting, rng)
+        test_draw = _resample(scoring, rng)
+        adaptive_loss = {}
+        for name, (objective, schedule) in specs.items():
+            _, boot = _score(train_draw, test_draw, schedule, objective)
+            within_draws[name].append(_contrast(boot))
+            adaptive_loss[name] = _arm_loss(boot, "scale_aware")
+        for name in matched:
+            paired_draws[name].append(adaptive_loss[name] - adaptive_loss["primary"])
+    for name, summary in summaries.items():
+        summary.update(
+            calibration_groups=len(fitting),
+            refits=refits,
+            pointwise_interval=_pointwise_interval(within_draws[name]),
+        )
+
+    def adaptive_mean(name):
+        return summaries[name]["arms"]["scale_aware"]["loss"]
+
+    return summaries, {
+        name: {
+            "objective": primary[0],
+            "estimand": "scale-aware loss under secondary schedule minus primary schedule",
+            "difference": adaptive_mean(name) - adaptive_mean("primary"),
+            "pointwise_interval": _pointwise_interval(paired_draws[name]),
+            "refits": refits,
+        }
+        for name in matched
+    }
+
+
+def compare_reviewed(calibration, evaluation, config, schedule, objective, *, refits):
+    """Bootstrap the adaptive versus fixed contrast in one objective and schedule."""
+    comparisons, _ = compare_reviewed_design(
+        calibration, evaluation, config, (objective, schedule), {}, refits=refits
+    )
+    return comparisons["primary"]
 
 
 def plan_precision(differences, sizes, *, half_width, seed, replicates):

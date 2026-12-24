@@ -8,6 +8,7 @@ from autonomous_shopping_optimizer.prospective import (
     _fit,
     _state,
     compare_reviewed,
+    compare_reviewed_design,
     plan_precision,
     validate_split,
 )
@@ -122,3 +123,20 @@ def test_original_serial_and_shared_merchant_deletions():
     assert result[0]["evaluation_groups"] == 1
     assert result[0]["scale_aware_minus_fixed"] is None
     assert result[-1]["evaluation_groups"] == 2
+
+
+def test_serial_batched_pairing_keeps_price_variation_out_of_constant_difference():
+    train = [deck("a", 10, [100] * 3), deck("b", 10, [500] * 3)]
+    test = [deck("c", 11, [200] * 3), deck("d", 12, [10000] * 3)]
+    primary = ("usd", Schedule(5, 2))
+    secondary = {
+        "parallel": ("usd", Schedule(5, 2, 2)),
+        "parallel_normalized": ("normalized", Schedule(5, 2, 2)),
+    }
+    summaries, paired = compare_reviewed_design(train, test, CFG, primary, secondary, refits=48)
+    assert summaries["primary"] == compare_reviewed(train, test, CFG, primary[1], "usd", refits=48)
+    assert list(paired) == ["parallel"]
+    # One extra call, same cost for the first round. Paired resampling
+    # cancels large price differences between the two held-out products.
+    assert paired["parallel"]["difference"] == pytest.approx(0.05)
+    assert paired["parallel"]["pointwise_interval"] == pytest.approx([0.05, 0.05])

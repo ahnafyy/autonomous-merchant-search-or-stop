@@ -112,6 +112,11 @@ def test_valid_lock_reports_attempted_and_retained(fixture):
     assert batched["arms"]["first"]["calls"] == 1
     assert batched["arms"]["scale_aware"]["calls"] == 2
     assert batched["original_serial"] is None
+    assert set(output["cross_schedule"]) == {"paired_batches"}
+    assert output["cross_schedule"]["paired_batches"]["difference"] == pytest.approx(0.07)
+    assert output["cross_schedule"]["paired_batches"]["pointwise_interval"] == pytest.approx(
+        [0.07, 0.07]
+    )
 
 
 def test_rejects_tampered_inputs_and_unexplained_missing_attempts(fixture):

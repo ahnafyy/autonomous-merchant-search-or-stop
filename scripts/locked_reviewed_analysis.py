@@ -13,7 +13,7 @@ from pathlib import Path
 from autonomous_shopping_optimizer.prospective import (
     Schedule,
     company_influence,
-    compare_reviewed,
+    compare_reviewed_design,
     validate_split,
 )
 from autonomous_shopping_optimizer.replay import SellerCard, SellerDeck
@@ -176,13 +176,12 @@ def run_locked(
         "random_seed": lock["seed"],
     }
 
-    def evaluate(spec):
-        objective, schedule = spec
-        return {
-            **compare_reviewed(
-                calibration, evaluation, config, schedule, objective, refits=lock["refits"]
-            ),
-            "schedule": {f.name: getattr(schedule, f.name) for f in fields(Schedule)},
+    summaries, cross_schedule = compare_reviewed_design(
+        calibration, evaluation, config, primary, secondary, refits=lock["refits"]
+    )
+    for name, (_, scenario_schedule) in {"primary": primary, **secondary}.items():
+        summaries[name]["schedule"] = {
+            f.name: getattr(scenario_schedule, f.name) for f in fields(Schedule)
         }
 
     objective, schedule = primary
@@ -194,8 +193,9 @@ def run_locked(
         "accepted_evaluation_products": len(accepted),
         "observation_window_days": (end - start).days,
         "observed_evaluation_days": len({day(d) for d in evaluation}),
-        "primary": evaluate(primary),
-        "secondary": {name: evaluate(spec) for name, spec in secondary.items()},
+        "primary": summaries["primary"],
+        "secondary": {name: summaries[name] for name in secondary},
+        "cross_schedule": cross_schedule,
         "owner_sensitivity": company_influence(
             calibration, evaluation, config, schedule, objective
         ),
