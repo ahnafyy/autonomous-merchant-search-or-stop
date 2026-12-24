@@ -172,3 +172,19 @@ def test_structured_pilot_archive_and_price_blind_queue():
     packets[0]["facts"]["explicit_new"] = True
     with pytest.raises(ValueError, match="altered"):
         rp.review_queue(packets)
+
+
+def test_targeted_archive_keeps_title_condition_separate_from_variant_condition():
+    folder = Path("data/pilots/books-05")
+    report = rp.audit(folder)
+    assert report["calls"] == report["rows"] == 4
+    assert report["candidates"] == 3
+    assert report["explicit_new"] == report["explicit_single"] == 0
+    packets = json.loads((folder / "identities.json").read_text())
+    quotes = json.loads((folder / "quotes.json").read_text())
+    labeled = [p for p in packets if p["facts"]["new_in_title_label"]]
+    assert len(labeled) == 1
+    assert labeled[0]["domain"] == "ergodebooks.com"
+    assert not labeled[0]["flags"]["sku_equals_isbn"]
+    assert not next(q for q in quotes if q["packet_id"] == labeled[0]["packet_id"])["candidate"]
+    assert all(p["comparison"]["version"] == 1 for p in packets)

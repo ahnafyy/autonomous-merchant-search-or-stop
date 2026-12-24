@@ -242,3 +242,55 @@ round MONO Zero as model 57305. The Analog Stationer provides a matching model
 code. St. Louis Art Supply and Tokyo Pen Shop both list the product family but
 are on the existing denylist. No new requests were sent to them. This candidate
 does not yet have three eligible independently owned sellers.
+
+[Run 51488422675](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51488422675)
+finished on December 23 Central time (December 24 UTC). All four catalog
+requests succeeded and returned one variant apiece. Three passed the
+initial edition screen. Median catalog search latency was 304.745 ms.
+The archived summary's SHA-256 is
+`a80e0896f374c98f481fca636a8052f52dea1e4f3b6890904d183e7a504e88f8`.
+No refusal was recorded. Billing remains unknown.
+
+The Ergodebooks result had a new-condition suffix in its title but its
+merchant-local SKU did not match the target ISBN and no supported barcode
+was detected. It failed the initial edition screen. The other three
+passed the screen using the ISBN-shaped SKU and title match. Two also
+repeated the ISBN in the description. No offer had structured new
+condition or pack quantity. No independent reviewer accepted a match.
+Keep every edition from books-01 through books-05 out of confirmation.
+
+Before the next catalog batch, secure listing-specific condition, single
+unit, option and legal seller evidence at enough eligible sellers for a
+new development product. A legal name or address can help distinguish
+storefronts. A shared supplier or feed can still correlate prices. If the
+catalog does not carry the necessary fields, prioritize independent
+product-page sources with the exact variant identity rather than repeating
+the same query pattern. Estimate both the raw count of attempted products
+and the reviewed count when choosing the sample. Rebuild the study only
+after the development protocol can produce verified groups.
+
+## Sample planning under shared sellers
+
+`scripts.plan_reviewed_precision.simulate` accepts one reviewed development
+deck per canonical product, candidate counts for calibration and evaluation,
+an objective and cost schedule, and explicit scenario inputs for eligibility,
+owner outages and log-price shifts. Set the scenario assumptions before
+examining held-out prices. In each simulated study, product templates are
+resampled independently in the two waves. Each owner has a persistent price
+shift and a separate wave shift and availability draw shared across that
+wave's products. Quotes are rounded to cents with a one-cent floor. Products
+that lose the required three owners are excluded. Each feasible repetition
+refits the stopping rule and retunes the fixed cap before scoring the next
+wave. Use the feasibility rate and conditional spread of simulated outcomes
+over a sensitivity grid. This is a design diagnostic. It does not substitute
+for a locked minimum relevant effect, a design calibrated on verified
+development products, a sampling interval for the observed contrast, or an
+independent holdout.
+
+The scenario treats product eligibility and owner outages as independent
+draws. For the field plan, test scenarios with and without owner shifts,
+calibrate plausible ranges using only development data where available and
+report any unsupported assumptions. Include enough owners to distinguish
+shared-owner dependence from a single volatile catalog. The synthetic test
+exercises successful refits and coverage loss. No market-based sample count
+can be recommended from the five feasibility pulls.
