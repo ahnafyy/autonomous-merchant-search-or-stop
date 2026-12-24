@@ -322,6 +322,13 @@ def render_diagnostics(results: dict[str, Any]) -> str:
         "CandidateCount": sum(second["counts"].values()),
         "BindingCount": second["with_binding"],
     }
+    later = list(a["split_pilots"].values())
+    pilots = [first, second, *later]
+    fields["AllPilotCalls"] = sum(row["calls"] for row in pilots)
+    fields["LaterRows"] = sum(row["variants"] for row in later)
+    fields["LaterCandidates"] = sum(row["candidates"] for row in later)
+    fields["MinRemoval"] = a["deletion"][1]["minimum_removed"]
+    fields["MinFlagRemoval"] = a["deletion"][1]["minimum_flagged_removed"]
     lines = [_newcommand(k, str(v)) for k,v in fields.items()]
     lines += [r"\newcommand{\IdentityTable}{\begin{tabular}{lrrrr}", r"\toprule",
               r"Screen & Groups & Fee & 95\% interval & All pairs \\", r"\midrule"]
@@ -332,4 +339,34 @@ def render_diagnostics(results: dict[str, Any]) -> str:
         lines.append(f"{name} & {r['n']:,} & {r['fee']:.2f} & "
                      f"[{r['low']:.2f}, {r['high']:.2f}] & {r['exact']:.2f} " + r"\\")
     lines += [r"\bottomrule", r"\end{tabular}}"]
+    lines += [
+        r"\newcommand{\ReversalTable}{\begin{tabular}{rrrr}",
+        r"\toprule",
+        r"Fee (\$) & Cap minus all (\$) & Any code & Flagged only \\",
+        r"\midrule",
+    ]
+    for row in a["deletion"]:
+        limited = row["minimum_flagged_removed"]
+        count = "Infeasible" if limited is None else str(limited)
+        lines.append(
+            f"{row['fee_usd']:g} & {row['cap_minus_exhaustive_usd']:+.2f} & "
+            f"{row['minimum_removed']} & {count} " + r"\\"
+        )
+    lines += [
+        r"\bottomrule\end{tabular}}",
+        r"\newcommand{\RetrievalTable}{\begin{tabular}{lrrrrr}",
+        r"\toprule",
+        r"Run & Calls & Variants & Candidates & Binding & Median ms \\",
+        r"\midrule",
+    ]
+    labels = ["Title", "ISBN", "Separate records", "Nested fields", "Condition check"]
+    for index, (label, pilot) in enumerate(zip(labels, pilots, strict=True)):
+        selected = pilot.get("candidates", sum(pilot.get("counts", {}).values()))
+        candidates = str(selected) if index else "n/a"
+        binding = str(pilot["with_binding"]) if index else "n/a"
+        lines.append(
+            f"{index+1}. {label} & {pilot['calls']} & {pilot['variants']} & "
+            f"{candidates} & {binding} & {pilot['median_ms']:.1f} " + r"\\"
+        )
+    lines += [r"\bottomrule\end{tabular}}"]
     return "\n".join(lines)+"\n"

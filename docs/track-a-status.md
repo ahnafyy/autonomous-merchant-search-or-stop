@@ -158,8 +158,7 @@ and pack references. Validate the handoff from adjudication to analysis on
 development products before freezing any study. Include owner dependence and
 pilot attrition in sample planning. Seek non-book comparators only among
 eligible merchants. Stop repeating feasibility pulls that cannot resolve
-these deficiencies. The manuscript covers pilots one and two. Pilots three
-and four are collection development, separate from its reported analysis.
+these deficiencies. The current manuscript reports all five runs as retrieval checks only.
 
 ## Internal review package
 
@@ -235,7 +234,7 @@ look. The marketplace condition alone does not establish the condition of a UCP
 offer for the same title. The run checks for explicit variant-level fields and
 whether a seller's condition label is detectable without retaining the title.
 The four queries are development work for the new archive and stay out of
-confirmation. The paper's reported pilots and figures are unchanged.
+confirmation. The retrieval table includes this run.
 
 Stationery remains a candidate for a new category. Tombow identifies its silver
 round MONO Zero as model 57305. The Analog Stationer provides a matching model
@@ -325,3 +324,34 @@ schedule. It returns the primary comparison and owner omission diagnostics.
 Eligibility decisions and their source evidence still require independent
 review. Additional objectives and schedules should be registered in advance
 and reported with the primary estimate when the final study is run.
+
+## December 24, 2026 · sensitivity and retrieval reconciliation
+
+The manuscript and claim tests now cover all five runs above (67 searches).
+The last three supplied 41 variant records. Of these, 40 passed the initial
+screen and none supplied both recognized new condition and single-copy
+quantity. Run 51488422675 completed successfully with no refusals. No repeat
+requests were made for this analysis. Keep all five runs out of confirmation.
+The [catalog specification](https://ucp.dev/latest/specification/shopping/catalog/)
+allows the sale unit to describe a sellable pack. A sale unit alone cannot
+establish the number of copies inside it.
+
+For the September diagnostic, the minimum whole-code exclusions that reverse
+the two-offer cap versus exhaustive ranking at the modeled $10.21 fee are
+170 of 1,381, or 208 if restricted to the 950 title flags. This is an adversarial
+subset calculation, unrelated to the probability of an identity error.
+Excluding every flagged code still favors the cap at this fee. Fixed prices
+and actions make the exact calculation possible. It does not bound the
+effect of correcting retained offers or refitting the policy. See the related
+[deletion sensitivity literature](https://doi.org/10.1098/rsta.2025.0001).
+
+Local verification included a full historical rebuild, seven claim checks,
+69 tests outside the pipeline suite, both PDF builds and the internal draft
+bundle. The deletion test covers 10,000 small enumeration cases.
+
+Next, screen explicit variant evidence for condition and pack size, including
+conflicts. Identify a distinct declared source or product set with evidence
+for at least three independent sellers before another bounded pilot. Retain
+the refusal register and avoid repeating the same experiments. Development
+data, prospective precision calculations, the signed-off freeze, fresh
+observation window and data-access review remain open.

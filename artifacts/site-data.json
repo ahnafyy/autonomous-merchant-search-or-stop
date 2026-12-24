@@ -115,7 +115,7 @@
       "status": "numerical"
     },
     {
-      "detail": "Feasibility accounting only. No policy evaluation.",
+      "detail": "Five archived retrieval checks, with no policy scores.",
       "expected": true,
       "id": "UCP-PILOT-001",
       "limitations": [
@@ -125,7 +125,21 @@
       "passed": true,
       "scope": "Retrieval checks on selected books only.",
       "site_visible": false,
-      "statement": "The two catalog pilots reconcile with their archived measurement records.",
+      "statement": "Five catalog pilots reconcile with their archived records. The last three yielded 41 variants with no joint new-condition and single-pack signal.",
+      "status": "numerical"
+    },
+    {
+      "detail": "Check reversal counts and reconcile exact dollar gaps.",
+      "expected": true,
+      "id": "UCP-DELETION-001",
+      "limitations": [
+        "Adversarial deletion of groups cannot correct the prices of retained offers."
+      ],
+      "observed": true,
+      "passed": true,
+      "scope": "Fixed two-seller cap versus exhaustive dollar cost with uniform first pairs.",
+      "site_visible": false,
+      "statement": "A strict reversal at the middle fee requires at least 170 whole codes, or 208 if only flagged codes may be removed.",
       "status": "numerical"
     }
   ],
@@ -176,6 +190,26 @@
   "results": {
     "empirical_claims_ready": false,
     "identity_audit": {
+      "deletion": [
+        {
+          "cap_minus_exhaustive_usd": 7.326608040945296,
+          "fee_usd": 2.52275,
+          "minimum_flagged_removed": null,
+          "minimum_removed": 252
+        },
+        {
+          "cap_minus_exhaustive_usd": -2.5638908815056536,
+          "fee_usd": 10.21,
+          "minimum_flagged_removed": 208,
+          "minimum_removed": 170
+        },
+        {
+          "cap_minus_exhaustive_usd": -22.306933707615098,
+          "fee_usd": 25.555,
+          "minimum_flagged_removed": null,
+          "minimum_removed": 953
+        }
+      ],
       "edition_pilot": {
         "calls": 20,
         "counts": {
@@ -223,6 +257,47 @@
           "n": 431,
           "raw_all": 1225.369984532096,
           "raw_two": 1236.9891841889018
+        }
+      },
+      "split_pilots": {
+        "books-03": {
+          "billing_usd": null,
+          "both": 0,
+          "calls": 25,
+          "candidates": 25,
+          "median_ms": 272.47,
+          "new": 0,
+          "refusals": 0,
+          "single": 0,
+          "success": 25,
+          "variants": 25,
+          "with_binding": 10
+        },
+        "books-04": {
+          "billing_usd": null,
+          "both": 0,
+          "calls": 12,
+          "candidates": 12,
+          "median_ms": 492.47499999999997,
+          "new": 0,
+          "refusals": 0,
+          "single": 0,
+          "success": 12,
+          "variants": 12,
+          "with_binding": 6
+        },
+        "books-05": {
+          "billing_usd": null,
+          "both": 0,
+          "calls": 4,
+          "candidates": 3,
+          "median_ms": 304.745,
+          "new": 0,
+          "refusals": 0,
+          "single": 0,
+          "success": 4,
+          "variants": 4,
+          "with_binding": 1
         }
       },
       "title_pilot": {

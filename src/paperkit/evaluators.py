@@ -364,6 +364,34 @@ def evaluate_identity_audit(results: dict[str, Any], claim: Claim) -> ClaimEvalu
 def evaluate_catalog_pilots(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:
     data = results["identity_audit"]
     a, b = data["title_pilot"], data["edition_pilot"]
-    ok = (a["success"] == a["calls"] and b["success"] == b["calls"]
-          and b["with_binding"] <= sum(b["counts"].values()) <= b["variants"])
-    return ClaimEvaluation(ok, ok, True, "Feasibility accounting only. No policy evaluation.")
+    later = list(data["split_pilots"].values())
+    ok = (
+        len(later) == 3
+        and all(x["success"] == x["calls"] and x["refusals"] == 0 for x in (a, b, *later))
+        and sum(x["calls"] for x in (a, b, *later)) == 67
+        and b["with_binding"] <= sum(b["counts"].values()) <= b["variants"]
+        and all(x["with_binding"] <= x["candidates"] <= x["variants"] for x in later)
+        and sum(x["variants"] for x in later) == 41
+        and sum(x["candidates"] for x in later) == 40
+        and all(x["both"] == 0 and x["billing_usd"] is None for x in later)
+    )
+    return ClaimEvaluation(ok, ok, True, "Five archived retrieval checks, with no policy scores.")
+
+
+def evaluate_deletion(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:
+    audit = results["identity_audit"]
+    screen = audit["screens"]["all"]
+    scenarios = results["ucp_direct_panels"]["pandora_replay"]["cost_results"]
+    rows = audit["deletion"]
+    ok = (
+        [row["fee_usd"] for row in rows] == [c["inspection_cost_usd"] for c in scenarios]
+        and [row["minimum_removed"] for row in rows] == [252, 170, 953]
+        and [row["minimum_flagged_removed"] for row in rows] == [None, 208, None]
+        and rows[1]["fee_usd"] == 10.21
+        and all(
+            abs(row["cap_minus_exhaustive_usd"]
+                - screen["extra"] * (screen["exact"] - row["fee_usd"])) <= claim.tolerance
+            for row in rows
+        )
+    )
+    return ClaimEvaluation(ok, ok, True, "Check reversal counts and reconcile exact dollar gaps.")

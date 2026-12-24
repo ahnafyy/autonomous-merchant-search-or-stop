@@ -36,24 +36,87 @@ merchants is removed by resampling codes. The nonmonotonic movement in the
 fee is a reason to withhold a deployment threshold. Even identical titles
 cannot recover variant prices missing from the original data.
 
-\paragraph{Live feasibility checks.}
-In a separate December 2026 pilot, \TitleQueries{} title queries yielded
-\TitleRows{} variant records. Our early parser checked individual identifier
-fields and detected no separate barcode. It did not inspect barcode arrays,
-so this count cannot establish what merchants supplied. We then queried
-publisher-listed identifiers for
-\EditionCount{} editions. Across \EditionQueries{} requests, \EditionRows{}
-variants were returned. Of \CandidateCount{} candidates passing the title,
-identifier, availability and price screen, only \BindingCount{} explicitly
-confirmed the expected binding in the captured option or title fields.
-A missing binding leaves the edition unresolved under this screen.
-No pilot record enters a policy evaluation.
+\paragraph{How many exclusions can change the decision?}
+A screening rule specifies which codes to remove. A complementary question
+asks how few removals could reverse the ranking, even if an analyst chose
+the most influential codes after seeing prices. We use the deletion
+perspective of \citet{giordano2026robustness}. With fixed actions we can
+solve this problem exactly.
+
+Let $D_i(c)$ be the dollar cost of the two-seller cap minus the dollar cost
+of exhaustion for code $i$. We average over every possible first pair on
+each date and then over dates. Set $S=\sum_i D_i(c)$ and suppose $S\ne 0$.
+For every code eligible for deletion, compute
+$z_i=\operatorname{sign}(S)D_i(c)$ and sort these scores from largest to
+smallest. The minimum deletion count for a strict reversal is the first
+$r$ such that
+\[
+    \sum_{j=1}^{r} z_{(j)} > |S|,\qquad r < n .
+\]
+If no prefix qualifies, a reversal is infeasible. To see this, multiply
+the sum on the retained codes by the original sign. The result is $|S|$
+less the sum of the deleted scores. For any $r$, the first $r$ scores
+maximize this reduction, and dividing by the number retained preserves
+the sign. An exact tie does not count as a reversal.
+
+\begin{table}[htbp]
+\centering
+\small
+\ReversalTable
+\caption{Minimum whole-code deletions needed to reverse the cost ranking.
+A positive difference favors exhaustive search. Fees retain their full
+modeled precision. The final column restricts deletion to title flags.}
+\label{tab:deletion}
+\end{table}
+% Claim UCP-DELETION-001.
+
+At \$10.21 per call the cap costs less on average. An unrestricted deletion
+of \MinRemoval{} suitably chosen codes reverses this decision. Restricting
+deletion to the flagged codes raises the minimum to \MinFlagRemoval{}.
+Removing \emph{all} flagged codes leaves the cap preferred at this fee,
+as the all-pairs boundary in Table~\ref{tab:identity} shows. The flagged
+set includes observations favoring each action. An analyst who reports
+only the full exclusion could therefore miss a reversal within that set.
+
+The calculation holds prices and actions fixed. Repairing one erroneous
+price, changing a seller set within a code, or refitting the agent can
+change the underlying margins. The deletion counts provide no guarantee
+under those interventions.
+
+\paragraph{What can the agent verify before comparing prices?}
+In December 2026 we made \AllPilotCalls{} catalog searches across five
+development runs. We chose later queries to investigate gaps in earlier
+responses. In the four ISBN runs, a candidate required a matching title
+and identifier signal, availability and a positive US dollar variant
+price. A local code equal to an ISBN could satisfy the identifier screen.
+The binding column counts candidates whose captured title or option also
+specified the expected format.
+
+\begin{table}[htbp]
+\centering
+\small
+\RetrievalTable
+\caption{Live retrieval checks. The title query had no target edition.
+The last column gives median elapsed time per successful search request.}
+\label{tab:retrieval}
+\end{table}
 % Claim UCP-PILOT-001.
 
-Median elapsed search request times were \TitleLatency{} and
-\EditionLatency{} milliseconds, respectively. They exclude discovery,
-deliberate pacing and any agent reasoning. Differences between pilots
-confound query selection, merchant coverage and timing. A catalog call can
-return several prices. Dividing request latency by the number of prices
-would not identify the cost of a marginal inspection. The pilots contain
-no billing observations.
+The last three runs stored identity evidence separately from quotes.
+Among \LaterRows{} variants, \LaterCandidates{} passed the initial screen.
+None carried both a recognized new-condition field and a single-copy
+pack field. In the final run the only listing with a new-condition suffix
+in its title failed the identifier screen. Evidence about different offers
+cannot be combined to clear a single purchase.
+
+The first three collectors did not inspect barcode arrays. The last two
+also inspected structured descriptions and typed barcodes. A missing field
+can reflect parser coverage, and the changes in queries and merchants
+prevent a causal comparison of collectors. All five runs are excluded
+from policy estimates.
+
+Search times exclude capability discovery, deliberate pacing and agent
+reasoning. A response can contain several prices. A request that runs
+during another task may add no delay at all. These timings therefore
+identify neither a fee per additional seller nor the full time a buyer
+waits. Billing was unobserved.

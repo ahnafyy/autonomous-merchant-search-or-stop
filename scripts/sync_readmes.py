@@ -16,6 +16,11 @@ def evidence(data):
     passed = {c["id"] for c in data["claims"] if c["passed"]}
     if not {"UCP-DEPTH-CONTROL-001", "UCP-PANDORA-REPLAY-001"} <= passed:
         raise ValueError("Regenerate and verify the replay claims before updating the docs.")
+    audit = data["results"]["identity_audit"]
+    middle = audit["deletion"][1]
+    split = list(audit["split_pilots"].values())
+    count = sum(run["variants"] for run in split)
+    calls = sum(run["calls"] for run in [audit["title_pilot"], audit["edition_pilot"], *split])
     rows = [
         START,
         "## What the replay found",
@@ -45,6 +50,15 @@ def evidence(data):
         "At the lowest fee, exhaustive search costs less in dollars. The fixed-cap",
         "comparison is exploratory. The intervals leave the advantage of adapting",
         "to observed prices unresolved.",
+        "",
+        f"At the modeled ${middle['fee_usd']:.2f} fee, the fixed cap costs less than exhaustion.",
+        f"The all-pairs ranking can flip by dropping {middle['minimum_removed']}",
+        f"whole codes, or {middle['minimum_flagged_removed']} when only flagged codes",
+        "are eligible for removal. Removing every flagged code preserves the ranking.",
+        "",
+        f"Five development runs made {calls} live catalog searches. Among {count} variants",
+        "in the last three runs, none had both recognized new condition and single-pack",
+        "evidence. All live runs are excluded from policy scoring.",
         "",
         "[Methods and paired intervals](https://ahnafyy.github.io/"
         "autonomous-merchant-search-or-stop/paper/#results)",

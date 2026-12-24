@@ -8,6 +8,7 @@ import json
 import random
 import re
 from collections import Counter, defaultdict
+from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
 from statistics import fmean, median
@@ -104,7 +105,126 @@ def pilot_summary(folder: Path, records: str) -> dict:
     }
 
 
-def audit(root: Path) -> dict:
+def _exact_terms(daily):
+    """Calculate the two-seller price gap in cents, integrating all pairs by date."""
+    gains, avoided = [], []
+    for deck in daily:
+        prices = [card.price_minor for card in deck.cards]
+        pairs = [min(a, b) for a, b in combinations(prices, 2)]
+        gains.append(Fraction(sum(pairs), len(pairs)) - min(prices))
+        avoided.append(len(prices) - 2)
+    return sum(gains) / len(gains), Fraction(sum(avoided), len(avoided))
+
+
+def reversal(margins, eligible):
+    """Smallest admissible deletion that strictly reverses a nonzero total."""
+    if not margins or len(margins) != len(eligible):
+        raise ValueError("supply one eligibility flag per margin")
+    total = sum(margins)
+    if not total:
+        return None
+    sign = 1 if total > 0 else -1
+    ranked = sorted(
+        (sign * x for x, keep in zip(margins, eligible, strict=True) if keep), reverse=True
+    )
+    left = abs(total)
+    for k, value in enumerate(ranked, 1):
+        if value <= 0 or k == len(margins):
+            break
+        left -= value
+        if left < 0:
+            return k
+    return None
+
+
+def deletion_audit(terms, fees):
+    output = []
+    for fee in fees:
+        margins = [gain - Fraction(str(fee)) * 100 * extra for gain, extra, _ in terms]
+        flagged = [flag for _, _, flag in terms]
+        output.append(
+            {
+                "fee_usd": fee,
+                "cap_minus_exhaustive_usd": float(sum(margins) / (100 * len(margins))),
+                "minimum_removed": reversal(margins, [True] * len(margins)),
+                "minimum_flagged_removed": reversal(margins, flagged),
+            }
+        )
+    return output
+
+
+def split_pilot(folder: Path) -> dict:
+    """Reconcile both archived halves against the exact planned seller-edition grid."""
+    summary = json.loads((folder / "summary.json").read_text())
+
+    def records(name):
+        raw = (folder / (name + ".json")).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != summary[name + "_sha256"]:
+            raise ValueError("split pilot digest mismatch")
+        return json.loads(raw)
+
+    plan = summary["plan"]
+    planned = {(d, e["isbn"]) for d in plan["domains"] for e in plan["editions"]}
+    calls = {(c["domain"], c["isbn"]): c for c in summary["calls"]}
+    if plan["id"] != folder.name or set(calls) != planned or len(calls) != len(summary["calls"]):
+        raise ValueError("pilot call grid mismatch")
+    identities, quotes = records("identities"), records("quotes")
+    seen = set()
+    rows, candidates = Counter(), Counter()
+    binding = new = single = both = 0
+    for packet, quote in zip(identities, quotes, strict=True):
+        token = packet.pop("packet_id")
+        expected = hashlib.sha256(json.dumps(packet, sort_keys=True).encode()).hexdigest()
+        key = packet["domain"], packet["isbn"]
+        call = calls[key]
+        if (
+            token in seen
+            or token != expected
+            or token != quote["packet_id"]
+            or call["status"] != "ok"
+            or call["observed_at"] != quote["observed_at"]
+        ):
+            raise ValueError("pilot packet linkage mismatch")
+        seen.add(token)
+        rows[key] += 1
+        if quote["candidate"] is True:
+            candidates[key] += 1
+            binding += packet["flags"]["binding_agrees"]
+        facts = packet["facts"]
+        new += facts["explicit_new"]
+        single += facts["explicit_single"]
+        both += facts["explicit_new"] and facts["explicit_single"]
+    ok = [c for c in calls.values() if c["status"] == "ok"]
+    if (
+        len(seen) != summary["variants"]
+        or any(
+            rows[k] != c["variants"] or candidates[k] != c["candidates"]
+            for k, c in calls.items()
+            if c["status"] == "ok"
+        )
+        or {
+            e["isbn"]: sum(candidates[d, e["isbn"]] for d in plan["domains"])
+            for e in plan["editions"]
+        }
+        != summary["candidates_by_isbn"]
+    ):
+        raise ValueError("pilot counts differ")
+    return {
+        "calls": len(calls),
+        "success": len(ok),
+        "variants": len(seen),
+        "median_ms": median(c["search_request_ms"] for c in ok) if ok else None,
+        "candidates": sum(candidates.values()),
+        "with_binding": binding,
+        "new": new,
+        "single": single,
+        "both": both,
+        "refusals": len(summary["refusals"]),
+        "billing_usd": summary["billing_usd"],
+    }
+
+
+def audit(root: Path, fees) -> dict:
     data = root / "data" / "ucp"
     cfg = json.loads((root / "research" / "hidden-card-analysis.json").read_text())
     plan = json.loads((root / "research" / "track-a.json").read_text())
@@ -123,8 +243,10 @@ def audit(root: Path) -> dict:
                 titles[r["sku"], r["domain"]].add(r.get("title") or "")
     screens = {"all": [], "no_disjoint": [], "exact_title": []}
     repeats = Counter()
+    terms = []
     for daily in by_sku.values():
         sellers, flag, strict = _screen(daily, titles)
+        terms.append((*_exact_terms(daily), flag))
         avg = tuple(map(fmean, zip(*(_gap(d, cfg) for d in daily), strict=True)))
         screens["all"].append(avg)
         if not flag:
@@ -134,6 +256,10 @@ def audit(root: Path) -> dict:
             screens["exact_title"].append(avg)
     base = root / "data" / "pilots"
     return {
+        "deletion": deletion_audit(terms, fees),
+        "split_pilots": {
+            folder: split_pilot(base / folder) for folder in ("books-03", "books-04", "books-05")
+        },
         "screens": {k: _ratio(v, plan["audit"]) for k, v in screens.items()},
         "flagged": len(by_sku) - len(screens["no_disjoint"]),
         "most_common_strict_seller_set": max(repeats.values()),

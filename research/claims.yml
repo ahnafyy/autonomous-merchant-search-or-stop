@@ -108,13 +108,37 @@ claims:
     limitations: ["Changes in cohort mix and merchant dependence prevent causal interpretation."]
 
   - id: "UCP-PILOT-001"
-    statement: "The two catalog pilots reconcile with their archived measurement records."
+    statement: "Five catalog pilots reconcile with their archived records. The last three yielded 41 variants with no joint new-condition and single-pack signal."
     status: "numerical"
     scope: "Retrieval checks on selected books only."
     evaluator: "paperkit.evaluators:evaluate_catalog_pilots"
     evidence:
       - "data/pilots/books-01/measurements.json"
       - "data/pilots/books-02/editions.json"
+      - "data/pilots/books-01/summary.json"
+      - "data/pilots/books-02/summary.json"
+      - "data/pilots/books-03/summary.json"
+      - "data/pilots/books-03/identities.json"
+      - "data/pilots/books-03/quotes.json"
+      - "data/pilots/books-04/summary.json"
+      - "data/pilots/books-04/identities.json"
+      - "data/pilots/books-04/quotes.json"
+      - "data/pilots/books-05/summary.json"
+      - "data/pilots/books-05/identities.json"
+      - "data/pilots/books-05/quotes.json"
     manuscript_labels: ["sec:robustness"]
     site_visible: false
     limitations: ["No confirmed cohorts, customer savings or observed billing."]
+  - id: "UCP-DELETION-001"
+    statement: "A strict reversal at the middle fee requires at least 170 whole codes, or 208 if only flagged codes may be removed."
+    status: "numerical"
+    scope: "Fixed two-seller cap versus exhaustive dollar cost with uniform first pairs."
+    evaluator: "paperkit.evaluators:evaluate_deletion"
+    tolerance: 0.000001
+    evidence:
+      - "packages/python/src/autonomous_shopping_optimizer/identity_audit.py"
+      - "research/hidden-card-analysis.json"
+      - "tests/test_identity_audit.py"
+    manuscript_labels: ["sec:robustness"]
+    site_visible: false
+    limitations: ["Adversarial deletion of groups cannot correct the prices of retained offers."]

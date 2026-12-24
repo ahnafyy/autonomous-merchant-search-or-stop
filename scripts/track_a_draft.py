@@ -61,9 +61,10 @@ def configuration(root=ROOT):
         *[f"data/ucp/panel-observations-{day}.jsonl.gz" for day in panel["observation_dates"]],
         *[
             f"{folder}/{filename}"
-            for folder, filename in zip(
-                spec["pilot"]["inputs"], ["measurements.json", "editions.json"], strict=True
+            for folder, filenames in zip(
+                spec["pilot"]["inputs"], spec["pilot"]["record_files"], strict=True
             )
+            for filename in filenames
         ],
         *[f"{folder}/summary.json" for folder in spec["pilot"]["inputs"]],
     ]
@@ -150,6 +151,8 @@ def stage(folder, root=ROOT):
     if any("{" + ref["source"] + "," not in bib for ref in reasoning["intellectual_context"]):
         raise ValueError("positioning source absent from bibliography")
     note = (root / "docs/track-a-artifact-note.md").read_text()
+    if r"\n" in note:
+        raise ValueError("escaped line break in artifact note")
     if not 300 <= len(note.split()) <= 500:
         raise ValueError("artifact note outside 300-500 words")
     pdf = root / "paper/anonymous.pdf"

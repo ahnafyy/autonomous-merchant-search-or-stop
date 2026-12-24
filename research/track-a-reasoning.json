@@ -42,6 +42,11 @@
       "source": "grover2006dark",
       "relation": "qualifies",
       "scope": "Dispersion across merchants can include unrelated goods after an erroneous catalog join."
+    },
+    {
+      "source": "giordano2026robustness",
+      "relation": "specializes",
+      "scope": "Compare fixed actions using additive margins to obtain an exact whole-group deletion count. The calculation does not apply to refitting a policy."
     }
   ],
   "design_history": [

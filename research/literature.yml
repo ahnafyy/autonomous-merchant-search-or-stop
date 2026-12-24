@@ -501,3 +501,18 @@ works:
     distinction: "We examine selection and possible false matches before interpreting dispersion."
     confidence: high
     status: established
+  - citation_key: "giordano2026robustness"
+    entry_type: "article"
+    pages: "20250001"
+    volume: 384
+    issue: 2321
+    title: "An automatic finite-sample robustness metric: when can dropping a little data change conclusions? Part I: definitions and experiments"
+    author: "Ryan Giordano and Rachael Meager and Tamara Broderick"
+    year: 2026
+    venue: "Philosophical Transactions of the Royal Society A"
+    url: "https://doi.org/10.1098/rsta.2025.0001"
+    verified_on: "2026-12-24"
+    overlap: "Studies the sensitivity of conclusions to removing observations."
+    distinction: "We can sort exact additive group margins for fixed actions and fees."
+    confidence: high
+    status: established

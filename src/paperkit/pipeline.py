@@ -269,7 +269,9 @@ def build(root: Path, output_dir: Path | None = None) -> Path:
     pandora = _load_module(root, config.analysis_import_name, "pandora")
     results = analysis.run_analysis(seed=config.random_seed)
     diagnostic = _load_module(root, config.analysis_import_name, "identity_audit")
-    results = {**results, "identity_audit": diagnostic.audit(root)}
+    scenarios = results["ucp_direct_panels"]["pandora_replay"]["cost_results"]
+    fees = [row["inspection_cost_usd"] for row in scenarios]
+    results = {**results, "identity_audit": diagnostic.audit(root, fees)}
     evaluations = evaluate_claims(results, claims)
 
     destination.parent.mkdir(parents=True, exist_ok=True)

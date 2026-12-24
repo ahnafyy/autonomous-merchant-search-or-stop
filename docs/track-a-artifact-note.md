@@ -3,11 +3,12 @@
 The study examines when an automated buyer should acquire one more quote.
 The artifact separates three tasks that use different information. The first
 reconstructs a historical catalog replay. The second measures the sensitivity
-of a fixed search cap to record linkage. The third documents what two
-small live catalog pilots could observe about product variants and request
-duration. The early collector
-did not inspect barcode arrays. Later parser development remains outside
-the reported analysis. No pilot supplies policy performance evidence.
+of a fixed search cap to record linkage. The third documents five live feasibility runs. The first three
+collectors omitted barcode arrays. The final two checked typed barcodes
+and nested descriptions. The last three runs link identity evidence and
+quotes by a packet identifier. Reconcile the planned merchant and edition
+pairs, timestamps, counts and file digests before summarizing the runs.
+The live searches supply evidence about retrieval and latency only.
 
 The structured configuration describes what the agent can observe, the
 actions available after each reveal, the aggregation unit and the limits of
@@ -26,13 +27,22 @@ and checking every seller cost the same in expectation. It also enumerates
 all first pairs to check the effect of randomized order. The screens select
 different products. None identifies the causal effect of correcting a match.
 
+For a fixed fee, calculate the difference between the cap and exhaustive
+search for each historical code. Sort the differences in the direction of
+the full sample's sign. The shortest prefix whose removal strictly reverses
+that sign gives an exact deletion count. Restrict eligible removals to
+the flagged set and repeat. This calculation keeps all remaining prices
+and actions fixed. It cannot measure the effect of repairing a price or
+retraining the agent.
+
 A replication should first compare the archive digests and verify the numeric
 agreement of the reconstructed dollar means with the historical controls.
 Then it should regenerate the sensitivity table and confirm the feasibility
 counts against the archived records. Repeating a live search is unnecessary
 and could change the evidence.
 
-The companion reasoning file describes why a tuned cap matters and where\nthe assumption of free recall fails. An extension can replace local codes with adjudicated variants, fit for a
+The companion reasoning file describes why a tuned cap matters and where
+the assumption of free recall fails. An extension can replace local codes with adjudicated variants, fit for a
 specified monetary objective and compare serial with batched acquisition.
 The analysis should retain all launched calls in the cost and count only
 incremental waiting time. Shared merchant infrastructure, changing availability,

@@ -112,6 +112,15 @@ At the lowest fee, exhaustive search costs less in dollars. The fixed-cap
 comparison is exploratory. The intervals leave the advantage of adapting
 to observed prices unresolved.
 
+At the modeled $10.21 fee, the fixed cap costs less than exhaustion.
+The all-pairs ranking can flip by dropping 170
+whole codes, or 208 when only flagged codes
+are eligible for removal. Removing every flagged code preserves the ranking.
+
+Five development runs made 67 live catalog searches. Among 41 variants
+in the last three runs, none had both recognized new condition and single-pack
+evidence. All live runs are excluded from policy scoring.
+
 [Methods and paired intervals](https://ahnafyy.github.io/autonomous-merchant-search-or-stop/paper/#results)
 <!-- ucp-results:end -->
 

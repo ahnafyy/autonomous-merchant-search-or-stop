@@ -106,7 +106,7 @@
       "status": "numerical"
     },
     {
-      "detail": "Feasibility accounting only. No policy evaluation.",
+      "detail": "Five archived retrieval checks, with no policy scores.",
       "expected": true,
       "id": "UCP-PILOT-001",
       "limitations": [
@@ -116,7 +116,21 @@
       "passed": true,
       "scope": "Retrieval checks on selected books only.",
       "site_visible": false,
-      "statement": "The two catalog pilots reconcile with their archived measurement records.",
+      "statement": "Five catalog pilots reconcile with their archived records. The last three yielded 41 variants with no joint new-condition and single-pack signal.",
+      "status": "numerical"
+    },
+    {
+      "detail": "Check reversal counts and reconcile exact dollar gaps.",
+      "expected": true,
+      "id": "UCP-DELETION-001",
+      "limitations": [
+        "Adversarial deletion of groups cannot correct the prices of retained offers."
+      ],
+      "observed": true,
+      "passed": true,
+      "scope": "Fixed two-seller cap versus exhaustive dollar cost with uniform first pairs.",
+      "site_visible": false,
+      "statement": "A strict reversal at the middle fee requires at least 170 whole codes, or 208 if only flagged codes may be removed.",
       "status": "numerical"
     }
   ]

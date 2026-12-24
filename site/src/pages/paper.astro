@@ -11,6 +11,11 @@ const shopify = results.shopify_global_catalog;
 const ucp = results.ucp_direct_panels;
 const visibleClaims = claims.filter((claim) => claim.site_visible);
 const replay = ucp.pandora_replay;
+const audit = results.identity_audit;
+const middle = audit.deletion[1];
+const later = Object.values(audit.split_pilots);
+const pilotCalls = [audit.title_pilot, audit.edition_pilot, ...later].reduce((n, r) => n + r.calls, 0);
+const laterRows = later.reduce((n, r) => n + r.variants, 0);
 const comparisons = replay.cost_results.map((row) => {
   const control = replay.controls.find((item) => item.scenario === row.cost_scenario);
   if (!control || control.clusters !== replay.held_out_product_count) {
@@ -87,6 +92,16 @@ const studyRows = shopify.cost_results ?? [];
       <div class="prose">
         <p>Each SKU gets equal weight after averaging dates and seller orders. Normalized loss divides the best retained price plus inspection fees by the deck median. At the lowest fee, adaptive search beats exhaustive search in normalized units but costs more in dollars. These estimates use modeled fees and catalog prices.</p>
         <p>Against fixed depth, the exploratory dollar intervals favor adaptive search at the lowest fee and fixed search at the highest. The middle interval includes zero. We resample whole SKUs and report pointwise intervals.</p>
+      </div>
+      <div class="prose-grid">
+        <div class="prose">
+          <h3>How many exclusions change the decision?</h3>
+          <p>At {usd(middle.fee_usd)} per inspection, averaging over every first pair favors the two-seller cap. Dropping all {audit.flagged} codes with a title warning preserves that ranking. Removing just {middle.minimum_flagged_removed} of the most influential flagged codes reverses it. With unrestricted removal the minimum is {middle.minimum_removed}. Prices and policies stay fixed in this calculation.</p>
+        </div>
+        <div class="prose">
+          <h3>Can the agent verify an offer?</h3>
+          <p>Five development runs made {pilotCalls} live catalog searches. Among {laterRows} variants in the last three runs, none had both a recognized new-condition field and a single-pack field. The replay excludes all pilot offers. The timings measure search requests only.</p>
+        </div>
       </div>
       <div class="exact-table-wrap" tabindex="0" role="region" aria-label="Exploratory Shopify policy results by inspection cost scenario">
         <table class="decision-table">

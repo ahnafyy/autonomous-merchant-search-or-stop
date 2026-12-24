@@ -21,10 +21,10 @@ def test_staging_rejects_overwrites(tmp_path):
 def test_configuration_separates_exploration_and_proposed_study():
     c = json.loads(Path("research/track-a.json").read_text())
     assert c["prospective"]["status"] == "unfrozen"
-    assert len(c["questions"]) == 4
+    assert len(c["questions"]) == 5
     assert c["execution"]["prompts"] is None
-    assert c["pilot"]["run_count"] == 2
-    assert len(c["pilot"]["inputs"]) == 2
+    assert c["pilot"]["run_count"] == 5
+    assert len(c["pilot"]["inputs"]) == 5
     assert len(Path("docs/track-a-artifact-note.md").read_text().split()) in range(300, 501)
 
 
