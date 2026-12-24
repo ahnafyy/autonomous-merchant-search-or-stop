@@ -92,3 +92,37 @@ $b+\lambda\tau$. For simultaneous calls of equal duration the waiting
 difference vanishes. Parallel retrieval pays for every launched request,
 including those whose result goes unused. Prices returned in the same
 batch cannot inform the decision to launch that batch.
+
+Figure~\ref{fig:schedule-boundary} expresses this comparison in units of
+the expected price improvement from the extra calls. Parallel scheduling
+can move a workload downward by reducing time on the critical path. It
+leaves the per-call charge unchanged for a fixed number of launches.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(334,203)(0,0)
+  \put(48,38){\vector(1,0){251}}
+  \put(48,38){\vector(0,1){151}}
+  \put(48,138){\line(1,-1){100}}
+  \put(148,35){\line(0,1){6}}
+  \put(45,138){\line(1,0){6}}
+  \put(41,28){\makebox(0,0){\small $0$}}
+  \put(148,28){\makebox(0,0){\small $1$}}
+  \put(38,138){\makebox(0,0){\small $1$}}
+  \put(38,190){\makebox(0,0){$y$}}
+  \put(312,38){\makebox(0,0){$x$}}
+  \put(80,69){\makebox(0,0){\small Search all}}
+  \put(155,88){\makebox(0,0)[l]{\small Stop at the cap}}
+  \put(100,138){\makebox(0,0)[l]{\small Equal expected cost on $x+y=1$}}
+  \put(173,8){\makebox(0,0){\small Extra call charges divided by expected price improvement}}
+  \put(14,109){\rotatebox{90}{\makebox(0,0){\small Relative waiting cost}}}
+\end{picture}
+\caption{Fixed-cap cost boundary for a positive expected price improvement
+$G=\mathbb E[M_K-M_N]$. The horizontal coordinate is
+$x=b\,\mathbb E[N-K]/G$ and the vertical coordinate is
+$y=\lambda\,\mathbb E[T_N-T_K]/G$. In the region $x+y<1$, the expected
+price improvement exceeds the cost of the additional calls. The drawing
+shows the analytical rule and takes no inputs from the historical replay.}
+\label{fig:schedule-boundary}
+\end{figure}
