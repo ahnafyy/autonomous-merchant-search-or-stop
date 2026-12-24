@@ -86,31 +86,72 @@ def _codes(variant: dict) -> tuple[str, bool]:
     return code, bool(ids and not code)
 
 
-def _condition(variant: dict, product: dict) -> str:
-    raw = variant.get("condition", product.get("condition"))
-    if raw is None:
-        return ""
-    if isinstance(raw, list):
-        # Only an unqualified new label supports the new-item cohort.
-        if len(raw) != 1 or not clean(raw[0]):
-            return "unresolved"
-        return clean(raw[0])
-    return clean(raw) or "unresolved"
+_CONDITION_KEYS = {"condition", "item_condition"}
+_PACK_KEYS = {"pack_quantity", "items_per_pack"}
+
+
+def _field_name(name):
+    return clean(name).replace(" ", "_").replace("-", "_")
+
+
+def _reported_attributes(product, variant):
+    """Explicit fields only. A selected option is different from a list of choices."""
+    for level, item in (("product", product), ("variant", variant)):
+        for suffix, container in (("", item), (".metadata", item.get("metadata"))):
+            if not isinstance(container, dict):
+                continue
+            for name, value in container.items():
+                key = _field_name(name)
+                if key in _CONDITION_KEYS | _PACK_KEYS and value is not None:
+                    yield level + suffix + "." + key, key, value
+    options = variant.get("options")
+    if isinstance(options, list):
+        for option in options:
+            if not isinstance(option, dict):
+                continue
+            key = _field_name(option.get("name"))
+            if key in _CONDITION_KEYS | _PACK_KEYS:
+                for field in ("label", "value"):
+                    if field in option:
+                        yield "variant.options." + key + "." + field, key, option[field]
+
+
+def _attributes(product, variant):
+    """Keep unknown, conflicting and affirmative evidence distinct and price-blind."""
+    conditions, packs, sources = set(), set(), []
+    for source, key, value in _reported_attributes(product, variant):
+        sources.append(source)
+        if key in _CONDITION_KEYS:
+            if isinstance(value, list) and len(value) == 1:
+                value = value[0]
+            conditions.add(clean(value) or "unresolved")
+        elif type(value) is int and value > 0:
+            packs.add(value)
+        elif isinstance(value, str) and re.fullmatch(r"[1-9][0-9]{0,8}", value.strip()):
+            packs.add(int(value))
+        else:
+            packs.add("unresolved")
+    condition = next(iter(conditions), "") if len(conditions) <= 1 else "unresolved"
+    pack = next(iter(packs), None) if len(packs) <= 1 else "unresolved"
+    return condition, pack, sorted(sources)
 
 
 def _basis(variant: dict, product: dict):
-    basis = variant.get("sale_basis", product.get("sale_basis", "each"))
-    unit = variant.get("quantity_unit", product.get("quantity_unit"))
-    if unit is None:
-        return basis
-    if not isinstance(unit, dict) or unit.get("unit") != "C62":
-        return "unresolved"
-    if any(
-        type(unit.get(k, v)) is not int or unit.get(k, v) != v
-        for k, v in (("scale", 0), ("increment", 1))
-    ):
-        return "unresolved"
-    return basis
+    # Even a valid sale unit says nothing about copies inside the item.
+    for item in (product, variant):
+        if item.get("sale_basis", "each") not in ("each", {"unit": "each"}):
+            return "unresolved"
+        unit = item.get("quantity_unit")
+        if unit is None:
+            continue
+        if not isinstance(unit, dict) or unit.get("unit") != "C62":
+            return "unresolved"
+        if any(
+            type(unit.get(k, v)) is not int or unit.get(k, v) != v
+            for k, v in (("scale", 0), ("increment", 1))
+        ):
+            return "unresolved"
+    return variant.get("sale_basis", product.get("sale_basis", "each"))
 
 
 def variant_rows(domain: str, products: list[dict], observed_at: str) -> list[dict]:
@@ -135,6 +176,7 @@ def variant_rows(domain: str, products: list[dict], observed_at: str) -> list[di
             vid = text(variant.get("id"))
             amount = price.get("amount")
             currency = text(price.get("currency"))
+            condition, pack, sources = _attributes(product, variant)
             row = {
                 "schema_version": 2,
                 "domain": domain,
@@ -150,8 +192,9 @@ def variant_rows(domain: str, products: list[dict], observed_at: str) -> list[di
                 "gtin": code,
                 "identifier_conflict": conflict,
                 "barcode_array_present": "barcodes" in variant,
-                "condition": _condition(variant, product),
-                "pack": variant.get("pack_quantity", product.get("pack_quantity")),
+                "condition": condition,
+                "pack": pack,
+                "attribute_sources": sources,
                 "sale_basis": _basis(variant, product),
                 "available": available if type(available) is bool else None,
                 "price_amount": amount if type(amount) is int and amount > 0 else None,
@@ -185,6 +228,7 @@ def fingerprint(row: dict) -> str:
                 "options",
                 "condition",
                 "pack",
+                "attribute_sources",
                 "sale_basis",
                 "gtin",
             )
@@ -208,6 +252,8 @@ def reject(row: dict) -> str | None:
         return "generic"
     if row.get("condition") not in ("", "new"):
         return "condition"
+    if row.get("pack") == "unresolved":
+        return "unresolved_pack"
     if row.get("sale_basis") not in ("each", {"unit": "each"}):
         return "non_unit_or_unknown_basis"
     return None

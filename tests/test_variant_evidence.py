@@ -197,3 +197,50 @@ def test_unit_and_condition_labels():
     for unit in [{"unit": "KGM"}, {"unit": "C62", "scale": 1}, {"unit": "C62", "increment": 2}]:
         v["quantity_unit"] = unit
         assert reject(row()) == "non_unit_or_unknown_basis"
+
+
+@pytest.mark.parametrize(
+    ("parent", "variant", "reason"),
+    [
+        ({"condition": "used"}, {"condition": "new"}, "condition"),
+        ({"sale_basis": "weight"}, {"sale_basis": "each"}, "non_unit_or_unknown_basis"),
+        (
+            {"quantity_unit": {"unit": "KGM"}},
+            {"quantity_unit": {"unit": "C62"}},
+            "non_unit_or_unknown_basis",
+        ),
+        ({"metadata": {"item_condition": "like new"}}, {"condition": ["new"]}, "condition"),
+        ({"pack_quantity": 6}, {"metadata": {"items_per_pack": "1"}}, "unresolved_pack"),
+        ({}, {"pack_quantity": True}, "unresolved_pack"),
+        ({}, {"metadata": {"items_per_pack": "1-2"}}, "unresolved_pack"),
+        ({}, {"metadata": {"pack_quantity": 1.0}}, "unresolved_pack"),
+        (
+            {},
+            {"options": [{"name": "Item condition", "label": "new", "value": "used"}]},
+            "condition",
+        ),
+        (
+            {},
+            {"pack_quantity": 1, "options": [{"name": "Items per pack", "label": "5"}]},
+            "unresolved_pack",
+        ),
+    ],
+)
+def test_attribute_conflicts_are_not_overridden(parent, variant, reason):
+    from autonomous_shopping_optimizer.variant_evidence import reject
+
+    p = {**product(), **parent}
+    p["variants"][0].update(variant)
+    row = variant_rows("a.example", [p], STAMP)[0]
+    assert reject(row) == reason
+
+
+def test_sale_unit_and_product_option_menu_do_not_establish_single_copy():
+    p = product()
+    p["options"] = [{"name": "Condition", "label": "new"}]
+    v = p["variants"][0]
+    v["quantity_unit"] = {"unit": "C62"}
+    v["metadata"] = {"quantity": 1, "inventory_quantity": 1, "pack_size": "single"}
+    row = variant_rows("a.example", [p], STAMP)[0]
+    assert row["pack"] is None and row["condition"] == ""
+    assert not row["attribute_sources"]

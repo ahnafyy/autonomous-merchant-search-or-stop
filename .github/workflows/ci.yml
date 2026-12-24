@@ -69,8 +69,12 @@ jobs:
         with:
           name: verified-artifacts
           path: artifacts/
-      - run: sudo apt-get update && sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended
+      - run: sudo apt-get update && sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended poppler-utils
       - run: paperkit build-paper
+      - name: Compile anonymous manuscript and check internal review bundle
+        run: |
+          (cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode anonymous.tex)
+          python -m scripts.track_a_draft --out "$RUNNER_TEMP/track-a-draft"
       - uses: actions/upload-artifact@v7
         with:
           name: manuscript

@@ -133,6 +133,8 @@ def test_development_matches_raw_pipeline_and_cannot_be_scored(monkeypatch, tmp_
     ("edit", "reason"),
     [
         ({"pack_quantity": 2}, "identity_conflict"),
+        ({"condition": "new", "metadata": {"item_condition": "used"}}, "identity_conflict"),
+        ({"pack_quantity": 1, "metadata": {"items_per_pack": 2}}, "identity_conflict"),
         ({"condition": ["used"]}, "identity_conflict"),
         ({"model": "different edition"}, "attribute_conflict"),
         ({"options": []}, "attribute_conflict"),

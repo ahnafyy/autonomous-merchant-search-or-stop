@@ -355,3 +355,33 @@ for at least three independent sellers before another bounded pilot. Retain
 the refusal register and avoid repeating the same experiments. Development
 data, prospective precision calculations, the signed-off freeze, fresh
 observation window and data-access review remain open.
+
+## December 24, 2026 · collector follow-up
+
+The historical manuscript and five-pilot update is on commit
+800cb29e5648694e5f5c7bc7964c8c7a6edcb6f6. Its CI runs are
+[51533258928](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51533258928)
+(push) and [51533275247](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51533275247)
+(pull request). Neither run requests merchant data.
+
+The prospective collector now checks product and variant fields, mapped
+metadata and selected variant options for condition and pack evidence.
+Only a literal new label and an unambiguous positive integer count of one
+support these two signals. The names of the fields are bound to the review
+record. A variation in evidence source invalidates a previous approval.
+Mixed condition, conflicting quantity and incompatible sale units prevent
+eligibility. Independent evidence and review are still required. No archived
+record was reinterpreted with the new parser.
+
+Preflight now propagates a recorded refusal to aliases sharing a pinned
+transport. It reads partial progress as well as complete archives. Preserve
+both when a job is interrupted. Explicit refusal messages in catalog error
+responses are recorded without saving their text. Future runs must check
+for any unarchived refusals in the last push job before sending a request.
+
+Local checks passed for 86 tests outside the pipeline suite, lint, offline
+edition plan validation and the anonymous staging command. CI also checks
+the anonymous PDF and stages the draft in a temporary directory without
+uploading that bundle. No new catalog calls, rights determination, lock or
+evaluation. Prioritize distinct offers with corroborable condition and pack
+evidence. Continue to treat unresolved fields as missing.

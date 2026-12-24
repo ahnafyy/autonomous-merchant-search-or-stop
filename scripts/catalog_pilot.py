@@ -30,6 +30,13 @@ CONTACT = "https://github.com/ahnafyy/autonomous-merchant-search-or-stop"
 MAX_BYTES = 4 * 1024 * 1024
 
 
+REFUSAL_CODES = {401, 403, 405, 429, 451}
+
+
+class CatalogRefusal(ValueError):
+    """The service declined a request inside a successful HTTP response."""
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -73,8 +80,16 @@ def preflight(plan, data=DATA):
     }
     # The fixed pause is valid only for endpoints allowing at least 30/minute.
     # Persisted pilot refusals apply even before the next denylist sync.
-    for prior in (data.parent / "pilots").glob("*/summary.json"):
-        deny.update(json.loads(prior.read_text())["refusals"])
+    for filename in ("summary.json", "progress.json"):
+        for prior in (data.parent / "pilots").glob("*/" + filename):
+            deny.update(s.strip().lower() for s in json.loads(prior.read_text())["refusals"])
+    # Older refusal records sometimes name only the storefront. Carry those
+    # decisions across its pinned transport and all aliases before any request.
+    deny.update(
+        urlsplit(pin).hostname
+        for name, pin in pins.items()
+        if name.lower() in deny and pin
+    )
     targets = {}
     if not 1 <= len(plan["domains"]) <= 10 or len(set(plan["domains"])) != len(plan["domains"]):
         raise ValueError("invalid pilot size")
@@ -97,6 +112,16 @@ def preflight(plan, data=DATA):
 def parse_response(data):
     result = data.get("result") or {}
     if data.get("error") or result.get("isError"):
+        # Inspect only error envelopes. Never save messages or classify product text.
+        error = data.get("error") or result
+        message = json.dumps(error, ensure_ascii=True).casefold()
+        if re.search(
+            r"\b(401|403|405|429|451|forbidden|unauthorized|unauthorised|"
+            r"access denied|permission denied|too many requests|rate limit(?:ed)?|"
+            r"authentication required|method not allowed|access refused)\b",
+            message.replace("_", " ").replace("-", " "),
+        ):
+            raise CatalogRefusal("catalog refusal")
         raise ValueError("catalog error")
     parsed = result.get("structuredContent")
     if not isinstance(parsed, dict):
@@ -166,9 +191,12 @@ def run(plan, targets, out):
         try:
             rows, result = collect(domain, pin, plan["query"])
             observations.extend(rows)
+        except CatalogRefusal:
+            result = {"status": "catalog_refusal"}
+            metrics["refusals"].extend([domain, urlsplit(pin).hostname])
         except urllib.error.HTTPError as exc:
             result = {"status": f"http_{exc.code}"}
-            if exc.code in {401, 403, 405, 429}:
+            if exc.code in REFUSAL_CODES:
                 metrics["refusals"].extend([domain, urlsplit(pin).hostname])
         except Exception as exc:
             # Never publish merchant response text, headers, or credential-bearing URLs.

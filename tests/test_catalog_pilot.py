@@ -80,3 +80,57 @@ def test_publisher_anchor_is_required():
     assert not screen(dict(row, merchant_sku="11734"), edition)["candidate"]
     for title in ("A different edition", "The Great Gatsby Hardcover", "The Great Gatsby Workbook"):
         assert not screen(dict(row, title=title), edition)["candidate"]
+
+
+@pytest.mark.parametrize("filename", ["progress.json", "summary.json"])
+def test_prior_refusal_covers_pinned_aliases(tmp_path, filename):
+    data, prior = tmp_path / "ucp", tmp_path / "pilots" / "other"
+    data.mkdir()
+    prior.mkdir(parents=True)
+    names = ["a.example", "b.example"]
+    endpoint = "https://shared.myshopify.com/api/ucp/mcp"
+    fields = {
+        "permission_status": "verified",
+        "read_operation": "search_catalog",
+        "side_effect_free": True,
+        "exact_product_lookup": True,
+        "rate_limit_per_minute": 30,
+    }
+    (data / "inventory-declared-capability-2026-08-02.json").write_text(
+        json.dumps({"endpoints": [dict(fields, merchant_id=n) for n in names]})
+    )
+    (data / "gtin-scan-2026-08-02.json").write_text(
+        json.dumps({"domains": [{"domain": n, "mcp_endpoint": endpoint} for n in names]})
+    )
+    (data / "crawler-denylist.txt").write_text("")
+    plan = {"domains": ["b.example"]}
+    assert p.preflight(plan, data) == {"b.example": endpoint}
+    (prior / filename).write_text(json.dumps({"refusals": ["A.example"]}))
+    with pytest.raises(ValueError, match="ineligible"):
+        p.preflight(plan, data)
+
+
+def test_refusal_in_transport_success_is_redacted_and_stops_batch(tmp_path, monkeypatch):
+    from scripts import edition_pilot as ep
+
+    calls = []
+
+    def declined(domain, pin, query, *, describe):
+        calls.append(query)
+        p.parse_response({"result": {"isError": True, "content": [{"text": "access denied xyz"}]}})
+
+    monkeypatch.setattr(ep, "collect", declined)
+    monkeypatch.setattr(ep, "validate", lambda _: {"a.example": "https://shared.myshopify.com"})
+    out = tmp_path / "batch"
+    assert ep.run({"editions": [{"isbn": "a"}, {"isbn": "b"}]}, out) == 1
+    assert calls == ["a"]
+    for name in ("progress", "summary"):
+        raw = (out / (name + ".json")).read_text()
+        assert "xyz" not in raw
+        assert json.loads(raw)["refusals"] == ["a.example", "shared.myshopify.com"]
+    with pytest.raises(p.CatalogRefusal):
+        p.parse_response({"error": {"code": -32000, "message": "RATE_LIMITED"}})
+    with pytest.raises(ValueError, match="catalog error"):
+        p.parse_response({"error": {"code": -32602, "message": "invalid params"}})
+    products = [{"title": "Access Denied"}]
+    assert p.parse_response({"result": {"structuredContent": {"products": products}}}) == products

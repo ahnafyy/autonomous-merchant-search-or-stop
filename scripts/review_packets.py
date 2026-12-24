@@ -78,6 +78,7 @@ def annotate(product, row, edition):
         "listing": _listing(variant, row["domain"]) or _listing(product, row["domain"]),
         "barcode_array_present": row.get("barcode_array_present", False),
         "ambiguous_variant_id": len(variants) != 1,
+        "attribute_sources": row.get("attribute_sources", []),
         "condition_reported": bool(row["condition"]),
         "variant_description_present": bool(_description(variant)),
         "only_variant_in_result": len(product["variants"]) == 1,
@@ -218,6 +219,7 @@ def review_queue(packets):
             or facts["other_binding_in_description"]
             or facts["additional_isbn"]
             or facts["other_pack"]
+            or packet.get("comparison", {}).get("condition_ok") is False
             or facts["format_or_condition_warning"]
             or facts.get("ambiguous_variant_id", True)
         )

@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from autonomous_shopping_optimizer.variant_evidence import clean, fingerprint, gtin, reject
 
 from scripts import review_packets
-from scripts.catalog_pilot import collect, preflight
+from scripts.catalog_pilot import REFUSAL_CODES, CatalogRefusal, collect, preflight
 from scripts.review_packets import BINDINGS
 
 
@@ -123,8 +123,11 @@ def run(plan, out):
                     pairs.extend(result_pairs)
                 rows.extend(candidates)
                 record.update(status, candidates=sum(c["candidate"] for c in candidates))
+            except CatalogRefusal:
+                metrics["refusals"].extend([domain, urlsplit(pin).hostname])
+                record["status"] = "catalog_refusal"
             except urllib.error.HTTPError as exc:
-                if exc.code in (401, 403, 405, 429):
+                if exc.code in REFUSAL_CODES:
                     metrics["refusals"].extend([domain, urlsplit(pin).hostname])
                 record["status"] = f"http_{exc.code}"
             except Exception as exc:

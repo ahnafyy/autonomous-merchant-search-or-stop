@@ -188,3 +188,36 @@ def test_targeted_archive_keeps_title_condition_separate_from_variant_condition(
     assert not labeled[0]["flags"]["sku_equals_isbn"]
     assert not next(q for q in quotes if q["packet_id"] == labeled[0]["packet_id"])["candidate"]
     assert all(p["comparison"]["version"] == 1 for p in packets)
+
+
+def test_variant_attribute_provenance_is_bound_without_disclosing_values():
+    p = product()
+    v = p["variants"][0]
+    v["metadata"] = {"items_per_pack": "1", "unused": "sensitive words"}
+    v["options"] = [{"name": "Item condition", "label": " New "}]
+    p["condition"] = ["new"]
+
+    def packet():
+        row = variant_rows(DOMAIN, [p], "now")[0]
+        row["facts"] = rp.annotate(p, row, E)
+        return rp.split(row, E, ep.screen(row, E))[0]
+
+    before = packet()
+    facts = before["facts"]
+    assert facts["explicit_new"] and facts["explicit_single"]
+    assert facts["attribute_sources"] == [
+        "product.condition",
+        "variant.metadata.items_per_pack",
+        "variant.options.item_condition.label",
+    ]
+    assert "sensitive words" not in json.dumps(before)
+    review = rp.review_queue([before])[before["packet_id"]]
+    assert review["status"] == "needs_evidence"
+    assert "company" in review["check"]
+    v["metadata"].pop("items_per_pack")
+    v["pack_quantity"] = 1
+    assert before["fingerprint"] != packet()["fingerprint"]
+    p["condition"] = "used"
+    changed = packet()
+    assert not changed["facts"]["explicit_new"]
+    assert rp.review_queue([changed])[changed["packet_id"]]["status"].startswith("conflicting")
