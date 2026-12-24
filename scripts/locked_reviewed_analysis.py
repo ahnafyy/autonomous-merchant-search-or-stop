@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from dataclasses import fields
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -61,19 +62,44 @@ def _cohort(decks, products):
     return codes
 
 
+BASELINE_PLANS = {f"books-{i:02}.json" for i in range(1, 6)}
+
+
+def _pilot_codes(folder, expected):
+    if not isinstance(expected, dict) or not expected.keys() >= BASELINE_PLANS:
+        raise ValueError("pin all baseline pilot plans")
+    if {path.name for path in folder.glob("books-*.json")} != set(expected):
+        raise ValueError("pilot plans differ from the frozen manifest")
+    codes = set()
+    for name, digest in sorted(expected.items()):
+        if not re.fullmatch(r"books-[0-9]{2}\.json", name):
+            raise ValueError("invalid pilot plan name")
+        plan = _digest((folder / name).read_bytes(), digest, "pilot plan")
+        if plan["id"] != Path(name).stem:
+            raise ValueError("pilot plan ID differs from filename")
+        codes.update(_catalog_code("review:isbn13:" + e["isbn"]) for e in plan.get("editions", []))
+    return codes
+
+
+def _comparison(spec):
+    if spec["objective"] not in {"usd", "normalized"}:
+        raise ValueError("declare the loss objective")
+    schedule = spec["schedule"]
+    if set(schedule) != {f.name for f in fields(Schedule)}:
+        raise ValueError("specify all schedule parameters")
+    return spec["objective"], Schedule(**schedule)
+
+
 def _manifest(lock, excluded_codes):
-    if lock["version"] != 1 or lock["phase"] != "locked":
-        raise ValueError("study must be locked before evaluation")
     frozen = _utc(lock["frozen_at"])
     start, end = map(_utc, lock["evaluation_window"])
     if not frozen < start < end or any(t.time() != datetime.min.time() for t in (start, end)):
         raise ValueError("evaluation requires a future window with UTC midnight boundaries")
+    if datetime.now(UTC) < end:
+        raise ValueError("the frozen observation window is still open")
     planned = [_catalog_code(key) for key in lock["evaluation_attempted_products"]]
     if len(planned) != len(set(planned)) or set(planned) & excluded_codes:
         raise ValueError("duplicate and feasibility-only products are ineligible")
-    objective = lock["primary_objective"]
-    if objective not in {"usd", "normalized"}:
-        raise ValueError("declare the primary objective")
     target = lock["minimum_relevant_difference"]
     if type(target) not in (int, float) or not math.isfinite(target) or target <= 0:
         raise ValueError("declare a positive minimum relevant difference")
@@ -83,10 +109,16 @@ def _manifest(lock, excluded_codes):
         maximum < 2 or permutations < 1 or not 2 <= minimum <= len(planned) or refits < 40
     ):
         raise ValueError("invalid randomization, replay budget or sample requirements")
-    schedule = lock["primary_schedule"]
-    if set(schedule) != {f.name for f in fields(Schedule)}:
-        raise ValueError("specify all schedule parameters")
-    return frozen, start.date(), end.date(), set(planned), Schedule(**schedule)
+    primary = _comparison(
+        {"objective": lock["primary_objective"], "schedule": lock["primary_schedule"]}
+    )
+    secondary = {key: _comparison(spec) for key, spec in lock["secondary_comparisons"].items()}
+    specs = [primary, *secondary.values()]
+    if len(set(specs)) != len(specs):
+        raise ValueError("duplicate comparison objective and schedule")
+    if any(not re.fullmatch(r"[a-z][a-z0-9_-]*", name) or name == "primary" for name in secondary):
+        raise ValueError("invalid secondary comparison name")
+    return frozen, start.date(), end.date(), set(planned), primary, secondary
 
 
 def run_locked(
@@ -104,16 +136,11 @@ def run_locked(
     integrity of the calibration input, not provenance or reviewer independence.
     """
     lock = _digest(lock_file.read_bytes(), lock_sha256, "lock")
-    plans = sorted(pilot_plans.glob("books-*.json"))
-    if not plans:
-        raise ValueError("supply the archived feasibility plans")
-    excluded = {
-        gtin(edition["isbn"])
-        for file in plans
-        for edition in json.loads(file.read_text()).get("editions", [])
-    }
+    if lock["version"] != 2 or lock["phase"] != "locked":
+        raise ValueError("use the frozen version 2 study lock")
+    excluded = _pilot_codes(pilot_plans, lock["pilot_plan_sha256"])
     excluded.update(_catalog_code(key) for key in lock["exploratory_exclusions"])
-    frozen, start, end, planned, schedule = _manifest(lock, excluded)
+    frozen, start, end, planned, primary, secondary = _manifest(lock, excluded)
     calibration = [
         _deck(x)
         for x in _digest(calibration_file.read_bytes(), lock["calibration_sha256"], "calibration")
@@ -148,17 +175,27 @@ def run_locked(
         "permutations_per_product": lock["permutations"],
         "random_seed": lock["seed"],
     }
-    objective = lock["primary_objective"]
-    result = compare_reviewed(
-        calibration, evaluation, config, schedule, objective, refits=lock["refits"]
-    )
+
+    def evaluate(spec):
+        objective, schedule = spec
+        return {
+            **compare_reviewed(
+                calibration, evaluation, config, schedule, objective, refits=lock["refits"]
+            ),
+            "schedule": {f.name: getattr(schedule, f.name) for f in fields(Schedule)},
+        }
+
+    objective, schedule = primary
     return {
         "lock_sha256": lock_sha256,
         "estimand": "equal-product mean paired loss, scale-aware minus calibrated fixed",
         "minimum_relevant_difference": lock["minimum_relevant_difference"],
         "attempted_evaluation_products": len(planned),
         "accepted_evaluation_products": len(accepted),
-        "primary": result,
+        "observation_window_days": (end - start).days,
+        "observed_evaluation_days": len({day(d) for d in evaluation}),
+        "primary": evaluate(primary),
+        "secondary": {name: evaluate(spec) for name, spec in secondary.items()},
         "owner_sensitivity": company_influence(
             calibration, evaluation, config, schedule, objective
         ),

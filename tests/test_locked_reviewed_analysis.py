@@ -1,6 +1,6 @@
 import hashlib
 import json
-from pathlib import Path
+import shutil
 
 import pytest
 from autonomous_shopping_optimizer.variant_evidence import gtin
@@ -40,20 +40,35 @@ def fixture(tmp_path):
             ],
         }
 
+    plans = tmp_path / "pilot-plans"
+    shutil.copytree("research/pilots", plans)
     c = tmp_path / "calibration.json"
     e = tmp_path / "evaluation.json"
     lock_path = tmp_path / "lock.json"
-    calibration = [deck(i, "2027-01-20") for i in (0, 1)]
+    calibration = [deck(i, "2026-01-20") for i in (0, 1)]
     evaluation = {
-        "decks": [deck(i, "2027-01-24") for i in (2, 3)],
+        "decks": [deck(i, "2026-01-24") for i in (2, 3)],
         "accepted_products": [key(2), key(3)],
         "exclusions": {key(4): "only two independent sellers"},
     }
     lock = {
-        "version": 1,
+        "version": 2,
         "phase": "locked",
-        "frozen_at": "2027-01-22T08:00:00+00:00",
-        "evaluation_window": ["2027-01-23T00:00:00Z", "2027-02-23T00:00:00Z"],
+        "pilot_plan_sha256": {
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in plans.glob("books-*.json")
+        },
+        "secondary_comparisons": {
+            "normalized": {
+                "objective": "normalized",
+                "schedule": {"per_call": 5, "wait_per_round": 0, "width": 1},
+            },
+            "paired_batches": {
+                "objective": "usd",
+                "schedule": {"per_call": 5, "wait_per_round": 2, "width": 2},
+            },
+        },
+        "frozen_at": "2026-01-22T08:00:00+00:00",
+        "evaluation_window": ["2026-01-23T00:00:00Z", "2026-02-23T00:00:00Z"],
         "evaluation_attempted_products": [key(i) for i in (2, 3, 4)],
         "calibration_products": [key(0), key(1)],
         "calibration_sha256": write(c, calibration),
@@ -68,7 +83,7 @@ def fixture(tmp_path):
         "refits": 40,
     }
 
-    def run(*, digest=None):
+    def run(*, digest=None, pilot_plans=plans):
         write(e, evaluation)
         recorded = write(lock_path, lock)
         return run_locked(
@@ -76,7 +91,7 @@ def fixture(tmp_path):
             lock_sha256=digest if digest is not None else recorded,
             calibration_file=c,
             evaluation_file=e,
-            pilot_plans=Path("research/pilots"),
+            pilot_plans=pilot_plans,
         )
 
     return lock, evaluation, c, run
@@ -89,6 +104,14 @@ def test_valid_lock_reports_attempted_and_retained(fixture):
     assert output["accepted_evaluation_products"] == 2
     assert output["primary"]["pointwise_interval"] == [0, 0]
     assert len(output["owner_sensitivity"]) == 3
+    assert output["observation_window_days"] == 31
+    assert output["observed_evaluation_days"] == 1
+    assert output["secondary"]["normalized"]["objective"] == "normalized"
+    batched = output["secondary"]["paired_batches"]
+    assert batched["schedule"]["width"] == 2
+    assert batched["arms"]["first"]["calls"] == 1
+    assert batched["arms"]["scale_aware"]["calls"] == 2
+    assert batched["original_serial"] is None
 
 
 def test_rejects_tampered_inputs_and_unexplained_missing_attempts(fixture):
@@ -115,12 +138,43 @@ def test_pilot_cannot_be_given_a_new_identifier_namespace(fixture):
 def test_rejects_post_hoc_and_outside_window(fixture):
     lock, evaluation, _, run = fixture
     old = lock["frozen_at"]
-    lock["frozen_at"] = "2027-01-25T08:00:00Z"
+    lock["frozen_at"] = "2026-01-25T08:00:00Z"
     with pytest.raises(ValueError, match="future window"):
         run()
     lock["frozen_at"] = old
     evaluation["decks"][0]["deck_id"] = evaluation["decks"][0]["deck_id"].replace(
-        "2027-01-24", "2027-02-23"
+        "2026-01-24", "2026-02-23"
     )
     with pytest.raises(ValueError, match="frozen timing"):
+        run()
+
+
+def test_archived_pilot_manifest_requires_baselines_and_exact_bytes(fixture, tmp_path):
+    lock, _, _, run = fixture
+    plans = tmp_path / "pilot-plans"
+    newest = plans / "books-05.json"
+    raw = newest.read_bytes()
+    newest.unlink()
+    with pytest.raises(ValueError, match="frozen manifest"):
+        run()
+    newest.write_bytes(raw + b" ")
+    with pytest.raises(ValueError, match="pilot plan digest"):
+        run()
+    del lock["pilot_plan_sha256"][newest.name]
+    newest.unlink()
+    with pytest.raises(ValueError, match="all baseline"):
+        run()
+
+
+def test_open_window_and_duplicate_secondary_are_rejected(fixture):
+    lock, _, _, run = fixture
+    lock["evaluation_window"][-1] = "2100-02-23T00:00:00Z"
+    with pytest.raises(ValueError, match="still open"):
+        run()
+    lock["evaluation_window"][-1] = "2026-02-23T00:00:00Z"
+    lock["secondary_comparisons"]["another"] = {
+        "objective": lock["primary_objective"],
+        "schedule": lock["primary_schedule"],
+    }
+    with pytest.raises(ValueError, match="duplicate comparison"):
         run()

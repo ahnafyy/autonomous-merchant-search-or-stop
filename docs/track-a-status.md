@@ -298,7 +298,7 @@ can be recommended from the five feasibility pulls.
 
 The primary analysis entry point is `scripts.locked_reviewed_analysis.run_locked`.
 The lock is a separate JSON file to be committed and pinned before evaluation
-collection starts, with `version: 1` and `phase: "locked"`. No lock has been
+collection starts, with `version: 2` and `phase: "locked"`. No lock has been
 issued for this project. The test fixture's dates, prices, costs and sample
 counts are synthetic. A lock should accompany the written inclusion and
 exclusion rubric, objective definitions, data access plan and collection
@@ -306,12 +306,14 @@ manifest in the same commit.
 
 | Lock fields | What to freeze |
 |---|---|
-| `frozen_at`, `evaluation_window` | UTC freeze timestamp and two UTC midnight boundaries. The end is exclusive. Put the calibration product-days before the freeze date. |
+| `frozen_at`, `evaluation_window` | UTC freeze timestamp and two UTC midnight boundaries. The end is exclusive. Scoring waits until the window closes. Put the calibration product-days before the freeze date. |
 | `calibration_sha256`, `calibration_products` | Digest of the reviewed calibration deck file and its canonical product list. |
 | `evaluation_attempted_products`, `minimum_verified_products` | All products intended for the independent evaluation and the minimum verified count from the design simulation. |
+| `pilot_plan_sha256` | Map every archived books pilot plan filename to its SHA-256, including all five baseline plans. Pin any later plans in the same lock. |
 | `exploratory_exclusions` | Additional canonical products used during development. The runner also reads the explicit ISBNs in the earlier pilot plans. Include title-based and other exploratory offers that lack a code in those plans. |
 | `primary_objective`, `minimum_relevant_difference` | USD or deck-median-normalized loss, with the smallest relevant difference in those units. |
 | `primary_schedule`, `maximum_reveals`, `permutations`, `seed`, `refits` | Per-call and per-round cents, batch width, reveal cap, seller-order randomization and product bootstrap settings. |
+| `secondary_comparisons` | Named objectives and schedules. Each entry has `objective` and `schedule` with the same fields used in `primary_schedule`. Register normalized loss and parallel alternatives here. |
 
 Use `review:isbn13:<digits>` or `review:gtin14:<digits>` as canonical product
 keys. Export reviewed SellerDeck objects as JSON and give the evaluation
@@ -320,10 +322,12 @@ reason for each omitted product. Provide the expected lock digest from the
 pre-collection commit and retain the GitHub commit and workflow references.
 The helper checks digests, accounting, canonical overlap including ISBN/GTIN
 aliases, chronological separation, minimum observed coverage and the frozen
-schedule. It returns the primary comparison and owner omission diagnostics.
-Eligibility decisions and their source evidence still require independent
-review. Additional objectives and schedules should be registered in advance
-and reported with the primary estimate when the final study is run.
+schedule. It returns the primary comparison, owner omission diagnostics and
+each declared secondary fit. The recorded calendar duration and the number of
+distinct observed evaluation days are separate quantities. Secondary intervals
+are pointwise within each schedule. They do not quantify a serial-versus-batch
+difference. Finish the inclusion protocol and independent eligibility review
+before issuing a lock.
 
 ## December 24, 2026 · sensitivity and retrieval reconciliation
 
@@ -420,3 +424,27 @@ working anonymous access channel. Audit source-by-source provenance and
 access before any submission. The first fresh development cohort, owner
 verification, precision planning, design freeze and held-out observations
 remain outstanding. Do not substitute additional dates from the archived pilots.
+
+## December 24, 2026 · frozen comparison inputs
+
+The replication work at 934614b5c39db70e2160737c2f2af8257aa29758 passed
+[push CI 51534497272](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51534497272)
+and [PR CI 51534511192](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51534511192).
+The new scoring checks require all five initial pilot plans and matching
+hashes for the complete frozen archive. Commit any additional pilot plans
+before the freeze and canonical exclusions for exploratory products that
+were absent from those plans. A synthetic test shows how a serial dollar
+primary analysis can be accompanied by a separate normalized fit and a
+two-call parallel schedule. The runner reports actual observed days in
+addition to the elapsed window. There is no empirical lock or result.
+
+Checked the five feasibility jobs' logs and artifact metadata on December
+24, including push run 51488422675. All finished with empty refusal lists.
+The archived observations remain unchanged. Exact-edition searches in
+indexed listings found mismatched bindings, different editions or missing
+condition and pack evidence for the new book leads. Publisher and retail
+pages can identify different sellable variants of the same title. This
+pass did not obtain enough eligible independent sellers to start a live
+batch. Use listing-specific evidence and disjoint product codes to design
+the next pilot. Keep the seven historical claim checks within their existing
+scope.
