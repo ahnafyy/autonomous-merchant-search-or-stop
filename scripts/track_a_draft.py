@@ -161,6 +161,7 @@ def stage(folder, root=ROOT):
         "study.json": json.dumps(spec, indent=2, sort_keys=True) + "\n",
         "reasoning.json": json.dumps(reasoning, indent=2, sort_keys=True) + "\n",
         "artifact-note.md": note,
+        "verify_historical.py": (root / "scripts/verify_historical.py").read_text("utf-8"),
     }
     for item in bundle.values():
         screen(item, root)

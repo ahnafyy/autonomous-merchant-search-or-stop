@@ -114,7 +114,7 @@
     "model_service": "No language model acts as the subject. Model prices enter declared workload assumptions only.",
     "prompts": null,
     "tools": "The replay exposes the next merchant quote only. Feasibility calls use a declared read-only search_catalog capability. No checkout or payment.",
-    "order_effects": "Use identical orders across arms. Shuffle the sorted seller IDs with Python random.Random seeded by seed:deck_id:replicate. Replicates start at 0.",
+    "order_effects": "Use identical orders across arms. Shuffle the sorted seller IDs with Python random.Random seeded by seed:deck_id:replicate. For the historical panel, deck_id is the literal code, @, ISO date and ::ucp-panel concatenated in that order. Replicates start at 0.",
     "environment": "Python 3.11 or newer, random.Random, project Python code and PyYAML 6.0.2 or newer. Typeset with latexmk, pdfTeX and BibTeX.",
     "failed_calls": "During each feasibility run, record failures separately, never fill an absent quote, and do not retry a refusal. Search timing excludes discovery and deliberate pacing.",
     "stochasticity": "Recalculate using the archived data and fixed seeds. New live calls are a new sample, with no expected equality of prices or durations."
@@ -127,11 +127,17 @@
     "access": "This internal configuration records digests, not access permission. Archive and rights review are pending. It is not sufficient for external replication without input data."
   },
   "historical_replication": {
+    "offline_check": {
+      "command": "python -I verify_historical.py study.json INPUT_ROOT",
+      "inputs": "INPUT_ROOT is the directory containing the data tree identified by input_sha256. Supply permitted copies separately.",
+      "coverage": "All staged input digests, code split, title screen counts, paired ratio intervals, fixed price means, exact boundaries, modeled fees and deletion sensitivity. The sorted-price calculation weights rank i by n-i-1 for zero-based ranks.",
+      "limits": "Does not refit policies, reconstruct upstream merchant responses, judge matches or establish permission to redistribute the inputs."
+    },
     "split": "Sort distinct product IDs, shuffle with random.Random(random_seed), use round(0.6 * count) in calibration, with all dates together. Shuffle each source independently.",
     "agent": "Group by prefix length, remaining sellers, remaining budget and incumbent-to-first ratio rounded down in 0.05 increments. Fit backward using the lower of mean stopping loss and average fitted value of next states. Stop on ties, unseen states and the final reveal.",
     "objective": "Normalize incumbent cents plus cumulative inspection fees by each deck median. Include the first call. Average orders and dates per product before taking equal-weight product means. Score dollars on the same policies as a separate outcome.",
     "comparators": "Cap at the feasible horizon. Minimize calibration normalized loss over integer depths one to fourteen and separately over the declared relative thresholds. Favor earlier stops on ties. Report first, uniform random depth, exhaustion and a hindsight lower bound.",
-    "uncertainty": "Resample paired product codes with replacement 2000 times, conditioning on the fitted rule. Use pointwise percentile endpoints. The separate identity diagnostic uses the audit seed and recomputes ratios within draws.",
+    "uncertainty": "Resample paired product codes with replacement 2000 times, conditioning on the fitted rule. Use pointwise percentile endpoints. For each screen, retain the held-out shuffle order. Restart random.Random at the audit seed. Draw n codes with replacement using choices, recompute ratios of sums, sort and take zero-based indices floor(0.025 B) and floor(0.975 B) for B draws.",
     "tolerances": {
       "group_counts": "exact",
       "order_counts": "exact",

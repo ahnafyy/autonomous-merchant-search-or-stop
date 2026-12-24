@@ -171,8 +171,8 @@ After rebuilding the evidence and both PDFs, run
 from the repository root, using a new directory. The checker uses Poppler's
 pdfinfo and pdftotext. It verifies the archived checks, split, digests,
 bibliography keys, note length and common identifying strings. It stages
-only the anonymous PDF, a structured study file with historical parameters,
-a reasoning file and the note. The output is an internal draft. It does not
+the anonymous PDF, a structured study file with historical parameters,
+a reasoning file, the note and an offline historical checker. The output is an internal draft. It does not
 ship the raw data, release code or a signed public-deposit commitment.
 
 Revisit the references and visual rendering, supply a permitted anonymous
@@ -184,7 +184,7 @@ and the permitted license before using the cover letter.
 
 ## Future development batches
 
-The first four batches remain ineligible for policy evaluation. In particular,
+All five batches remain ineligible for policy evaluation. In particular,
 the split archives from books-03 and books-04 lack the option and model
 comparison fields required for a reviewed replay. Do not retrofit those files.
 The pilot collector now adds equality checks for normalized brand, model,
@@ -385,3 +385,38 @@ the anonymous PDF and stages the draft in a temporary directory without
 uploading that bundle. No new catalog calls, rights determination, lock or
 evaluation. Prioritize distinct offers with corroborable condition and pack
 evidence. Continue to treat unresolved fields as missing.
+
+## December 24, 2026 · offline historical reconstruction
+
+The collector update at 9be9ec4234a65dd4cd0a60fc41bab21d74f65544 has
+[push CI 51533888009](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51533888009)
+and [PR CI 51533899529](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51533899529).
+Both are offline. The new manuscript CI step runs a second implementation
+from the temporary draft using the Python standard library in isolated mode.
+
+From the staged directory run
+`python -I verify_historical.py study.json INPUT_ROOT`
+where INPUT_ROOT contains a permitted copy of the data directory. The checker
+validates the 26 input file digests, reproduces the code split and screens,
+regenerates randomized seller orders and the 2,000 paired resamples per
+screen, and independently calculates offer-pair means by rank multiplicity.
+It derives the three fees from the declared workload components and checks
+the costs and minimum deletion counts. It uses no project imports or live
+requests. The study file now specifies the deck identifier and bootstrap
+index conventions needed for exact reconstruction.
+
+An isolated local run reproduced the three all-pair thresholds within
+the declared dollar tolerance and all six deletion outcomes exactly.
+It checked 1,381 original groups, 431 after removing disjoint titles
+and 47 in the strict screen. The note contains 481 whitespace-delimited
+words. The checker neither refits learned policies nor validates upstream
+merchant assertions. This is an alternative implementation by the same
+project, not an external replication.
+
+The [journal call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
+requires future access to the data and anonymity during review. A successful
+local run does not demonstrate either permission to share the inputs or a
+working anonymous access channel. Audit source-by-source provenance and
+access before any submission. The first fresh development cohort, owner
+verification, precision planning, design freeze and held-out observations
+remain outstanding. Do not substitute additional dates from the archived pilots.

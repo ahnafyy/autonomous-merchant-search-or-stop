@@ -12,7 +12,7 @@ The live searches supply evidence about retrieval and latency only.
 
 The structured configuration describes what the agent can observe, the
 actions available after each reveal, the aggregation unit and the limits of
-the design. A companion file specifies the historical random seed, date list,
+the design. The configuration includes the historical seed, dates,
 workloads and seller order count. The agent retains the lowest quote and
 cannot see unopened prices. A full group median enters only the retrospective
 loss and training targets. All dates of a merchant code stay on the same side
@@ -35,11 +35,12 @@ the flagged set and repeat. This calculation keeps all remaining prices
 and actions fixed. It cannot measure the effect of repairing a price or
 retraining the agent.
 
-A replication should first compare the archive digests and verify the numeric
-agreement of the reconstructed dollar means with the historical controls.
-Then it should regenerate the sensitivity table and confirm the feasibility
-counts against the archived records. Repeating a live search is unnecessary
-and could change the evidence.
+From the draft folder run `python -I verify_historical.py study.json INPUT_ROOT`
+with Python 3.11 or newer. Supply the permitted data tree separately under
+INPUT_ROOT. The checker verifies the input hashes and reconstructs the
+historical screens, price means, break-even intervals and deletion counts
+using sorted prices. It cannot refit the adaptive rule or validate the
+original merchant responses. No live searches are required.
 
 The companion reasoning file describes why a tuned cap matters and where
 the assumption of free recall fails. An extension can replace local codes with adjudicated variants, fit for a

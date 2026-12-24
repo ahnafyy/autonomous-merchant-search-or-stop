@@ -1,0 +1,225 @@
+"""Independent reconstruction from the staged study specification and historical inputs."""
+
+import gzip
+import hashlib
+import json
+import math
+import random
+import re
+import sys
+from bisect import bisect_right
+from collections import defaultdict
+from fractions import Fraction
+from itertools import accumulate, combinations
+from pathlib import Path
+from statistics import mean
+
+
+def load_panel(path):
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            yield json.loads(line)
+
+
+def fee(row):
+    time = Fraction(row["time_ms"] * row["time_value_minor_per_minute"], 60000)
+    api = row["shopping_api_calls"] * Fraction(
+        row["shopping_api_cost_minor_numerator_per_call"],
+        row["shopping_api_cost_minor_denominator_per_call"],
+    )
+    model = sum(
+        Fraction(row[k + "_tokens"] * row[k + "_cost_minor_per_million"], 1000000)
+        for k in ("input", "output")
+    )
+    return time + api + model
+
+
+def least(margins, mask):
+    """Bisect exact cumulative mass of deletable margins with the original sign."""
+    s = sum(margins)
+    if not s:
+        return None
+    order = sorted(
+        (abs(x) for x, ok in zip(margins, mask, strict=True) if ok and x * s > 0), reverse=True
+    )
+    if sum(order) <= abs(s):
+        return None
+    return bisect_right(list(accumulate(order)), abs(s)) + 1
+
+
+def verify_inputs(study, base):
+    """Require all 10 registered dates, the reference catalog and the pilot archives."""
+    settings = study["historical_settings"]
+    dates = settings["ucp_pandora_observation_dates"]
+    if len(dates) != len(set(dates)) or len(dates) != 10:
+        raise ValueError("unexpected historical calendar")
+    required = {"data/ucp/panel-observations-" + d + ".jsonl.gz" for d in dates}
+    required.update(
+        {
+            "data/ucp/" + study["audit"]["metadata"],
+            "data/ucp/global-catalog-study-2026-09-18-deep.json",
+            "data/ucp/panel-observation-quality.json",
+        }
+    )
+    pilot = study["pilot"]
+    if pilot["inputs"] != [f"data/pilots/books-{i:02}" for i in range(1, 6)]:
+        raise ValueError("unexpected pilot archive")
+    for i, (folder, files) in enumerate(zip(pilot["inputs"], pilot["record_files"], strict=True)):
+        expected_files = {0: ["measurements.json"], 1: ["editions.json"]}.get(
+            i, ["identities.json", "quotes.json"]
+        )
+        if files != expected_files:
+            raise ValueError("pilot file list differs")
+        required.update(folder + "/" + name for name in ["summary.json", *files])
+    if set(study["input_sha256"]) != required:
+        raise ValueError("incomplete or unexpected input manifest")
+    for key, expected in study["input_sha256"].items():
+        if not re.fullmatch(
+            r"data/(?:ucp|pilots/books-[0-9]{2})/[A-Za-z0-9_-]+\.json(?:l\.gz)?", key
+        ):
+            raise ValueError("unexpected input name")
+        file = base / key
+        with file.open("rb") as fh:
+            if hashlib.file_digest(fh, "sha256").hexdigest() != expected:
+                raise ValueError("source digest mismatch: " + key)
+    print("input hashes", len(study["input_sha256"]))
+
+
+def interval(sample, saved, mask, audit):
+    """Resample whole codes, keeping the observed gap and saved calls together."""
+    rng = random.Random(audit["seed"])
+    pool = [(float(g) / 100, float(k)) for g, k, ok in zip(sample, saved, mask, strict=True) if ok]
+    ratios = []
+    for _ in range(audit["resamples"]):
+        x, y = zip(*rng.choices(pool, k=len(pool)), strict=True)
+        ratios.append(sum(x) / sum(y))
+    ratios.sort()
+    return [ratios[int(q * len(ratios))] for q in (0.025, 0.975)]
+
+
+def verify(study, base):
+    verify_inputs(study, base)
+    reported = study["reconstruction_checks"]["identity_audit"]
+    settings = study["historical_settings"]
+    panels = defaultdict(list)
+    for d in settings["ucp_pandora_observation_dates"]:
+        daily = defaultdict(dict)
+        for r in load_panel(base / "data" / "ucp" / f"panel-observations-{d}.jsonl.gz"):
+            if "schema_version" in r or "variant_id" in r:
+                raise ValueError("historical data only")
+            if r["present"] is not True or r.get("price_currency") != "USD":
+                continue
+            price = r.get("price_amount")
+            if (
+                type(price) is int
+                and price > 0
+                and all(isinstance(r.get(k), str) and r[k] for k in ("sku", "domain"))
+            ):
+                daily[r["sku"]].setdefault(r["domain"], price)
+        for code, offers in daily.items():
+            if len(offers) >= settings["minimum_independent_sellers"]:
+                panels[code].append((d, offers))
+    codes = sorted(panels)
+    random.Random(settings["random_seed"]).shuffle(codes)
+    held = codes[round(len(codes) * settings["calibration_fraction"]) :]
+    checks = study["reconstruction_checks"]
+    if (
+        len(held) != checks["historical_held_out_groups"]
+        or len(codes) - len(held) != checks["historical_calibration_groups"]
+    ):
+        raise ValueError("historical split differs")
+    titles = defaultdict(set)
+    target = set(held)
+    for x in load_panel(base / "data" / "ucp" / study["audit"]["metadata"]):
+        if x["sku"] in target:
+            titles[x["sku"], x["domain"]].add(x.get("title") or "")
+    flags, gains, saved, sample, low, strict = [], [], [], [], [], []
+    for code in held:
+        flags.append(False)
+        prices = []
+        title_set = set()
+        exact = True
+        for date, offers in panels[code]:
+            terms = []
+            for domain in offers:
+                raw = titles[code, domain]
+                if len(raw) != 1:
+                    exact = False
+                    continue
+                label = " ".join(re.findall("[a-z0-9]+", next(iter(raw)).lower()))
+                title_set.add(label)
+                if label:
+                    terms.append(set(label.split()))
+            flags[-1] |= any(not a & b for a, b in combinations(terms, 2))
+            p = sorted(offers.values())
+            n = len(p)
+            if n > settings["maximum_reveals"] or n < 3:
+                raise ValueError("incompatible reveal horizon")
+            # Sorted price i is the smaller of exactly n-i-1 pairs (break ties by rank).
+            gap = Fraction(2 * sum((n - i - 1) * (v - p[0]) for i, v in enumerate(p)), n * (n - 1))
+            draws = []
+            for j in range(settings["permutations_per_product"]):
+                order = sorted(offers)
+                random.Random(f"{settings['random_seed']}:{code}@{date}::ucp-panel:{j}").shuffle(
+                    order
+                )
+                draws.append(min(offers[order[0]], offers[order[1]]) - p[0])
+            prices.append((gap, Fraction(n - 2), Fraction(sum(draws), len(draws)), Fraction(p[0])))
+        for arr, vals in zip((gains, saved, sample, low), zip(*prices, strict=True), strict=True):
+            arr.append(mean(vals))
+        generic = (
+            r"gift\s*card|gift\s*certificate|protect(ion)?\b|shipping insurance|"
+            r"donation|warranty|store credit"
+        )
+        strict.append(
+            exact
+            and len(title_set) == 1
+            and bool(next(iter(title_set)))
+            and not re.search(generic, next(iter(title_set)))
+        )
+
+    if sum(flags) != reported["flagged"] or len(reported["deletion"]) != 3:
+        raise ValueError("flag or scenario count differs")
+    tolerance = study["audit"]["tolerance_usd"]
+    if not 0 < tolerance <= 1e-6:
+        raise ValueError("invalid tolerance")
+
+    def check(value, target):
+        if not math.isclose(float(value), target, rel_tol=0, abs_tol=tolerance):
+            raise ValueError((value, target))
+
+    for screen, mask in (
+        ("all", [True] * len(held)),
+        ("no_disjoint", [not x for x in flags]),
+        ("exact_title", strict),
+    ):
+
+        def average(data, mask=mask):
+            return mean(x for ok, x in zip(mask, data, strict=True) if ok)
+
+        result = reported["screens"][screen]
+        if result["n"] != sum(mask):
+            raise ValueError("screen counts differ")
+        check(average(gains) / average(saved) / 100, result["exact"])
+        check(average(sample) / average(saved) / 100, result["fee"])
+        check(average(low) / 100, result["raw_all"])
+        check((average(low) + average(sample)) / 100, result["raw_two"])
+        lower, upper = interval(sample, saved, mask, study["audit"])
+        check(lower, result["low"])
+        check(upper, result["high"])
+        print(screen, sum(mask), float(average(gains) / average(saved) / 100))
+    for scenario, row in zip(settings["cost_scenarios"], reported["deletion"], strict=True):
+        c = fee(scenario)
+        check(c / 100, row["fee_usd"])
+        margins = [g - c * k for g, k in zip(gains, saved, strict=True)]
+        check(mean(margins) / 100, row["cap_minus_exhaustive_usd"])
+        results = least(margins, [True] * len(held)), least(margins, flags)
+        if results != (row["minimum_removed"], row["minimum_flagged_removed"]):
+            raise ValueError("deletion counts differ")
+        print(float(c / 100), float(mean(margins) / 100), results)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        raise SystemExit("Usage: python -I verify_historical.py study.json INPUT_ROOT")
+    verify(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), Path(sys.argv[2]))
