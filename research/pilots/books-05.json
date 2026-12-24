@@ -1,0 +1,19 @@
+{
+  "id": "books-05",
+  "purpose": "identity_signal_feasibility_only",
+  "domains": [
+    "ergodebooks.com",
+    "massivebookshop.com",
+    "pastforward.org",
+    "whiterainbookhouse.com"
+  ],
+  "editions": [
+    {
+      "isbn": "9780140280197",
+      "title": "The 48 Laws of Power",
+      "format": "paperback",
+      "author": "Robert Greene",
+      "publisher": "https://www.penguinrandomhouse.com/books/330912/the-48-laws-of-power-by-robert-greene/9780140280197/"
+    }
+  ]
+}

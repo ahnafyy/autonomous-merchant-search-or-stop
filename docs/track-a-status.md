@@ -222,3 +222,23 @@ locked evaluation is still required.
 Run `python -m pytest tests/test_review_handoff.py` offline. The synthetic
 test compares the derived observations with the raw variant pipeline and
 exercises rejection paths. It contributes no market observations.
+
+## Targeted condition pilot
+
+The fifth pilot covers one previously unqueried paperback and four eligible
+catalogs. [The publisher](https://www.penguinrandomhouse.com/books/330912/the-48-laws-of-power-by-robert-greene/9780140280197/)
+identifies ISBN 9780140280197. [Past Forward](https://pastforward.org/collections/recommended/products/the-48-laws-of-power-9780140280197)
+lists that ISBN and binding. [Ergodebooks](https://ergodebooks.com/products/the-48-laws-of-power-new)
+labels a listing new. [An AbeBooks listing by Massive Bookshop](https://www.abebooks.com/48-Laws-Power-Greene-Robert-Elffers/32274508663/bd)
+labels the edition new on that marketplace. These observations inform where to
+look. The marketplace condition alone does not establish the condition of a UCP
+offer for the same title. The run checks for explicit variant-level fields and
+whether a seller's condition label is detectable without retaining the title.
+The four queries are development work for the new archive and stay out of
+confirmation. The paper's reported pilots and figures are unchanged.
+
+Stationery remains a candidate for a new category. Tombow identifies its silver
+round MONO Zero as model 57305. The Analog Stationer provides a matching model
+code. St. Louis Art Supply and Tokyo Pen Shop both list the product family but
+are on the existing denylist. No new requests were sent to them. This candidate
+does not yet have three eligible independently owned sellers.

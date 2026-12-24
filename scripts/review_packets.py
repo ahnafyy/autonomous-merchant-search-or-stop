@@ -1,4 +1,4 @@
-"""Price-blind edition screening for the third pilot. No automatic product approvals."""
+"""Price-blind edition screening. No automatic product approvals."""
 
 from __future__ import annotations
 
@@ -89,10 +89,15 @@ def annotate(product, row, edition):
         "other_binding_in_description": bool(bindings - {edition["format"]}),
         "format_or_condition_warning": bool(
             re.search(
-                r"\b(pre[- ]?owned|second[- ]hand|damaged|remainder copy|used copy|"
+                r"\b(pre[- ]?owned|second[- ]hand|damaged|remainder copy|used copy|like[- ]new|"
                 r"boxed set|large print|signed edition|multiple copies|audiobook|e[- ]?book)\b",
                 all_text,
             )
+        ),
+        # Keep a seller's title label distinct from a structured variant condition.
+        "new_in_title_label": any(
+            bool(re.search(r"[,–—-]\s*new(?:\s+condition)?\s*$", clean(value)))
+            for value in (row["title"], row["variant_title"])
         ),
         "explicit_new": row["condition"] == "new",
         "explicit_single": type(pack) is int and pack == 1,
