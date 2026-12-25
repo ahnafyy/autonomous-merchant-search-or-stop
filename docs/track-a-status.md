@@ -298,7 +298,7 @@ can be recommended from the five feasibility pulls.
 
 The primary analysis entry point is `scripts.locked_reviewed_analysis.run_locked`.
 The lock is a separate JSON file to be committed and pinned before evaluation
-collection starts, with `version: 2` and `phase: "locked"`. No lock has been
+collection starts, with `version: 3` and `phase: "locked"`. No lock has been
 issued for this project. The test fixture's dates, prices, costs and sample
 counts are synthetic. A lock should accompany the written inclusion and
 exclusion rubric, objective definitions, data access plan and collection
@@ -309,6 +309,7 @@ manifest in the same commit.
 | `frozen_at`, `evaluation_window` | UTC freeze timestamp and two UTC midnight boundaries. The end is exclusive. Scoring waits until the window closes. Put the calibration product-days before the freeze date. |
 | `calibration_sha256`, `calibration_products` | Digest of the reviewed calibration deck file and its canonical product list. |
 | `evaluation_attempted_products`, `minimum_verified_products` | All products intended for the independent evaluation and the minimum verified count from the design simulation. |
+| `product_dates`, `minimum_observed_dates` | Map every attempted product to its planned UTC dates (YYYY-MM-DD). Freeze a minimum number of distinct retained dates justified by design simulation. |
 | `pilot_plan_sha256` | Map every archived books pilot plan filename to its SHA-256, including all six baseline plans. Pin any later plans in the same lock. |
 | `exploratory_exclusions` | Additional canonical products used during development. The runner also reads the explicit ISBNs in the earlier pilot plans. Include title-based and other exploratory offers that lack a code in those plans. |
 | `primary_objective`, `minimum_relevant_difference` | USD or deck-median-normalized loss, with the smallest relevant difference in those units. |
@@ -318,7 +319,13 @@ manifest in the same commit.
 Use `review:isbn13:<digits>` or `review:gtin14:<digits>` as canonical product
 keys. Export reviewed SellerDeck objects as JSON and give the evaluation
 bundle `decks`, `accepted_products` and an `exclusions` map with a documented
-reason for each omitted product. Provide the expected lock digest from the
+reason for each omitted product. Include a `missing_product_days` list with
+one record for each scheduled slot without a reviewed deck. Include missed
+days for retained products and all days for excluded products. Each record
+has `product_id`, `date` and one primary `reason` from `MISSING_REASONS` in
+the runner. Record any refusal in the permanent source denylist independently
+of this accounting. Preserve the per-seller evidence in the private log.
+Provide the expected lock digest from the
 pre-collection commit and retain the GitHub commit and workflow references.
 The helper checks digests, accounting, canonical overlap including ISBN/GTIN
 aliases, chronological separation, minimum observed coverage and the frozen
@@ -586,9 +593,33 @@ bootstrap alone cannot establish independence across dates or owners.
 The runner rejects windows shorter than 30 days and noncanonical date aliases.
 Elapsed duration alone does not prove observation coverage.
 
-No empirical lock was issued. Next, document the sampling calendar and
-attrition rules alongside verified development evidence before simulating
-precision. Continue the independent input-access review. The
+No empirical lock was issued. Continue the independent input-access review. The
 [journal call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
 permits rolling Track A. The January 15, 2027 fast-track date falls inside
 even a 30-day window starting today. No deployment or submission is authorized.
+
+### Calendar audit and disclosure checks
+
+A synthetic case exposed a loophole. The prior lock accepted one observed
+day inside a closed 31-day window. Version 3 requires the retained dates
+to span at least 30 calendar days inclusive and to meet the separate
+frozen date minimum. Two endpoints alone do not demonstrate typical demand.
+Stagger disjoint fresh products across dates. Repeated quotes never count
+as independent products. Schedule only supported requests and do not
+retry missed or refused slots to meet a target. Apply the same blinded
+eligibility rubric on every date. Include every qualifying day and every
+product with at least one qualifying day. Estimate loss conditional on
+observability. Report separate attrition totals by reason and by date, including dates with
+no retained observations. If coverage fails, keep the result descriptive
+and do not unlock scoring or replace products.
+
+Next, use verified development data to simulate joint coverage loss from
+shared owner outages and date effects. Choose the date minimum and sample
+size prospectively. Audit reasons against original logs independently.
+The software checks completeness, not the truth of each recorded reason.
+
+The [author instructions](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/forauthors.html)
+inform the 40-page check on the double-spaced PDF and the AI disclosure.
+Staging checks for the heading and tool names. The author must verify
+completeness, prior dissemination and related manuscript overlap before
+submission. The cover letter remains an internal draft.

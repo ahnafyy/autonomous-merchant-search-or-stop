@@ -33,9 +33,16 @@ prior work and choices that limit interpretation.
 I will deposit the final artifact files in a stable public archive and make them
 publicly available under an appropriate open license.
 
-[Complete the journal's required statements on prior dissemination, overlap,
-exclusive review, conflicts, funding, data permissions and AI assistance after
-verification.]
+The working repository has been publicly accessible. The historical replay
+and the new feasibility checks serve different purposes. [Identify earlier
+versions, any related manuscripts including unpublished work, the data shared
+with each, and which analyses and findings are new. Explain any prior
+submission to this journal.]
+
+The manuscript describes how ChatGPT and Codex supported the research,
+implementation and writing. [Verify the full disclosure and author review.
+Complete the statements on copyright, publication and exclusive review,
+attribution, previous submission, conflicts, funding and data permissions.]
 
 Sincerely,
 

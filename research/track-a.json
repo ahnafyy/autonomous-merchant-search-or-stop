@@ -104,7 +104,7 @@
       "later held-out dates with disjoint products"
     ],
     "diagnostics": {
-      "timing": "At least 30 calendar days in the closed evaluation window. Report actual observed dates separately and predeclare the observation schedule and missingness criteria.",
+      "timing": "Lock version 3 requires a closed evaluation window and retained product-days spanning at least 30 calendar days inclusive. Freeze product_dates and minimum_observed_dates. Reconcile every planned slot against one reviewed deck or one reason in missing_product_days. Report dates, counts and reasons before interpreting conditional estimates.",
       "contrasts": "Scale-aware minus each comparator, including the original rule only in serial comparisons. Cross-schedule comparisons use secondary minus primary scale-aware loss in identical units.",
       "calendar": "Keep calibration fixed. Omit one evaluation date at a time, average orders within day and remaining days within each product. Report surviving products and paired loss. Missing contrasts are null.",
       "market": "Partition evaluation product-days by three versus at least four distinct owners before truncating reveal budgets. A product may contribute to both strata. Separately delete one owner across both cohorts and refit after removing decks with fewer than three owners.",

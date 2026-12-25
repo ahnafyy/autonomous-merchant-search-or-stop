@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import re
+from collections import Counter
 from dataclasses import fields
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -124,6 +125,76 @@ def _manifest(lock, excluded_codes):
     return frozen, start.date(), end.date(), set(planned), primary, secondary
 
 
+def _day(deck):
+    return date.fromisoformat(deck.deck_id.rsplit("@", 1)[1].split("::", 1)[0])
+
+
+MISSING_REASONS = {
+    "refusal",
+    "unavailable",
+    "identity",
+    "ownership",
+    "condition",
+    "quantity",
+    "price",
+    "currency",
+    "insufficient_sellers",
+    "technical_failure",
+    "missed",
+}
+
+
+def _coverage(lock, bundle, evaluation, start, end):
+    """Account for every planned product-day before looking at policy losses."""
+    plan = lock.get("product_dates")
+    if not isinstance(plan, dict) or set(plan) != set(lock["evaluation_attempted_products"]):
+        raise ValueError("freeze dates for exactly the planned product identifiers")
+    slots = set()
+    for product, dates in plan.items():
+        if not isinstance(dates, list) or not dates:
+            raise ValueError("each planned product requires dates")
+        for value in dates:
+            day = date.fromisoformat(value)
+            if day.isoformat() != value or not start <= day < end or (product, day) in slots:
+                raise ValueError("invalid or duplicated calendar slot")
+            slots.add((product, day))
+    planned = Counter(day for _, day in slots)
+    minimum = lock.get("minimum_observed_dates")
+    if type(minimum) is not int or not 2 <= minimum <= len(planned):
+        raise ValueError("freeze a feasible minimum number of observed dates")
+    observed = {(d.product_id, _day(d)) for d in evaluation}
+    if len(observed) != len(evaluation) or not observed <= slots:
+        raise ValueError("duplicate or unscheduled product-day")
+    if set(bundle["accepted_products"]) | set(bundle["exclusions"]) != set(plan):
+        raise ValueError("retain the frozen identifiers for excluded and accepted products")
+    missing = slots - observed
+    reasons = Counter()
+    for row in bundle["missing_product_days"]:
+        value = row["date"]
+        day = date.fromisoformat(value)
+        slot = row["product_id"], day
+        if day.isoformat() != value or slot not in missing or row["reason"] not in MISSING_REASONS:
+            raise ValueError("invalid missing product-day or reason")
+        missing.remove(slot)
+        reasons[row["reason"]] += 1
+    if missing:
+        raise ValueError("unexplained missing product-days")
+    retained = Counter(day for _, day in observed)
+    span = (max(retained) - min(retained)).days + 1
+    if len(retained) < minimum or span < 30:
+        raise ValueError("insufficient observed calendar coverage")
+    return {
+        "scheduled_product_days": len(slots),
+        "observed_product_days": len(observed),
+        "observed_span_days": span,
+        "missing_by_reason": dict(sorted(reasons.items())),
+        "by_date": {
+            day.isoformat(): {"scheduled": planned[day], "observed": retained[day]}
+            for day in sorted(planned)
+        },
+    }
+
+
 def run_locked(
     lock_file: Path,
     *,
@@ -139,8 +210,8 @@ def run_locked(
     integrity of the calibration input, not provenance or reviewer independence.
     """
     lock = _digest(lock_file.read_bytes(), lock_sha256, "lock")
-    if lock["version"] != 2 or lock["phase"] != "locked":
-        raise ValueError("use the frozen version 2 study lock")
+    if lock["version"] != 3 or lock["phase"] != "locked":
+        raise ValueError("use the frozen version 3 study lock")
     excluded = _pilot_codes(pilot_plans, lock["pilot_plan_sha256"])
     excluded.update(_catalog_code(key) for key in lock["exploratory_exclusions"])
     frozen, start, end, planned, primary, secondary = _manifest(lock, excluded)
@@ -166,13 +237,11 @@ def run_locked(
         raise ValueError("verified evaluation sample falls below the locked minimum")
     validate_split(calibration, evaluation)
 
-    def day(deck):
-        return date.fromisoformat(deck.deck_id.rsplit("@", 1)[1].split("::", 1)[0])
-
-    if any(day(d) >= frozen.date() for d in calibration) or any(
-        not start <= day(d) < end for d in evaluation
+    if any(_day(d) >= frozen.date() for d in calibration) or any(
+        not start <= _day(d) < end for d in evaluation
     ):
         raise ValueError("observed product-days must respect the frozen timing")
+    coverage = _coverage(lock, bundle, evaluation, start, end)
     config = {
         "maximum_reveals": lock["maximum_reveals"],
         "permutations_per_product": lock["permutations"],
@@ -195,7 +264,8 @@ def run_locked(
         "attempted_evaluation_products": len(planned),
         "accepted_evaluation_products": len(accepted),
         "observation_window_days": (end - start).days,
-        "observed_evaluation_days": len({day(d) for d in evaluation}),
+        "observed_evaluation_days": len({_day(d) for d in evaluation}),
+        "coverage": coverage,
         "primary": summaries["primary"],
         "secondary": {name: summaries[name] for name in secondary},
         "cross_schedule": cross_schedule,

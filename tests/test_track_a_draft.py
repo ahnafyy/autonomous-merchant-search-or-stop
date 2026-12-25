@@ -55,3 +55,23 @@ def test_one_remaining_estimation_error_identity():
             regret = sum(abs(x) for x, y in pairs if (x > 0) != (y > 0))
             assert gain == gross - regret
             assert regret <= sum(abs(x - y) for x, y in pairs)
+
+
+def test_anonymous_length_and_ai_disclosure(monkeypatch):
+    from types import SimpleNamespace
+
+    info = "Pages:         40\n"
+    body = "Decision Sciences, Track A\nAI assistance\nChatGPT and Codex"
+
+    def extract(args, **kwargs):
+        return SimpleNamespace(stdout=body if args[0] == "pdftotext" else info)
+
+    monkeypatch.setattr(draft.subprocess, "run", extract)
+    draft.paper_check("anonymous.pdf")
+    info = "Pages: 41\n"
+    with pytest.raises(ValueError, match="40-page"):
+        draft.paper_check("anonymous.pdf")
+    info = "Pages: 15\n"
+    body = "Decision Sciences, Track A"
+    with pytest.raises(ValueError, match="AI assistance"):
+        draft.paper_check("anonymous.pdf")

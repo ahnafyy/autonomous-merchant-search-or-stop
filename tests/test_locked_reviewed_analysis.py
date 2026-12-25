@@ -47,12 +47,17 @@ def fixture(tmp_path):
     lock_path = tmp_path / "lock.json"
     calibration = [deck(i, "2026-01-20") for i in (0, 1)]
     evaluation = {
-        "decks": [deck(i, "2026-01-24") for i in (2, 3)],
+        "decks": [deck(2, "2026-01-23"), deck(3, "2026-02-21")],
+        "missing_product_days": [
+            {"product_id": key(4), "date": "2026-02-03", "reason": "insufficient_sellers"}
+        ],
         "accepted_products": [key(2), key(3)],
         "exclusions": {key(4): "only two independent sellers"},
     }
     lock = {
-        "version": 2,
+        "version": 3,
+        "product_dates": {key(2): ["2026-01-23"], key(3): ["2026-02-21"], key(4): ["2026-02-03"]},
+        "minimum_observed_dates": 2,
         "phase": "locked",
         "pilot_plan_sha256": {
             p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in plans.glob("books-*.json")
@@ -105,7 +110,10 @@ def test_valid_lock_reports_attempted_and_retained(fixture):
     assert output["primary"]["pointwise_interval"] == [0, 0]
     assert len(output["owner_sensitivity"]) == 3
     assert output["observation_window_days"] == 31
-    assert output["observed_evaluation_days"] == 1
+    assert output["observed_evaluation_days"] == 2
+    assert output["coverage"]["observed_span_days"] == 30
+    assert output["coverage"]["missing_by_reason"] == {"insufficient_sellers": 1}
+    assert output["coverage"]["by_date"]["2026-02-03"] == {"scheduled": 1, "observed": 0}
     assert output["secondary"]["normalized"]["objective"] == "normalized"
     batched = output["secondary"]["paired_batches"]
     assert batched["schedule"]["width"] == 2
@@ -148,7 +156,7 @@ def test_rejects_post_hoc_and_outside_window(fixture):
         run()
     lock["frozen_at"] = old
     evaluation["decks"][0]["deck_id"] = evaluation["decks"][0]["deck_id"].replace(
-        "2026-01-24", "2026-02-23"
+        "2026-01-23", "2026-02-23"
     )
     with pytest.raises(ValueError, match="frozen timing"):
         run()
@@ -193,8 +201,52 @@ def test_short_window_and_sparse_date_sensitivity(fixture):
     lock["evaluation_window"][-1] = "2026-02-22T00:00:00Z"
     report = run()
     assert report["observation_window_days"] == 30
-    assert report["observed_evaluation_days"] == 1
+    assert report["observed_evaluation_days"] == 2
     missing = {"groups": 0, "scale_aware_minus_fixed": None}
     sensitivity = report["evaluation_sensitivity"]
-    assert sensitivity["omitting_date"] == {"2026-01-24": missing}
+    assert set(sensitivity["omitting_date"]) == {"2026-01-23", "2026-02-21"}
+    assert all(row["groups"] == 1 for row in sensitivity["omitting_date"].values())
     assert sensitivity["by_owner_count"]["four_or_more"] == missing
+
+
+def test_calendar_rejects_short_spans_even_after_window_closes(fixture):
+    lock, bundle, _, run = fixture
+    item = bundle["decks"][1]
+    item["deck_id"] = item["deck_id"].replace("2026-02-21", "2026-02-20")
+    with pytest.raises(ValueError, match="unscheduled"):
+        run()
+    lock["product_dates"][item["product_id"]] = ["2026-02-20"]
+    with pytest.raises(ValueError, match="observed calendar coverage"):
+        run()
+
+
+def test_calendar_requires_coverage_and_complete_missingness_records(fixture):
+    lock, bundle, _, run = fixture
+    lock["minimum_observed_dates"] = 3
+    with pytest.raises(ValueError, match="observed calendar coverage"):
+        run()
+    lock["minimum_observed_dates"] = 2
+    key = bundle["accepted_products"][0]
+    lock["product_dates"][key].append("2026-02-03")
+    with pytest.raises(ValueError, match="unexplained missing"):
+        run()
+    row = {"product_id": key, "date": "2026-02-03", "reason": "refusal"}
+    bundle["missing_product_days"].append(row)
+    result = run()
+    assert result["coverage"]["scheduled_product_days"] == 4
+    assert result["coverage"]["observed_product_days"] == 2
+    assert result["coverage"]["missing_by_reason"]["refusal"] == 1
+    bundle["missing_product_days"].append(row)
+    with pytest.raises(ValueError, match="invalid missing"):
+        run()
+
+
+def test_calendar_rejects_uncontrolled_reason_and_duplicated_dates(fixture):
+    lock, bundle, _, run = fixture
+    bundle["missing_product_days"][0]["reason"] = "unfavorable outcome"
+    with pytest.raises(ValueError, match="invalid missing"):
+        run()
+    key = bundle["accepted_products"][0]
+    lock["product_dates"][key].append("2026-01-23")
+    with pytest.raises(ValueError, match="duplicated calendar slot"):
+        run()

@@ -104,7 +104,13 @@ def paper_check(path, root=ROOT):
     info = extract("pdfinfo", str(path))
     if re.search(r"(?m)^Author:[ \t]*\S", info):
         raise ValueError("PDF author set")
+    pages = re.search(r"(?m)^Pages:[ \t]*([0-9]+)[ \t]*$", info)
+    if not pages or not 1 <= int(pages[1]) <= 40:
+        raise ValueError("verify manuscript length against the 40-page limit")
     body = extract("pdftotext", str(path), "-")
+    normalized = " ".join(body.split())
+    if not all(term in normalized for term in ("AI assistance", "ChatGPT", "Codex")):
+        raise ValueError("AI assistance statement missing or incomplete")
     if "Decision Sciences, Track A" not in body:
         raise ValueError("Track A marker missing")
     if "??" in body:
