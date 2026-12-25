@@ -140,3 +140,80 @@ def test_serial_batched_pairing_keeps_price_variation_out_of_constant_difference
     # cancels large price differences between the two held-out products.
     assert paired["parallel"]["difference"] == pytest.approx(0.05)
     assert paired["parallel"]["pointwise_interval"] == pytest.approx([0.05, 0.05])
+
+
+def test_original_cached_refits_match_historical_rule_on_unequal_waves():
+    from collections import Counter
+    from fractions import Fraction
+
+    from autonomous_shopping_optimizer.hidden_card_study import fit_empirical_policy
+    from autonomous_shopping_optimizer.prospective import _original_refit, _original_stats
+
+    groups = {
+        "review:a": [deck("a", 10, [99, 299, 201]), deck("a", 11, [150, 151, 150, 350])],
+        "review:b": [deck("b", 10, [305, 299, 310, 300])],
+        "review:c": [deck("c", 10, [115, 114, 120, 108, 90])],
+    }
+    for limit, fee in [(3, 2.5), (5, 0), (4, 40)]:
+        stats = _original_stats(sum(groups.values(), []), {**CFG, "maximum_reveals": limit}, fee)
+        for keys in product(groups, repeat=3):
+            direct = fit_empirical_policy(
+                [d for k in keys for d in groups[k]],
+                seed=CFG["random_seed"],
+                permutations=CFG["permutations_per_product"],
+                inspection_cost_minor=Fraction(str(fee)),
+                maximum_reveals=limit,
+                bin_basis_points=500,
+            )
+            assert _original_refit(stats, Counter(keys)) == direct
+
+
+def test_all_comparators_are_paired_and_units_do_not_mix():
+    train = [deck(x, 10, [500] * 3) for x in "ab"]
+    test = [deck("c", 11, [200] * 3), deck("d", 12, [10000] * 3)]
+    summaries, cross = compare_reviewed_design(
+        train,
+        test,
+        CFG,
+        ("usd", Schedule(5, 2)),
+        {"normalized": ("normalized", Schedule(5, 2)), "batch": ("usd", Schedule(5, 2, 2))},
+        refits=48,
+    )
+    assert "normalized" not in cross
+    pairs = summaries["primary"]["scale_aware_minus"]
+    assert set(pairs) == {"two", "first", "fixed", "all", "ratio_only", "original_serial"}
+    assert "original_serial" not in summaries["batch"]["scale_aware_minus"]
+    for arm, delta in {"two": -0.07, "all": -0.14, "original_serial": 0}.items():
+        assert pairs[arm]["difference"] == pytest.approx(delta)
+        assert pairs[arm]["pointwise_interval"] == pytest.approx([delta, delta])
+    assert summaries["normalized"]["scale_aware_minus"]["all"]["difference"] == pytest.approx(
+        (-14 / 200 - 14 / 10000) / 2
+    )
+
+
+def test_date_omission_reweights_surviving_products_and_market_sizes():
+    from autonomous_shopping_optimizer.prospective import evaluation_sensitivity
+
+    train = [deck(x, 10, [500, 800, 1000]) for x in "ab"]
+    test = [deck("c", 11, [200] * 3), deck("c", 12, [200] * 4), deck("d", 12, [10000] * 3)]
+    result = evaluation_sensitivity(train, test, CFG, Schedule(5, 2), "usd")
+    for day in ("11", "12"):
+        keep = [d for d in test if f"-{day}::" not in d.deck_id]
+        part = result["omitting_date"]["2026-12-" + day]
+        assert part["groups"] == len(keep)
+    assert result["by_owner_count"]["three"]["groups"] == 2
+    assert result["by_owner_count"]["four_or_more"]["groups"] == 1
+    # Both evaluation products are outside the fitted scale bins and stop first.
+    assert result["fixed_depth"] == 3
+    for part in result["omitting_date"].values():
+        assert part["scale_aware_minus_fixed"] == pytest.approx(-0.14)
+
+
+def test_equivalent_spelling_cannot_duplicate_one_product_day():
+    from dataclasses import replace
+
+    a = deck("a", 10, [100] * 3)
+    b = deck("b", 11, [100] * 3)
+    alias = replace(b, deck_id=b.deck_id.replace("2026-12-11", "20261211"))
+    with pytest.raises(ValueError, match="canonical"):
+        validate_split([a], [b, alias])

@@ -183,3 +183,18 @@ def test_open_window_and_duplicate_secondary_are_rejected(fixture):
     }
     with pytest.raises(ValueError, match="duplicate comparison"):
         run()
+
+
+def test_short_window_and_sparse_date_sensitivity(fixture):
+    lock, _, _, run = fixture
+    lock["evaluation_window"][-1] = "2026-02-21T00:00:00Z"
+    with pytest.raises(ValueError, match="30 calendar days"):
+        run()
+    lock["evaluation_window"][-1] = "2026-02-22T00:00:00Z"
+    report = run()
+    assert report["observation_window_days"] == 30
+    assert report["observed_evaluation_days"] == 1
+    missing = {"groups": 0, "scale_aware_minus_fixed": None}
+    sensitivity = report["evaluation_sensitivity"]
+    assert sensitivity["omitting_date"] == {"2026-01-24": missing}
+    assert sensitivity["by_owner_count"]["four_or_more"] == missing

@@ -3,9 +3,10 @@
 ## Draft statement of AI use
 
 OpenAI ChatGPT and Codex assisted with inspection of the historical collector,
-title sampling, listing-level screening and identification of potential cross-product matches, implementation and testing
+title sampling, publisher reference checks, screening for product mismatches,
+implementation and testing
 of a variant-level collection path, live pilot execution through GitHub Actions,
-sensitivity calculations, literature discovery, mathematical exposition,
+paired resampling, sensitivity analyses, literature discovery, mathematical exposition,
 manuscript editing and preparation of the reproducibility materials.
 The live requests used catalog search tools. The catalog responses and timed
 request records came from the collection runs. AI-generated examples in tests

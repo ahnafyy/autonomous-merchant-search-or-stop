@@ -11,8 +11,8 @@ from fractions import Fraction
 from statistics import fmean, quantiles
 
 from autonomous_shopping_optimizer.controls import adaptive_depth, paths
-from autonomous_shopping_optimizer.hidden_card_study import fit_empirical_policy
-from autonomous_shopping_optimizer.replay import SellerDeck
+from autonomous_shopping_optimizer.hidden_card_study import EmpiricalPolicy, trajectory_records
+from autonomous_shopping_optimizer.replay import SellerDeck, seller_order
 
 
 @dataclass(frozen=True)
@@ -57,7 +57,11 @@ def validate_split(calibration: list[SellerDeck], evaluation: list[SellerDeck]) 
             or any(type(c.price_minor) is not int for c in d.cards)
         ):
             raise ValueError("need reviewed USD product decks")
-        return date.fromisoformat(d.deck_id[len(prefix) : -len("::reviewed-v2")])
+        stamp = d.deck_id[len(prefix) : -len("::reviewed-v2")]
+        parsed = date.fromisoformat(stamp)
+        if parsed.isoformat() != stamp:
+            raise ValueError("use a canonical product-day")
+        return parsed
 
     if max(map(day, calibration)) >= min(map(day, evaluation)):
         raise ValueError("holdout must come later")
@@ -139,7 +143,7 @@ def _cap(train, schedule, objective):
     return min(range(1, max(len(r[3]) for r in train) + 1), key=loss)
 
 
-def _score(train, test, schedule, objective):
+def _score(train, test, schedule, objective, original=None):
     fixed = _cap(train, schedule, objective)
     models = {
         name: _fit(train, schedule, objective, aware)
@@ -158,6 +162,8 @@ def _score(train, test, schedule, objective):
         }
         for name, model in models.items():
             outcomes[name] = _apply(row, model, schedule, name == "scale_aware")
+        if original is not None:
+            outcomes["original_serial"] = (adaptive_depth(row[3], row[2], original), False)
         for name, (k, unseen) in outcomes.items():
             means[row[0]][name].append((_loss(row, k, schedule, objective), k, unseen))
     metrics = ("loss", "calls", "unseen_fraction")
@@ -171,13 +177,9 @@ def _score(train, test, schedule, objective):
     return fixed, products
 
 
-def _resample(groups, rng):
+def _resample(groups, keys):
     # Assign each sampled copy a unique cluster label to preserve multiplicities.
-    return [
-        (j, *p[1:])
-        for j, g in enumerate(rng.choices(list(groups.values()), k=len(groups)))
-        for p in g
-    ]
+    return [(j, *p[1:]) for j, key in enumerate(keys) for p in groups[key]]
 
 
 def _by_product(rows):
@@ -200,7 +202,54 @@ def _pointwise_interval(draws):
     return [endpoints[0], endpoints[-1]]
 
 
-def _reviewed_summary(calibration, test, config, schedule, objective, fixed, products):
+def _original_stats(decks, config, fee):
+    """Cache exact stop-loss sums and transition counts by calibration product."""
+    by_product = defaultdict(dict)
+    for deck in decks:
+        states = by_product[deck.product_id]
+        for rep in range(config["permutations_per_product"]):
+            records = trajectory_records(
+                deck,
+                seller_order(deck, seed=config["random_seed"], replicate=rep),
+                inspection_cost_minor=Fraction(str(fee)),
+                max_reveals=min(len(deck.cards), config["maximum_reveals"]),
+                bin_basis_points=500,
+            )
+            for record in records:
+                total, transitions = states.setdefault(record.key, (0, Counter()))
+                transitions[record.next_key] += 1
+                states[record.key] = (total + record.stop_loss, transitions)
+    return by_product
+
+
+def _original_refit(stats, multiplicities):
+    """Same normalized deck weights and stopping ties as fit_empirical_policy."""
+    costs = defaultdict(Fraction)
+    counts = defaultdict(Counter)
+    for key, copies in multiplicities.items():
+        for state, (total, transitions) in stats[key].items():
+            costs[state] += copies * total
+            for child, n in transitions.items():
+                counts[state][child] += copies * n
+    values, actions = {}, set()
+    for state in sorted(costs, reverse=True):
+        # Depth is the first coordinate. A state with budget left has no terminal rows.
+        children = counts[state]
+        best = costs[state]
+        if None not in children:
+            continuation = sum(values[child] * n for child, n in children.items())
+            if continuation < best:
+                actions.add(state)
+                best = continuation
+        values[state] = best / children.total()
+    return EmpiricalPolicy("adaptive_dynamic", frozenset(actions), 500)
+
+
+def _paired(products, comparator):
+    return fmean(v["scale_aware"]["loss"] - v[comparator]["loss"] for v in products.values())
+
+
+def _reviewed_summary(objective, fixed, products):
     averages = {
         name: {
             metric: fmean(v[name][metric] for v in products.values())
@@ -208,27 +257,10 @@ def _reviewed_summary(calibration, test, config, schedule, objective, fixed, pro
         }
         for name in next(iter(products.values()))
     }
-    # Replay the historical implementation as a separate descriptive comparator.
-    # It fits normalized deck-level losses, even when evaluated in dollars.
-    historical = None
-    if schedule.width == 1:
-        policy = fit_empirical_policy(
-            calibration,
-            seed=config["random_seed"],
-            permutations=config["permutations_per_product"],
-            inspection_cost_minor=Fraction(str(schedule.charge(1))),
-            maximum_reveals=config["maximum_reveals"],
-            bin_basis_points=500,
-        )
-        totals = defaultdict(list)
-        for row in test:
-            k = adaptive_depth(row[3], row[2], policy)
-            totals[row[0]].append((_loss(row, k, schedule, objective), k))
-        historical = {
-            "loss": fmean(fmean(v[0] for v in obs) for obs in totals.values()),
-            "calls": fmean(fmean(v[1] for v in obs) for obs in totals.values()),
-            "fit": "historical normalized deck-level rule",
-        }
+    historical = averages.pop("original_serial", None)
+    if historical is not None:
+        historical.pop("unseen_fraction")
+        historical["fit"] = "historical normalized deck-level rule"
     return {
         "objective": objective,
         "fixed_depth": fixed,
@@ -262,31 +294,55 @@ def compare_reviewed_design(calibration, evaluation, config, primary, secondary,
 
     specs = {"primary": primary, **secondary}
     matched = [name for name, spec in secondary.items() if spec[0] == primary[0]]
+    # The original rule is serial and always fits normalized losses. Reuse
+    # its refit across reporting objectives with the same per-reveal charge.
+    stats = {
+        fee: _original_stats(calibration, config, fee)
+        for fee in {s.charge(1) for _, s in specs.values() if s.width == 1}
+    }
+
+    def originals(keys):
+        weights = Counter(keys)
+        return {fee: _original_refit(cache, weights) for fee, cache in stats.items()}
+
+    def score(a, b, objective, schedule, policies):
+        old = policies[schedule.charge(1)] if schedule.width == 1 else None
+        return _score(a, b, schedule, objective, old)
+
     summaries = {}
+    draws = {}
+    fitted = originals(fitting.keys())
     for name, (objective, schedule) in specs.items():
-        fixed, products = _score(train, test, schedule, objective)
-        summaries[name] = _reviewed_summary(
-            calibration, test, config, schedule, objective, fixed, products
-        )
+        fixed, products = score(train, test, objective, schedule, fitted)
+        summaries[name] = _reviewed_summary(objective, fixed, products)
+        arms = next(iter(products.values()))
+        draws[name] = {arm: [] for arm in arms if arm != "scale_aware"}
+        summaries[name]["scale_aware_minus"] = {
+            arm: {"difference": _paired(products, arm)} for arm in draws[name]
+        }
 
     rng = random.Random(config["random_seed"])
-    within_draws = {name: [] for name in specs}
     paired_draws = {name: [] for name in matched}
     for _ in range(refits):
-        train_draw = _resample(fitting, rng)
-        test_draw = _resample(scoring, rng)
+        keys = rng.choices(list(fitting), k=len(fitting))
+        train_draw = _resample(fitting, keys)
+        test_draw = _resample(scoring, rng.choices(list(scoring), k=len(scoring)))
+        policies = originals(keys)
         adaptive_loss = {}
         for name, (objective, schedule) in specs.items():
-            _, boot = _score(train_draw, test_draw, schedule, objective)
-            within_draws[name].append(_contrast(boot))
+            _, boot = score(train_draw, test_draw, objective, schedule, policies)
+            for arm in draws[name]:
+                draws[name][arm].append(_paired(boot, arm))
             adaptive_loss[name] = _arm_loss(boot, "scale_aware")
         for name in matched:
             paired_draws[name].append(adaptive_loss[name] - adaptive_loss["primary"])
     for name, summary in summaries.items():
+        for arm, results in draws[name].items():
+            summary["scale_aware_minus"][arm]["pointwise_interval"] = _pointwise_interval(results)
         summary.update(
             calibration_groups=len(fitting),
             refits=refits,
-            pointwise_interval=_pointwise_interval(within_draws[name]),
+            pointwise_interval=summary["scale_aware_minus"]["fixed"]["pointwise_interval"],
         )
 
     def adaptive_mean(name):
@@ -381,3 +437,43 @@ def company_influence(calibration, evaluation, config, schedule, objective):
             result.update(fixed_depth=fixed, scale_aware_minus_fixed=_contrast(products))
         results.append(result)
     return results
+
+
+def evaluation_sensitivity(calibration, evaluation, config, schedule, objective):
+    """Hold calibration fixed and expose sparse dates and seller-count strata."""
+    validate_split(calibration, evaluation)
+    train = list(paths(calibration, config))
+    fixed = _cap(train, schedule, objective)
+    model = _fit(train, schedule, objective, True)
+    cells = defaultdict(list)
+    for deck in evaluation:
+        day = deck.deck_id.rsplit("@", 1)[1].split("::")[0]
+        size = "three" if len(deck.cards) == 3 else "four_or_more"
+        losses = []
+        for row in paths([deck], config):
+            k, _ = _apply(row, model, schedule, True)
+            losses.append(
+                _loss(row, k, schedule, objective)
+                - _loss(row, min(fixed, len(row[3])), schedule, objective)
+            )
+        cells[deck.product_id].append((day, size, fmean(losses)))
+
+    def subset(keep):
+        products = []
+        for rows in cells.values():
+            retained = [x for day, size, x in rows if keep(day, size)]
+            if retained:
+                products.append(fmean(retained))
+        return {
+            "groups": len(products),
+            "scale_aware_minus_fixed": fmean(products) if products else None,
+        }
+
+    days = sorted({day for rows in cells.values() for day, _, _ in rows})
+    return {
+        "fixed_depth": fixed,
+        "omitting_date": {d: subset(lambda day, size, d=d: day != d) for d in days},
+        "by_owner_count": {
+            n: subset(lambda day, size, n=n: size == n) for n in ("three", "four_or_more")
+        },
+    }

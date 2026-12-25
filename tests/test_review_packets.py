@@ -233,3 +233,20 @@ def test_listing_suffix_and_curly_apostrophe_preserve_edition_checks():
     assert not ep.screen({**row, "merchant_sku": "other"}, edition)["candidate"]
     assert not ep.screen({**row, "title": "Mom’s Story Paperback"}, edition)["candidate"]
     assert not ep.screen({**row, "title": "Mom’s Storybook"}, edition)["candidate"]
+
+
+def test_additional_publishers_are_pinned_to_individual_print_editions():
+    anchors = json.loads(Path("research/edition-references.json").read_text())["editions"]
+    plan = {"purpose": rp.PURPOSE, "id": "books-99", "editions": anchors}
+    rp.check_plan(plan, root=Path("tests"))
+    for change in (
+        {"isbn": "9781836392347"},
+        {"title": "Other"},
+        {"author": "Other"},
+        {"format": "paperback"},
+        {"publisher": "https://www.simonandschuster.com/"},
+        {"publisher": anchors[0]["publisher"]},
+        {"publisher": anchors[1]["publisher"] + "?other"},
+    ):
+        with pytest.raises(ValueError, match="pinned reference"):
+            rp.check_plan({**plan, "editions": [{**anchors[1], **change}]}, root=Path("tests"))

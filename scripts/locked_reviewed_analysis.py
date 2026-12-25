@@ -14,6 +14,7 @@ from autonomous_shopping_optimizer.prospective import (
     Schedule,
     company_influence,
     compare_reviewed_design,
+    evaluation_sensitivity,
     validate_split,
 )
 from autonomous_shopping_optimizer.replay import SellerCard, SellerDeck
@@ -97,6 +98,8 @@ def _manifest(lock, excluded_codes):
         raise ValueError("evaluation requires a future window with UTC midnight boundaries")
     if datetime.now(UTC) < end:
         raise ValueError("the frozen observation window is still open")
+    if (end - start).days < 30:
+        raise ValueError("require at least 30 calendar days")
     planned = [_catalog_code(key) for key in lock["evaluation_attempted_products"]]
     if len(planned) != len(set(planned)) or set(planned) & excluded_codes:
         raise ValueError("duplicate and feasibility-only products are ineligible")
@@ -196,6 +199,9 @@ def run_locked(
         "primary": summaries["primary"],
         "secondary": {name: summaries[name] for name in secondary},
         "cross_schedule": cross_schedule,
+        "evaluation_sensitivity": evaluation_sensitivity(
+            calibration, evaluation, config, schedule, objective
+        ),
         "owner_sensitivity": company_influence(
             calibration, evaluation, config, schedule, objective
         ),

@@ -309,7 +309,7 @@ manifest in the same commit.
 | `frozen_at`, `evaluation_window` | UTC freeze timestamp and two UTC midnight boundaries. The end is exclusive. Scoring waits until the window closes. Put the calibration product-days before the freeze date. |
 | `calibration_sha256`, `calibration_products` | Digest of the reviewed calibration deck file and its canonical product list. |
 | `evaluation_attempted_products`, `minimum_verified_products` | All products intended for the independent evaluation and the minimum verified count from the design simulation. |
-| `pilot_plan_sha256` | Map every archived books pilot plan filename to its SHA-256, including all five baseline plans. Pin any later plans in the same lock. |
+| `pilot_plan_sha256` | Map every archived books pilot plan filename to its SHA-256, including all six baseline plans. Pin any later plans in the same lock. |
 | `exploratory_exclusions` | Additional canonical products used during development. The runner also reads the explicit ISBNs in the earlier pilot plans. Include title-based and other exploratory offers that lack a code in those plans. |
 | `primary_objective`, `minimum_relevant_difference` | USD or deck-median-normalized loss, with the smallest relevant difference in those units. |
 | `primary_schedule`, `maximum_reveals`, `permutations`, `seed`, `refits` | Per-call and per-round cents, batch width, reveal cap, seller-order randomization and product bootstrap settings. |
@@ -539,3 +539,56 @@ still allows rolling Track A and requires agent-accessible inputs.
 Anonymous access and rights remain unresolved. The first eligible development
 cohort, precision calculation, prospective freeze and fresh observation
 window remain outstanding. No policy was scored on the retrieval runs.
+
+## December 25, 2026 · paired alternatives and evidence review
+
+Starting from f5d875d, checked PRs 4 through 20, including the title
+inspection on 19. Push [51707749625](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51707749625)
+and PR [51707760018](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51707760018)
+passed. Reconciled the six collector push runs 51456107816, 51456515213,
+51459777103, 51460898196, 51488422675 and 51706692937 with job logs and
+artifact listings. All reported empty refusal lists. No repeat calls.
+
+The discovery screen retains 58 unattempted pairs. Two more publisher
+records are now pinned in `research/edition-references.json`. The pins
+bind URL, print ISBN, author, title and format. They grant no collection
+rights. Neither entry is an executed plan or an eligible observation.
+
+| Reference | Historical leads | Unresolved |
+|---|---|---|
+| [Chronicle Books](https://www.chroniclebooks.com/products/welcome-to-the-rabbit-residence), 9781797236483 | Massive Bookshop and MOCA Store | An older collection page is insufficient to establish the current variant. Check a third owner and documented single-copy condition. |
+| [Reaktion Books](https://reaktionbooks.co.uk/work/the-scythians), 9781836391937 | Sons and Daughters Books and VYSN | Exclude ebook 9781836392347. Confirm current print listings, distinct sellers and units before querying this group. |
+
+Indexed sources did not resolve three comparable listings for either
+edition. Search-index gaps are neither merchant refusals nor stock reports.
+The [UCP catalog specification](https://ucp.dev/latest/specification/shopping/catalog/)
+defines how a sale is denominated. Selling by item does not establish how
+many copies a package contains. The [storefront extension](https://shopify.dev/docs/agents/catalog/storefront-catalog-extension)
+does not establish that every response supplies condition and pack fields.
+Prioritize a source with explicit unit and condition evidence over another
+round of similar ISBN searches. Retain all existing denylist entries.
+
+The prospective runner reports paired scale-aware loss differences against
+the original serial rule, the ratio-only refit, the calibrated cap, first,
+two and all. The original serial rule keeps its normalized deck-level fit.
+Cache exact stopping sums and transition counts by calibration product.
+Multiplying them by bootstrap multiplicities reproduces refitting on the
+expanded sample. The tests compare decisions for 81 synthetic fits with
+repeats, uneven date coverage and different fees and horizons. Evaluation
+products and orders stay paired across arms. Report each interval as
+pointwise. Only the prespecified primary comparison supports primary inference.
+
+Calendar and market diagnostics use the same fitted primary rule and depth.
+For each omitted date or owner-count stratum, average remaining days within
+products before averaging products. Report counts and null for empty sets.
+The owner-deletion check separately refits on the changed market. A product
+bootstrap alone cannot establish independence across dates or owners.
+The runner rejects windows shorter than 30 days and noncanonical date aliases.
+Elapsed duration alone does not prove observation coverage.
+
+No empirical lock was issued. Next, document the sampling calendar and
+attrition rules alongside verified development evidence before simulating
+precision. Continue the independent input-access review. The
+[journal call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
+permits rolling Track A. The January 15, 2027 fast-track date falls inside
+even a 30-day window starting today. No deployment or submission is authorized.

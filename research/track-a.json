@@ -88,12 +88,13 @@
       "two",
       "tuned-fixed",
       "exhaustive",
+      "original serial (normalized deck fit, evaluated under the declared objective)",
       "ratio-only",
       "scale-aware",
       "batched"
     ],
     "comparison": "keep merchant order and feasible horizon identical for the sequential policies; account for all launched calls in batches",
-    "uncertainty": "paired product bootstrap with separate calibration refits; report sensitivity to shared merchants and later dates",
+    "uncertainty": "Draw products with replacement separately for calibration and evaluation. Retain dates and orders. Share both draws across arms and schedules. Refit on calibration. Report pointwise 95% percentile intervals on equal-product paired losses. No simultaneous coverage claim.",
     "success": "negative upper 95% endpoint for improvement; no equivalence conclusion without predefined margin",
     "pre_score": [
       "define deployment fee and primary contrast",
@@ -101,7 +102,14 @@
       "freeze plan and sample size with input hashes",
       "verify ownership, product identity, data permissions and pre-excluded cases",
       "later held-out dates with disjoint products"
-    ]
+    ],
+    "diagnostics": {
+      "timing": "At least 30 calendar days in the closed evaluation window. Report actual observed dates separately and predeclare the observation schedule and missingness criteria.",
+      "contrasts": "Scale-aware minus each comparator, including the original rule only in serial comparisons. Cross-schedule comparisons use secondary minus primary scale-aware loss in identical units.",
+      "calendar": "Keep calibration fixed. Omit one evaluation date at a time, average orders within day and remaining days within each product. Report surviving products and paired loss. Missing contrasts are null.",
+      "market": "Partition evaluation product-days by three versus at least four distinct owners before truncating reveal budgets. A product may contribute to both strata. Separately delete one owner across both cohorts and refit after removing decks with fewer than three owners.",
+      "limits": "Dependence checks change coverage. They do not correct the product interval for correlated sellers or dates. Treat the nonprimary contrasts as descriptive."
+    }
   },
   "invalidating_conditions": [
     "price expiry or changing stock",

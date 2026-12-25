@@ -14,7 +14,15 @@ their lifecycle analysis is deliberately limited to observability quality. Shopi
 Global Catalog coverage is not universal; an aggregator's visible graph is not the
 set of all sellers a shopper could reach.
 
-Inspection costs are modeled from declared workloads and rate cards. The original schedule values delay at \$300 per hour, an assumption that accounts for over 97\% of each inspection fee. We lack actual bills and user time valuations. Seller prices within a product can be correlated, and random replay order
-is a counterfactual ordering device rather than a record of user traffic. A split by SKU measures transfer to other codes within the observed period.
-It leaves transfer to future dates and dependence across SKUs sharing sellers
-unresolved. A prospective evaluation should freeze the controls before collection.
+The original schedule values delay at \$300 per hour. That assumption
+accounts for over 97\% of each fee. We lack actual bills and valuations
+of user time. Replay randomizes seller order and does not measure traffic.
+
+Products can share sellers and experience the same daily shocks. A
+product bootstrap preserves repeated observations within a code but
+cannot capture all such dependence. A prospective check should use
+different products on later dates, refit each rule on the same resampled
+calibration products and compare paired losses. Omitting a seller owner
+changes the available market. Omitting a date can also change which
+products remain. Both checks measure sensitivity to coverage. Neither
+estimates sampling variance under shared shocks.

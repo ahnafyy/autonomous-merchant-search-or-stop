@@ -25,10 +25,21 @@ def check_plan(plan, root=Path("research/pilots")):
             continue
         other = json.loads(file.read_text())
         old.update(item["isbn"] for item in other.get("editions", []))
+    references = Path(__file__).resolve().parents[1] / "research/edition-references.json"
+    anchors = json.loads(references.read_text())["editions"]
     for e in plan["editions"]:
         ref = urlsplit(e["publisher"])
         if not clean(e.get("author")) or e["isbn"] in old:
             raise ValueError("missing author or previously attempted edition")
+        # Bind the two additional publishers to the checked print editions only.
+        # A publisher page may also list an ebook with another identifier.
+        if any(
+            e["isbn"] == anchor["isbn"] or e["publisher"] == anchor["publisher"]
+            for anchor in anchors
+        ):
+            if e not in anchors:
+                raise ValueError("edition differs from the pinned reference")
+            continue
         if ref.scheme != "https" or ref.netloc not in {
             "www.penguinrandomhouse.com",
             "www.simonandschuster.com",

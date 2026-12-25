@@ -42,10 +42,9 @@ historical screens, price means, break-even intervals and deletion counts
 using sorted prices. It cannot refit the adaptive rule or validate the
 original merchant responses. No live searches are required.
 
-The companion reasoning file describes why a tuned cap matters and where
-the assumption of free recall fails. An extension can replace local codes with adjudicated variants, fit for a
-specified monetary objective and compare serial with batched acquisition.
-The analysis should retain all launched calls in the cost and count only
-incremental waiting time. Shared merchant infrastructure, changing availability,
-nonpersistent prices and unresolved product identity limit transfer to actual
-purchases.
+The reasoning file explains the fixed cap and the limits of free recall.
+A prospective extension would refit all rules on common calibration draws
+and pair their losses on fresh products observed later. Inspect date and
+owner omissions separately. Products sharing sellers or market shocks can
+remain dependent across clusters. Count every launched request and only
+incremental waiting time.
