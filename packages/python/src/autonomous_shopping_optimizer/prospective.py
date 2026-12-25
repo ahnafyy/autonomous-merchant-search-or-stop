@@ -13,6 +13,7 @@ from statistics import fmean, quantiles
 from autonomous_shopping_optimizer.controls import adaptive_depth, paths
 from autonomous_shopping_optimizer.hidden_card_study import EmpiricalPolicy, trajectory_records
 from autonomous_shopping_optimizer.replay import SellerDeck, seller_order
+from autonomous_shopping_optimizer.variant_evidence import clean, operator_key
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,26 @@ def validate_split(calibration: list[SellerDeck], evaluation: list[SellerDeck]) 
         raise ValueError("empty split")
     if {d.product_id for d in calibration} & {d.product_id for d in evaluation}:
         raise ValueError("overlapping products")
+
+    # A seller changing owner labels across dates would corrupt clustered
+    # diagnostics even if each individual deck had distinct company IDs.
+    labels = {}
+    owners = {}
+    for deck in calibration + evaluation:
+        operators = set()
+        companies = set()
+        for card in deck.cards:
+            key = operator_key(card.seller_id)
+            company = clean(card.company_id)
+            if key in operators or company in companies:
+                raise ValueError("repeated operator or company in reviewed deck")
+            if (
+                owners.setdefault(key, company) != company
+                or labels.setdefault(company, card.company_id) != card.company_id
+            ):
+                raise ValueError("inconsistent owner labels across reviewed decks")
+            operators.add(key)
+            companies.add(company)
 
     def day(d):
         prefix = d.product_id + "@"

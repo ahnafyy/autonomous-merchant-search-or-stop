@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 
-from autonomous_shopping_optimizer.variant_evidence import gtin
+from autonomous_shopping_optimizer.variant_evidence import gtin, operator_key
 
 from scripts.catalog_pilot import DATA, preflight
 from scripts.edition_pilot import title_key
@@ -52,7 +52,12 @@ def isbn_pairs(titles, pins, excluded):
         if gtin(code) in excluded:
             continue
         for a, b in combinations(sorted(group), 2):
-            if pins[a] == pins[b] or len(group[a]) != 1 or len(group[b]) != 1:
+            if (
+                pins[a] == pins[b]
+                or operator_key(a) == operator_key(b)
+                or len(group[a]) != 1
+                or len(group[b]) != 1
+            ):
                 continue
             left, right = next(iter(group[a])), next(iter(group[b]))
             shared = set(re.findall(r"\w+", left)) & set(re.findall(r"\w+", right))
@@ -90,7 +95,14 @@ def report(data=DATA, plans=Path("research/pilots")):
         for book in json.loads(path.read_text()).get("editions", []):
             excluded.add(gtin(book["isbn"]))
     pairs = list(isbn_pairs(titles, pins, excluded))
+    # Count only otherwise distinct pairs, leaving the original transport
+    # histogram intact for comparison with earlier discovery passes.
+    vetoed = sum(
+        len({pins[d] for d in group}) == 2 and len({operator_key(d) for d in group}) == 1
+        for group in titles.values()
+    )
     return {
+        "two_transport_codes_with_common_operator": vetoed,
         "scope": "historical discovery only, ownership and current access unverified",
         "pinned_domains": len(pins),
         "codes_by_transport_count": counts,

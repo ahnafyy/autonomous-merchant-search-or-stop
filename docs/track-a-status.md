@@ -623,3 +623,32 @@ inform the 40-page check on the double-spaced PDF and the AI disclosure.
 Staging checks for the heading and tool names. The author must verify
 completeness, prior dissemination and related manuscript overlap before
 submission. The cover letter remains an internal draft.
+
+### A common operator behind distinct storefronts
+
+On December 25 the terms of sale for [Island Records](https://www.islandrecords.com/policies/terms-of-sale),
+[uDiscover Music](https://shop.udiscovermusic.com/policies/terms-of-sale),
+[the Sabrina Carpenter store](https://store.sabrinacarpenter.com/policies/terms-of-sale)
+and [the Olivia Rodrigo store](https://store.oliviarodrigo.com/policies/terms-of-sale)
+all identified UMG Commercial Services, Inc. as the contracting entity in
+the first two clauses. Treat these storefronts as one operator for the
+prospective independence screen. This is a conservative exclusion. The
+terms do not establish that all prices are centrally set or that historical
+ownership was identical. Keep the September replay unchanged.
+
+Run `python -m scripts.listing_recovery` offline. Of the 121 historical
+codes with two eligible transports, 54 connect two of those storefronts
+(28 Island and uDiscover, 23 Island and Sabrina Carpenter, three uDiscover
+and Olivia Rodrigo). That leaves at most 67 possible two-operator leads.
+The matching titles can be correct while the independent seller count is
+still too low. The 58 unattempted ISBN leads are unaffected. No pilot was
+repeated and no new refusal was observed.
+
+The preflight check now blocks a second known storefront from the same
+operator and propagates recorded refusals across linked operators and
+transports. The matching and prospective checks reject conflicting company
+labels and prevent treating known aliases as separate owners. A domain
+outside the veto list still requires ownership evidence. Continue with
+independent verification of the non-book leads, particularly package sizes
+and store control for the five food codes. Do not infer equivalent offers
+from check digits or the same title.

@@ -17,6 +17,7 @@ from autonomous_shopping_optimizer.variant_evidence import (
     fingerprint,
     gtin,
     match_offers,
+    operator_key,
     variant_rows,
 )
 
@@ -85,12 +86,23 @@ def preflight(plan, data=DATA):
             deny.update(s.strip().lower() for s in json.loads(prior.read_text())["refusals"])
     # Older refusal records sometimes name only the storefront. Carry those
     # decisions across its pinned transport and all aliases before any request.
-    deny.update(
-        urlsplit(pin).hostname
+    # Expand across both host and operator links, including indirect aliases.
+    links = [
+        (name.lower(), urlsplit(pin).hostname, operator_key(name))
         for name, pin in pins.items()
-        if name.lower() in deny and pin
-    )
+        if pin and urlsplit(pin).hostname
+    ]
+    blocked = {operator_key(name) for name in deny}
+    while True:
+        size = len(deny), len(blocked)
+        for domain, host, operator in links:
+            if domain in deny or host in deny or operator in blocked:
+                deny.update((domain, host))
+                blocked.add(operator)
+        if size == (len(deny), len(blocked)):
+            break
     targets = {}
+    operators = set()
     if not 1 <= len(plan["domains"]) <= 10 or len(set(plan["domains"])) != len(plan["domains"]):
         raise ValueError("invalid pilot size")
     for d in plan["domains"]:
@@ -103,8 +115,10 @@ def preflight(plan, data=DATA):
             or host in deny
             or d in deny
             or url in targets.values()
+            or operator_key(d) in operators
         ):
             raise ValueError(f"ineligible domain: {d}")
+        operators.add(operator_key(d))
         targets[d] = url
     return targets
 

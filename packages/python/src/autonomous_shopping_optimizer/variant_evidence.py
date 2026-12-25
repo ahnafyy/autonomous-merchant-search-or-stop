@@ -23,6 +23,24 @@ def clean(value: object) -> str:
     return " ".join(unicodedata.normalize("NFKC", text(value)).casefold().split())
 
 
+# Common contracting operator in each storefront's terms of sale, checked
+# 2026-12-25. See docs/track-a-status.md. This is a veto, never a positive
+# ownership determination for storefronts absent from the list.
+COMMON_OPERATORS = {
+    "islandrecords.com": "umg-commercial-services",
+    "shop.udiscovermusic.com": "umg-commercial-services",
+    "store.sabrinacarpenter.com": "umg-commercial-services",
+    "store.oliviarodrigo.com": "umg-commercial-services",
+}
+
+
+def operator_key(domain: str) -> tuple[str, str]:
+    name = clean(domain).rstrip(".").removeprefix("www.")
+    if name in COMMON_OPERATORS:
+        return ("operator", COMMON_OPERATORS[name])
+    return ("domain", name)
+
+
 def gtin(value: object) -> str:
     """Validate a string without ever dropping leading zeroes. No SKU inference."""
     digits = text(value)
@@ -333,7 +351,10 @@ def resolve_groups(groups: Mapping[str, list[dict]], excluded: Counter, *, minim
     output = {}
     for key, items in sorted(groups.items()):
         # No cheapest-row or last-row selection for duplicate stores or variants.
-        if len({r["company_id"] for r in items}) != len(items):
+        if (
+            len({clean(r["company_id"]) for r in items}) != len(items)
+            or len({operator_key(r["domain"]) for r in items}) != len(items)
+        ):
             excluded["duplicate_company_or_variant"] += len(items)
             continue
         fields = ("brand", "model", "condition", "gtin")
