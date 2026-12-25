@@ -109,6 +109,19 @@
         "success": 4,
         "variants": 4,
         "with_binding": 1
+      },
+      "books-06": {
+        "billing_usd": null,
+        "both": 0,
+        "calls": 10,
+        "candidates": 9,
+        "median_ms": 304.24,
+        "new": 0,
+        "refusals": 0,
+        "single": 0,
+        "success": 10,
+        "variants": 11,
+        "with_binding": 2
       }
     },
     "title_pilot": {

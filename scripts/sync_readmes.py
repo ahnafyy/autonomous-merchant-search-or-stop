@@ -56,8 +56,8 @@ def evidence(data):
         f"whole codes, or {middle['minimum_flagged_removed']} when only flagged codes",
         "are eligible for removal. Removing every flagged code preserves the ranking.",
         "",
-        f"Five development runs made {calls} live catalog searches. Among {count} variants",
-        "in the last three runs, none had both recognized new condition and single-pack",
+        f"Six development runs made {calls} live catalog searches. Among {count} variants",
+        "in the last four runs, none had both recognized new condition and single-pack",
         "evidence. All live runs are excluded from policy scoring.",
         "",
         "[Methods and paired intervals](https://ahnafyy.github.io/"

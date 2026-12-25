@@ -486,3 +486,56 @@ check would need to screen discounts, packaged units, same-day overlap and
 independent ownership. Avoid copying receipt images, contributor identifiers
 or location fields unnecessary to the study. This lead has not been added to
 the locked design or collected in this pass.
+
+## December 24, 2026 · recovery at the listing level
+
+The [title inspection](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/pull/19)
+compared two samples of 100 historical codes. The strict title rule counts
+agreement in wording. It cannot bound the number of comparable products.
+Review individual listings, keep compatible pairs for discovery and remove
+unrelated listings before counting sellers. Retain historical observations
+only for exploratory work.
+
+Checked the previous five push jobs, logs, artifacts and recorded refusal lists.
+No refusals were reported. With this checkout, `python -m scripts.listing_recovery`
+uses the same inventory, transport pins and exclusions as the collector.
+Across 37,750 September codes, 36,827 have no eligible historical transport,
+802 have one and 121 have two. None has three. This is an offline intersection.
+It does not establish current availability or common ownership. After excluding
+planned ISBNs through books-06, 58 pairs have checksum-valid ISBN-shaped codes
+and a shared title word under the discovery rule. Eleven have differing wording.
+These pairs require separate edition and ownership checks.
+
+[Push job 51706692937](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/51706692937)
+at 07e21df0766acd3302a3c3e6dc57da2c6a99b2e9 tested two new hardcover
+targets in books-06 with two historical storefronts and three additional
+booksellers. The [recipe binder](https://www.penguinrandomhouse.com/books/667764/around-our-table-by-korie-herold/)
+and [memory journal](https://www.penguinrandomhouse.com/books/717217/moms-story-by-korie-herold/hardcover/)
+had different historical wording. The collector checked declarations and
+distinct transport pins and made ten successful searches. There were no
+refusals. Search latency ranged from 182.98 to 906.75 ms with median
+304.24 ms. Charges are unknown. Four and five storefronts respectively
+passed the candidate screen. Of eleven variant records, one was unavailable
+and another failed the identifier screen. None reported explicit
+new condition or an explicit single-copy field. Neither edition has a
+verified group of independent sellers.
+
+Both workflow ZIP hashes and the original summary digest matched. The
+temporary workflow artifacts are 17816474174 and 17817691620. To check
+the reduction while originals are accessible, place their extracted files
+together in a directory named books-06 and run
+`python -m scripts.reduce_recovery SOURCE/books-06 NEW/books-06`.
+The public measurements omit amounts, listing URLs and merchant text.
+Store ordinals can be linked to the public plan. Reduced keys bind the
+derived flags only. They cannot support a reviewed deck or price replay.
+The artifact now checks 29 inputs. The first five runs retain their
+original archive formats. All six plans are mandatory exclusions.
+
+Next, seek independent seller and condition evidence for the remaining
+pairs before spending requests. Prioritize a different publisher and
+merchant combination. Do not query these two editions again. The
+[journal call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
+still allows rolling Track A and requires agent-accessible inputs.
+Anonymous access and rights remain unresolved. The first eligible development
+cohort, precision calculation, prospective freeze and fresh observation
+window remain outstanding. No policy was scored on the retrieval runs.

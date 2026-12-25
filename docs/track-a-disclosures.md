@@ -3,7 +3,7 @@
 ## Draft statement of AI use
 
 OpenAI ChatGPT and Codex assisted with inspection of the historical collector,
-identification of potential cross-product matches, implementation and testing
+title sampling, listing-level screening and identification of potential cross-product matches, implementation and testing
 of a variant-level collection path, live pilot execution through GitHub Actions,
 sensitivity calculations, literature discovery, mathematical exposition,
 manuscript editing and preparation of the reproducibility materials.

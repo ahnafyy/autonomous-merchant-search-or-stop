@@ -3,10 +3,10 @@
 The study examines when an automated buyer should acquire one more quote.
 The artifact separates three tasks that use different information. The first
 reconstructs a historical catalog replay. The second measures the sensitivity
-of a fixed search cap to record linkage. The third documents five live feasibility runs. The first three
-collectors omitted barcode arrays. The final two checked typed barcodes
-and nested descriptions. The last three runs link identity evidence and
-quotes by a packet identifier. Reconcile the planned merchant and edition
+of a fixed search cap to record linkage. The third documents six live feasibility runs. The first three
+collectors omitted barcode arrays. The final three checked typed barcodes
+and nested descriptions. The last four runs link observations by packet identifier. Run six retains
+classification flags and timings without prices or listing text. Reconcile the planned merchant and edition
 pairs, timestamps, counts and file digests before summarizing the runs.
 The live searches supply evidence about retrieval and latency only.
 

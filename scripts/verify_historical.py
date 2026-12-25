@@ -8,11 +8,11 @@ import random
 import re
 import sys
 from bisect import bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import accumulate, combinations
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 
 def load_panel(path):
@@ -62,7 +62,7 @@ def verify_inputs(study, base):
         }
     )
     pilot = study["pilot"]
-    if pilot["inputs"] != [f"data/pilots/books-{i:02}" for i in range(1, 6)]:
+    if pilot["inputs"] != [f"data/pilots/books-{i:02}" for i in range(1, 7)]:
         raise ValueError("unexpected pilot archive")
     for i, (folder, files) in enumerate(zip(pilot["inputs"], pilot["record_files"], strict=True)):
         expected_files = {0: ["measurements.json"], 1: ["editions.json"]}.get(
@@ -97,8 +97,50 @@ def interval(sample, saved, mask, audit):
     return [ratios[int(q * len(ratios))] for q in (0.025, 0.975)]
 
 
+def verify_split_runs(study, base):
+    """Recount recorded classifications without reclassifying merchant responses."""
+    reported = study["reconstruction_checks"]["identity_audit"]["split_pilots"]
+    folders = [base / path for path in study["pilot"]["inputs"][2:]]
+    if {folder.name for folder in folders} != set(reported):
+        raise ValueError("split pilot coverage differs")
+    for folder in folders:
+        summary = json.loads((folder / "summary.json").read_bytes())
+        calls = summary["calls"]
+        quotes = json.loads((folder / "quotes.json").read_bytes())
+        ids = json.loads((folder / "identities.json").read_bytes())
+        by_id = {q["packet_id"]: q for q in quotes}
+        if len(by_id) != len(quotes):
+            raise ValueError("duplicate outcome")
+        counts = Counter()
+        for row in ids:
+            token = row.pop("packet_id")
+            if hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest() != token:
+                raise ValueError("bad identity key")
+            outcome = by_id.pop(token)
+            counts["variants"] += 1
+            counts["candidates"] += outcome["candidate"]
+            counts["with_binding"] += outcome["candidate"] and row["flags"]["binding_agrees"]
+            facts = row["facts"]
+            counts["new"] += facts["explicit_new"]
+            counts["single"] += facts["explicit_single"]
+            counts["both"] += facts["explicit_new"] and facts["explicit_single"]
+        timings = [c["search_request_ms"] for c in calls if c["status"] == "ok"]
+        observed = dict(
+            counts,
+            calls=len(calls),
+            success=len(timings),
+            median_ms=median(timings),
+            refusals=len(summary["refusals"]),
+            billing_usd=summary["billing_usd"],
+        )
+        if by_id or observed != reported[folder.name]:
+            raise ValueError("split pilot summary differs")
+        print(folder.name, len(timings), len(ids), counts["candidates"], observed["median_ms"])
+
+
 def verify(study, base):
     verify_inputs(study, base)
+    verify_split_runs(study, base)
     reported = study["reconstruction_checks"]["identity_audit"]
     settings = study["historical_settings"]
     panels = defaultdict(list)

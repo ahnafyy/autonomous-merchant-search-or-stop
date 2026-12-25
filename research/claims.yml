@@ -108,7 +108,7 @@ claims:
     limitations: ["Changes in cohort mix and merchant dependence prevent causal interpretation."]
 
   - id: "UCP-PILOT-001"
-    statement: "Five catalog pilots reconcile with their archived records. The last three yielded 41 variants with no joint new-condition and single-pack signal."
+    statement: "Six catalog pilots reconcile with archived measurements. The last four yielded 52 variants with no joint new-condition and single-pack signal."
     status: "numerical"
     scope: "Retrieval checks on selected books only."
     evaluator: "paperkit.evaluators:evaluate_catalog_pilots"
@@ -126,6 +126,9 @@ claims:
       - "data/pilots/books-05/summary.json"
       - "data/pilots/books-05/identities.json"
       - "data/pilots/books-05/quotes.json"
+      - "data/pilots/books-06/summary.json"
+      - "data/pilots/books-06/identities.json"
+      - "data/pilots/books-06/quotes.json"
     manuscript_labels: ["sec:robustness"]
     site_visible: false
     limitations: ["No confirmed cohorts, customer savings or observed billing."]

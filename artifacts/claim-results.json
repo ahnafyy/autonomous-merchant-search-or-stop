@@ -106,7 +106,7 @@
       "status": "numerical"
     },
     {
-      "detail": "Five archived retrieval checks, with no policy scores.",
+      "detail": "Six archived retrieval checks, with no policy scores.",
       "expected": true,
       "id": "UCP-PILOT-001",
       "limitations": [
@@ -116,7 +116,7 @@
       "passed": true,
       "scope": "Retrieval checks on selected books only.",
       "site_visible": false,
-      "statement": "Five catalog pilots reconcile with their archived records. The last three yielded 41 variants with no joint new-condition and single-pack signal.",
+      "statement": "Six catalog pilots reconcile with archived measurements. The last four yielded 52 variants with no joint new-condition and single-pack signal.",
       "status": "numerical"
     },
     {

@@ -8,7 +8,10 @@ co-observed merchants has unambiguous, nonempty reference titles with no
 alphanumeric words in common after lowercasing and tokenization. This flags
 \FlagCount{} groups. Different wording can describe the same item, and
 different products can share words. The flag is a diagnostic, not an estimate
-of the false-match rate.
+of the false-match rate. For example, two listings can agree on a model
+while a third merchant reuses the code for another product. Retaining
+the pair requires checking the variant and seller ownership. With only
+two independent sellers, a two-seller cap and exhaustive search coincide.
 
 A stricter screen requires one unambiguous title per domain and identical
 normalized titles across all observed merchants. It removes generic items
@@ -84,13 +87,11 @@ change the underlying margins. The deletion counts provide no guarantee
 under those interventions.
 
 \paragraph{What can the agent verify before comparing prices?}
-In December 2026 we made \AllPilotCalls{} catalog searches across five
-development runs. We chose later queries to investigate gaps in earlier
-responses. In the four ISBN runs, a candidate required a matching title
-and identifier signal, availability and a positive US dollar variant
-price. A local code equal to an ISBN could satisfy the identifier screen.
-The binding column counts candidates whose captured title or option also
-specified the expected format.
+Six December 2026 pilots made \AllPilotCalls{} catalog searches. In the
+five ISBN runs a candidate needed title agreement, an identifier signal
+(which could be a local code equal to the ISBN), availability and a
+positive US dollar variant price. Binding counts candidates whose title
+or option specified the expected format.
 
 \begin{table}[htbp]
 \centering
@@ -102,21 +103,19 @@ The last column gives median elapsed time per successful search request.}
 \end{table}
 % Claim UCP-PILOT-001.
 
-The last three runs stored identity evidence separately from quotes.
-Among \LaterRows{} variants, \LaterCandidates{} passed the initial screen.
-None carried both a recognized new-condition field and a single-copy
-pack field. In the final run the only listing with a new-condition suffix
-in its title failed the identifier screen. Evidence about different offers
-cannot be combined to clear a single purchase.
+In the last four runs, \LaterCandidates{} of \LaterRows{} variants passed
+the screen. None had explicit fields for both new condition and one
+copy. In run five the only title labeled new failed the identifier check.
 
-The first three collectors did not inspect barcode arrays. The last two
-also inspected structured descriptions and typed barcodes. A missing field
-can reflect parser coverage, and the changes in queries and merchants
-prevent a causal comparison of collectors. All five runs are excluded
-from policy estimates.
+Run six followed two hardcover editions with differing titles across
+stores. We searched the two original stores and three more. The reduced
+archive supports recounting candidates and timing requests. It cannot
+establish ownership, reclassify listings or reconstruct prices.
 
-Search times exclude capability discovery, deliberate pacing and agent
-reasoning. A response can contain several prices. A request that runs
-during another task may add no delay at all. These timings therefore
-identify neither a fee per additional seller nor the full time a buyer
-waits. Billing was unobserved.
+Only the last three collectors inspected barcode arrays and nested
+descriptions. Queries and merchants varied too, precluding a causal
+comparison of collectors. No pilot enters policy estimates.
+
+Search latency excludes discovery, pacing and reasoning. Requests may
+overlap or return several quotes. We observed neither end-to-end waiting
+time nor billing.

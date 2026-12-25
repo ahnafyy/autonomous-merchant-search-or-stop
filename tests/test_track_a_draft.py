@@ -23,8 +23,8 @@ def test_configuration_separates_exploration_and_proposed_study():
     assert c["prospective"]["status"] == "unfrozen"
     assert len(c["questions"]) == 5
     assert c["execution"]["prompts"] is None
-    assert c["pilot"]["run_count"] == 5
-    assert len(c["pilot"]["inputs"]) == 5
+    assert c["pilot"]["run_count"] == 6
+    assert len(c["pilot"]["inputs"]) == 6
     assert len(Path("docs/track-a-artifact-note.md").read_text().split()) in range(300, 501)
 
 

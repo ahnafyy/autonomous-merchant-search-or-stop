@@ -366,16 +366,16 @@ def evaluate_catalog_pilots(results: dict[str, Any], claim: Claim) -> ClaimEvalu
     a, b = data["title_pilot"], data["edition_pilot"]
     later = list(data["split_pilots"].values())
     ok = (
-        len(later) == 3
+        len(later) == 4
         and all(x["success"] == x["calls"] and x["refusals"] == 0 for x in (a, b, *later))
-        and sum(x["calls"] for x in (a, b, *later)) == 67
+        and sum(x["calls"] for x in (a, b, *later)) == 77
         and b["with_binding"] <= sum(b["counts"].values()) <= b["variants"]
         and all(x["with_binding"] <= x["candidates"] <= x["variants"] for x in later)
-        and sum(x["variants"] for x in later) == 41
-        and sum(x["candidates"] for x in later) == 40
+        and sum(x["variants"] for x in later) == 52
+        and sum(x["candidates"] for x in later) == 49
         and all(x["both"] == 0 and x["billing_usd"] is None for x in later)
     )
-    return ClaimEvaluation(ok, ok, True, "Five archived retrieval checks, with no policy scores.")
+    return ClaimEvaluation(ok, ok, True, "Six archived retrieval checks, with no policy scores.")
 
 
 def evaluate_deletion(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:

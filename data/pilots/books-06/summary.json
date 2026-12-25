@@ -1,0 +1,165 @@
+{
+  "billing_usd": null,
+  "calls": [
+    {
+      "candidates": 1,
+      "domain": "1",
+      "explicit_codes": 0,
+      "isbn": "9781950968312",
+      "observed_at": "2026-12-25T02:06:29.603808+00:00",
+      "priced_usd": 2,
+      "products": 2,
+      "search_request_ms": 906.75,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 2
+    },
+    {
+      "candidates": 1,
+      "domain": "1",
+      "explicit_codes": 0,
+      "isbn": "9781950968879",
+      "observed_at": "2026-12-25T02:06:34.323837+00:00",
+      "priced_usd": 1,
+      "products": 1,
+      "search_request_ms": 416.39,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 1
+    },
+    {
+      "candidates": 1,
+      "domain": "2",
+      "explicit_codes": 0,
+      "isbn": "9781950968312",
+      "observed_at": "2026-12-25T02:06:36.764568+00:00",
+      "priced_usd": 1,
+      "products": 1,
+      "search_request_ms": 238.56,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 1
+    },
+    {
+      "candidates": 1,
+      "domain": "2",
+      "explicit_codes": 0,
+      "isbn": "9781950968879",
+      "observed_at": "2026-12-25T02:06:41.215322+00:00",
+      "priced_usd": 1,
+      "products": 1,
+      "search_request_ms": 182.98,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 1
+    },
+    {
+      "candidates": 1,
+      "domain": "3",
+      "explicit_codes": 0,
+      "isbn": "9781950968312",
+      "observed_at": "2026-12-25T02:06:43.748670+00:00",
+      "priced_usd": 1,
+      "products": 1,
+      "search_request_ms": 303.83,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 1
+    },
+    {
+      "candidates": 1,
+      "domain": "3",
+      "explicit_codes": 0,
+      "isbn": "9781950968879",
+      "observed_at": "2026-12-25T02:06:48.726931+00:00",
+      "priced_usd": 1,
+      "products": 1,
+      "search_request_ms": 645.89,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 1
+    },
+    {
+      "candidates": 0,
+      "domain": "4",
+      "explicit_codes": 0,
+      "isbn": "9781950968312",
+      "observed_at": "2026-12-25T02:06:51.325474+00:00",
+      "priced_usd": 1,
+      "products": 1,
+      "search_request_ms": 312.58,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 1
+    },
+    {
+      "candidates": 1,
+      "domain": "4",
+      "explicit_codes": 0,
+      "isbn": "9781950968879",
+      "observed_at": "2026-12-25T02:06:55.848721+00:00",
+      "priced_usd": 1,
+      "products": 1,
+      "search_request_ms": 247.81,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 1
+    },
+    {
+      "candidates": 1,
+      "domain": "5",
+      "explicit_codes": 0,
+      "isbn": "9781950968312",
+      "observed_at": "2026-12-25T02:06:58.417910+00:00",
+      "priced_usd": 1,
+      "products": 1,
+      "search_request_ms": 290.69,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 1
+    },
+    {
+      "candidates": 1,
+      "domain": "5",
+      "explicit_codes": 0,
+      "isbn": "9781950968879",
+      "observed_at": "2026-12-25T02:07:03.050183+00:00",
+      "priced_usd": 1,
+      "products": 1,
+      "search_request_ms": 304.65,
+      "sku_checksum_hints": 1,
+      "status": "ok",
+      "variants": 1
+    }
+  ],
+  "candidates_by_isbn": {
+    "9781950968312": 4,
+    "9781950968879": 5
+  },
+  "finished": "2026-12-25T02:07:03.105091+00:00",
+  "identities_sha256": "c9f29c10ecd41ed2256e0feb61efc48187e27960c32f83c3c67f5ada1e27809f",
+  "plan": {
+    "domains": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "editions": [
+      {
+        "isbn": "9781950968312"
+      },
+      {
+        "isbn": "9781950968879"
+      }
+    ],
+    "id": "books-06"
+  },
+  "purpose": "identity_signal_feasibility_only",
+  "quotes_sha256": "ed01f2b6ae2005f77ca1e14bb159797483d8951e3222b90fd36caf14dc92fcde",
+  "refusals": [],
+  "source_summary_sha256": "ec646cdfe5a6280c471a04f88c9681210108803da82abc2c7eba2e1f42b135a2",
+  "started": "2026-12-25T02:06:26.445545+00:00",
+  "variants": 11
+}

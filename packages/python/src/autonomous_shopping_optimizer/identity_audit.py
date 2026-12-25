@@ -258,7 +258,8 @@ def audit(root: Path, fees) -> dict:
     return {
         "deletion": deletion_audit(terms, fees),
         "split_pilots": {
-            folder: split_pilot(base / folder) for folder in ("books-03", "books-04", "books-05")
+            folder: split_pilot(base / folder)
+            for folder in ("books-03", "books-04", "books-05", "books-06")
         },
         "screens": {k: _ratio(v, plan["audit"]) for k, v in screens.items()},
         "flagged": len(by_sku) - len(screens["no_disjoint"]),

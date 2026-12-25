@@ -44,12 +44,13 @@
       "data/pilots/books-02",
       "data/pilots/books-03",
       "data/pilots/books-04",
-      "data/pilots/books-05"
+      "data/pilots/books-05",
+      "data/pilots/books-06"
     ],
     "purpose": "observation feasibility and latency only",
     "exclusions": "all pilot editions and historical observations excluded from confirmation",
     "billing": "unobserved",
-    "run_count": 5,
+    "run_count": 6,
     "expected": "record digests match, calls and returned counts reconcile",
     "review": "blind to price, use edition identifiers and option evidence, resolve corporate ownership independently",
     "record_files": [
@@ -70,8 +71,13 @@
       [
         "identities.json",
         "quotes.json"
+      ],
+      [
+        "identities.json",
+        "quotes.json"
       ]
-    ]
+    ],
+    "reduced_archive": "Run six retains derived screen indicators, request counts and timings. It cannot reconstruct offers or rerun classification."
   },
   "prospective": {
     "status": "unfrozen",
@@ -123,7 +129,7 @@
     "ucp": "Load the ten configured USD daily catalog observation files. Require presence, an SKU, domain and positive integer amount. Use the first qualifying price per domain and code and at least three domains. Prices can be parent minima and products can differ. The unit of inference is a historical code, not an authenticated product.",
     "global_catalog": "Load the frozen study report for the recovered prefix of 39 of 48 queries. The title rule replaced a zero-yield match. This build reads its stored study results. Independent reconstruction from raw source responses has not been established.",
     "matched_reference": "Join the earlier reference panel on merchant domain and code. Lowercase titles, replace runs outside a-z and 0-9 with spaces. Flag a group if any pair observed together has two unambiguous nonempty titles with disjoint words. Strict inclusion requires a single identical nonempty title across domains after removing generic services.",
-    "feasibility": "Five archived runs comprise six title queries and 61 edition queries. Run 3 adds paired identity and quote files. Runs 4 and 5 inspect typed barcode arrays and nested descriptions. Joint evidence requires explicit new condition and a single pack on the same variant. Title suffixes and a sale basis of each do not qualify. Reconcile digests and per-query counts before reporting. All pilots are excluded from scoring.",
+    "feasibility": "Six archived runs comprise six title queries and 71 edition queries. Run 3 adds paired identity and quote files. Runs 4 through 6 inspect typed barcode arrays and nested descriptions. Joint evidence requires explicit new condition and a single pack on the same variant. Title suffixes and a sale basis of each do not qualify. Reconcile digests and per-query counts before reporting. All pilots are excluded from scoring.",
     "access": "This internal configuration records digests, not access permission. Archive and rights review are pending. It is not sufficient for external replication without input data."
   },
   "historical_replication": {
@@ -165,7 +171,7 @@
     },
     {
       "id": "metadata",
-      "target": "Per-run calls, variants, screen candidates, median successful search duration and joint explicit new and single-pack signals in runs 3 through 5.",
+      "target": "Per-run calls, variants, screen candidates, median successful search duration and joint explicit new and single-pack signals in runs 3 through 6.",
       "decision": "Use for feasibility only. Do not convert latency to spend without independent evidence."
     },
     {

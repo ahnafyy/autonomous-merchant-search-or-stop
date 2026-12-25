@@ -359,7 +359,9 @@ def render_diagnostics(results: dict[str, Any]) -> str:
         r"Run & Calls & Variants & Candidates & Binding & Median ms \\",
         r"\midrule",
     ]
-    labels = ["Title", "ISBN", "Separate records", "Nested fields", "Condition check"]
+    labels = [
+        "Title", "ISBN", "Separate records", "Nested fields", "Condition check", "Listing recovery"
+    ]
     for index, (label, pilot) in enumerate(zip(labels, pilots, strict=True)):
         selected = pilot.get("candidates", sum(pilot.get("counts", {}).values()))
         candidates = str(selected) if index else "n/a"
