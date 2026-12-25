@@ -221,3 +221,15 @@ def test_variant_attribute_provenance_is_bound_without_disclosing_values():
     changed = packet()
     assert not changed["facts"]["explicit_new"]
     assert rp.review_queue([changed])[changed["packet_id"]]["status"].startswith("conflicting")
+
+
+def test_listing_suffix_and_curly_apostrophe_preserve_edition_checks():
+    edition = json.loads(Path("research/pilots/books-06.json").read_text())["editions"][1]
+    item = product()
+    item["title"] = "Mom’s Story Guided Memory Journal"
+    item["variants"][0]["sku"] = edition["isbn"]
+    (row,) = variant_rows(DOMAIN, [item], "2026-12-25T01:00:00Z")
+    assert ep.screen(row, edition)["candidate"]
+    assert not ep.screen({**row, "merchant_sku": "other"}, edition)["candidate"]
+    assert not ep.screen({**row, "title": "Mom’s Story Paperback"}, edition)["candidate"]
+    assert not ep.screen({**row, "title": "Mom’s Storybook"}, edition)["candidate"]

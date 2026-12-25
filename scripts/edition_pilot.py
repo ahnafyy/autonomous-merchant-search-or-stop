@@ -20,15 +20,22 @@ from scripts.catalog_pilot import REFUSAL_CODES, CatalogRefusal, collect, prefli
 from scripts.review_packets import BINDINGS
 
 
+def title_key(value):
+    """Collapse apostrophe typography while retaining edition words and digits."""
+    return clean(value).replace("’", "'")
+
+
 def screen(row, edition):
     """A hint backed by a reference, subject to independent edition and seller review."""
-    title = clean(row["title"])
+    title = title_key(row["title"])
     details = " ".join([title, clean(row["variant_title"]), clean(str(row["options"]))])
     isbn = edition["isbn"]
     flags = {
         "sku_equals_isbn": row["merchant_sku"] == isbn,
         "explicit_code": row["gtin"] == gtin(isbn),
-        "title_agrees": bool(re.search(r"\b" + re.escape(clean(edition["title"])) + r"\b", title)),
+        "title_agrees": bool(
+            re.search(r"\b" + re.escape(title_key(edition["title"])) + r"\b", title)
+        ),
         "binding_agrees": bool(re.search(BINDINGS[edition["format"]], details)),
         "conflicting_binding": any(
             re.search(pattern, details)

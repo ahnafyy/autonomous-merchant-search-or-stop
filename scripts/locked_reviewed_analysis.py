@@ -62,7 +62,7 @@ def _cohort(decks, products):
     return codes
 
 
-BASELINE_PLANS = {f"books-{i:02}.json" for i in range(1, 6)}
+BASELINE_PLANS = {f"books-{i:02}.json" for i in range(1, 7)}
 
 
 def _pilot_codes(folder, expected):
