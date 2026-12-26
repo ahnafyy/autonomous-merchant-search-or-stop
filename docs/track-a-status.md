@@ -5,6 +5,35 @@ SKU replay for audit only. Do not fit or score confirmatory models on the pilots
 The target is [Decision Sciences, Agentic Era, Track A](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions).
 Use the rolling route if the data need more time.
 
+## December 26, 2026 · live catalog research on hold
+
+**This supersedes all earlier pilot instructions and storefront counts.**
+Do not start or repeat a live research run on Shopify Catalog. This applies
+to older scripts, branches, scheduled jobs and both catalog interfaces.
+The 137 remaining storefronts pass an offline inventory screen only.
+Every pin uses a Shopify Storefront Catalog MCP endpoint. No source in
+that frame currently has documented approval for this research use.
+
+The platform's [Catalog usage guidelines](https://shopify.dev/docs/agents/catalog#usage-guidelines)
+cover Storefront and Global Catalog, limit use to shopping experiences,
+restrict retention of prices and availability to ten minutes, and prohibit
+systematic collection and redistribution of results. The
+[API terms](https://www.shopify.com/legal/api-terms) include MCP servers
+and restrict systematic data collection under API Restrictions, item 14.
+A public endpoint or a low request rate does not resolve these restrictions.
+No separate permission covering collection, analysis, retention and access
+by reviewers and future agents was established. This is a prospective hold,
+not an HTTP refusal or a conclusion about rights at earlier collection dates.
+
+Both Track A pilot commands reject live mode before opening a plan.
+The shared transport also stops before discovery. Mocked tests, offline
+inventory inspection and reproduction of historical results remain available.
+Do not upload the private draft or expand the historical data release.
+Keep all six pilots out of confirmation. Do not change the question to an
+offline price replay without author approval. Pending a decision, the next
+step is to map each submission claim to inputs with documented reuse rights.
+Require independent access before treating any empirical result as ready.
+
 ## December 23, 2026
 
 | Evidence | Observation | Use |
@@ -829,3 +858,21 @@ submission version while keeping the full historical record reproducible.
 The prospective design remains unfrozen. Lock exclusions, objectives,
 comparators, precision and sampling before collecting a fresh holdout over
 at least 30 days. No pilot or discovery item qualifies for confirmation.
+
+#### Platform review and offline alias cross-check
+
+The hold at the top of this log supersedes the planned merchant search above.
+Push 51958702520 and PR 51958703915 tested the intermediate `e6d9c7f`.
+See PR #21 for the final head and CI outcomes. No pilot job was dispatched.
+
+As an offline check, restrict both the August GTIN sample and September
+panel to stores passing historical preflight. Canonicalize sample strings
+and panel SKUs with the existing GTIN check and union by identifier.
+This gives 462 distinct keys. Of these, 408 have one pinned transport and
+54 have two with a shared operator. Three apparent cross-domain overlaps
+in the August sample alone link johnnie-o.com with checkout.johnnie-o.com.
+They use the same transport and cannot count twice. Grouping the September
+titles using the edition pilot's title normalization instead yields 517
+distinct normalized titles, each confined to one operator key. Neither
+check tests fuzzy matches or verifies current products. Do not reinterpret
+these counts as a failure of matching in the full historical sample.

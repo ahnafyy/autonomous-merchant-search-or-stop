@@ -16,7 +16,14 @@ from urllib.parse import urlsplit
 from autonomous_shopping_optimizer.variant_evidence import clean, fingerprint, gtin, reject
 
 from scripts import review_packets
-from scripts.catalog_pilot import REFUSAL_CODES, CatalogRefusal, collect, preflight
+from scripts.catalog_pilot import (
+    COLLECTION_HOLD,
+    REFUSAL_CODES,
+    CatalogRefusal,
+    CollectionOnHold,
+    collect,
+    preflight,
+)
 from scripts.review_packets import BINDINGS
 
 
@@ -130,6 +137,8 @@ def run(plan, out):
                     pairs.extend(result_pairs)
                 rows.extend(candidates)
                 record.update(status, candidates=sum(c["candidate"] for c in candidates))
+            except CollectionOnHold:
+                raise
             except CatalogRefusal:
                 metrics["refusals"].extend([domain, urlsplit(pin).hostname])
                 record["status"] = "catalog_refusal"
@@ -166,6 +175,8 @@ if __name__ == "__main__":
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
+    if args.live and COLLECTION_HOLD:
+        parser.error(COLLECTION_HOLD)
     plan = json.loads(args.plan.read_text())
     validate(plan)
     if args.live:

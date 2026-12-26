@@ -162,3 +162,19 @@ def test_retired_storefronts_and_pinned_transports_stay_excluded():
             assert pin in denied
         with pytest.raises(ValueError, match="ineligible domain"):
             p.preflight({"domains": [host]})
+
+
+def test_both_pilots_stop_before_discovery_without_logging_a_refusal(tmp_path, monkeypatch):
+    from scripts import edition_pilot as ep
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("attempted network access")
+
+    monkeypatch.setattr(p.urllib.request, "build_opener", unexpected)
+    pins = {"a.example": "https://a.myshopify.com/api/ucp/mcp"}
+    monkeypatch.setattr(ep, "validate", lambda _: pins)
+    with pytest.raises(p.CollectionOnHold, match="Shopify Catalog"):
+        p.run({"query": "test"}, pins, tmp_path / "titles")
+    with pytest.raises(p.CollectionOnHold, match="Shopify Catalog"):
+        ep.run({"editions": [{"isbn": "test"}]}, tmp_path / "editions")
+    assert not list(tmp_path.rglob("*.json"))

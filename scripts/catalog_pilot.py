@@ -34,6 +34,15 @@ MAX_BYTES = 4 * 1024 * 1024
 REFUSAL_CODES = {401, 403, 405, 429, 451}
 
 
+# All pilot pins resolve to Shopify Catalog. A capability or inventory flag
+# does not grant research access. See docs/track-a-status.md, December 26.
+COLLECTION_HOLD = "Shopify Catalog research collection on hold. Offline inspection only."
+
+
+class CollectionOnHold(RuntimeError):
+    """Local access decision, never a merchant refusal or an empty result."""
+
+
 class CatalogRefusal(ValueError):
     """The service declined a request inside a successful HTTP response."""
 
@@ -44,6 +53,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def request(url, body=None):
+    if COLLECTION_HOLD:
+        raise CollectionOnHold(COLLECTION_HOLD)
     headers = {
         "User-Agent": f"SearchOrStop/2.0 (+{CONTACT}; read-only research)",
         "Accept": "application/json, text/event-stream",
@@ -205,6 +216,8 @@ def run(plan, targets, out):
         try:
             rows, result = collect(domain, pin, plan["query"])
             observations.extend(rows)
+        except CollectionOnHold:
+            raise
         except CatalogRefusal:
             result = {"status": "catalog_refusal"}
             metrics["refusals"].extend([domain, urlsplit(pin).hostname])
@@ -248,10 +261,12 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("pilot-output"))
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
+    if args.live and COLLECTION_HOLD:
+        parser.error(COLLECTION_HOLD)
     plan = json.loads(args.plan.read_text())
     targets = preflight(plan)
     if not args.live:
-        print(f"Preflight passed for {len(targets)} domains. No requests sent.")
+        print(f"Historical pins for {len(targets)} domains. {COLLECTION_HOLD}")
         return 0
     return int(run(plan, targets, args.out)["variant_count"] == 0)
 
