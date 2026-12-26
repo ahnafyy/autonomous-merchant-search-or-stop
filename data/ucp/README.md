@@ -12,6 +12,49 @@ Raw live responses may be retained only when endpoint terms permit it. Generated
 research artifacts should identify an immutable input snapshot by ID and hash rather
 than copying restricted payloads.
 
+## Replay inputs
+
+The [analysis configuration](../../research/hidden-card-analysis.json) identifies
+the ten replay dates. The broader lifecycle series tracks availability. Historical
+probe counts depend on manifest coverage and fallback domain counts. They do not
+enter the stopping-policy estimates.
+
+<!-- ucp-results:start -->
+## What the replay found
+
+**Exploratory historical results.** Some merchant codes join unrelated products.
+A parent listing minimum could also stand in for an individual variant price.
+These comparisons cannot establish realized savings on an identical purchase.
+
+On 1,381 held-out UCP SKUs, the learned policy beat
+exhaustive search on normalized cost across all three modeled workloads.
+Calibration chose a two-seller cap each time. Every paired 95% interval
+for the normalized difference against that cap included zero.
+
+| Fee per inspection | Adaptive | Fixed cap | Search all |
+| ---: | ---: | ---: | ---: |
+| $2.52 | $406.94 | $409.04 | $401.55 |
+| $10.21 | $424.78 | $424.42 | $426.81 |
+| $25.55 | $460.61 | $455.11 | $477.24 |
+
+The table shows mean modeled dollars per SKU, including inspection fees.
+Normalized cost divides each total by its deck median before averaging.
+At the lowest fee, exhaustive search costs less in dollars. The fixed-cap
+comparison is exploratory. The intervals leave the advantage of adapting
+to observed prices unresolved.
+
+At the modeled $10.21 fee, the fixed cap costs less than exhaustion.
+The all-pairs ranking can flip by dropping 170
+whole codes, or 208 when only flagged codes
+are eligible for removal. Removing every flagged code preserves the ranking.
+
+Six development runs made 77 live catalog searches. Among 52 variants
+in the last four runs, none had both recognized new condition and single-pack
+evidence. All live runs are excluded from policy scoring.
+
+[Methods and paired intervals](https://ahnafyy.github.io/autonomous-merchant-search-or-stop/paper/#results)
+<!-- ucp-results:end -->
+
 ## Candidate files
 
 `candidates-2026-04-02.json` was produced by `scripts/build_ucp_inventory.py` from a
@@ -156,3 +199,26 @@ listed domain is never contacted again, by any script. The crawler identifies it
 with a contact URL, stops immediately on 401, 403, 405 or 429, backs off
 exponentially only for server errors and timeouts, and paces calls to a single
 merchant.
+
+## Prospective variant records
+
+The September SKU replay above is a frozen diagnostic. Local identifiers collided
+across stores, and product minima could be attached to multiple variants. Do not
+interpret it as verified purchase savings. Keep its ten input files unchanged.
+
+New discovery emits schema 2 offers. Read price.amount and price.currency only
+from the individual variant and keep availability, source IDs, option labels,
+title, timestamp and merchant-local SKU. Missing prices stay null. The shared
+discovery key requires an explicit barcode field and valid check digit. Other
+records have local keys, even when a merchant SKU looks like a barcode.
+Rediscover before probing. Old panels cannot safely identify a merchant variant.
+
+The discovery manifest (schema 3) and extracted panel contain candidates.
+A candidate does not establish product identity or independent ownership.
+For analysis, give build_reviewed_decks a domain-to-company map and reviews
+keyed by variant_evidence.fingerprint(row). Each accepted review has decision
+"match", a stable cross-store product key in "key" and an "evidence" reference.
+Compare identifiers, brand, manufacturer model, condition, pack quantity and
+variant options without price or split labels. Verify aliases and reject ambiguous
+or generic items. Price changes preserve the fingerprint. Metadata changes require
+new review. Do not combine these batches with legacy observations.

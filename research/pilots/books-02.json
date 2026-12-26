@@ -1,0 +1,36 @@
+{
+  "id": "books-02",
+  "domains": [
+    "massivebookshop.com",
+    "pastforward.org",
+    "whiterainbookhouse.com",
+    "surprisecastle.com",
+    "trailheadbooks.com"
+  ],
+  "editions": [
+    {
+      "isbn": "9780743273565",
+      "title": "The Great Gatsby",
+      "format": "paperback",
+      "publisher": "https://www.simonandschuster.com/books/The-Great-Gatsby/F-Scott-Fitzgerald/9780743273565"
+    },
+    {
+      "isbn": "9780735211292",
+      "title": "Atomic Habits",
+      "format": "hardcover",
+      "publisher": "https://www.penguinrandomhouse.com/books/543993/atomic-habits-by-james-clear/9780735211292/"
+    },
+    {
+      "isbn": "9780143127741",
+      "title": "The Body Keeps the Score",
+      "format": "paperback",
+      "publisher": "https://www.penguinrandomhouse.com/books/313183/the-body-keeps-the-score-by-bessel-van-der-kolk-md/"
+    },
+    {
+      "isbn": "9780143130727",
+      "title": "Ikigai",
+      "format": "hardcover",
+      "publisher": "https://www.penguinrandomhouse.com/books/549469/ikigai-by-hector-garcia-and-francesc-miralles/"
+    }
+  ]
+}

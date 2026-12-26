@@ -1,0 +1,27 @@
+{
+  "id": "books-06",
+  "purpose": "identity_signal_feasibility_only",
+  "domains": [
+    "ergodebooks.com",
+    "magnolia.com",
+    "massivebookshop.com",
+    "pastforward.org",
+    "whiterainbookhouse.com"
+  ],
+  "editions": [
+    {
+      "isbn": "9781950968312",
+      "title": "Around Our Table",
+      "format": "hardcover",
+      "author": "Korie Herold",
+      "publisher": "https://www.penguinrandomhouse.com/books/667764/around-our-table-by-korie-herold/"
+    },
+    {
+      "isbn": "9781950968879",
+      "title": "Mom's Story",
+      "format": "hardcover",
+      "author": "Korie Herold",
+      "publisher": "https://www.penguinrandomhouse.com/books/717217/moms-story-by-korie-herold/hardcover/"
+    }
+  ]
+}

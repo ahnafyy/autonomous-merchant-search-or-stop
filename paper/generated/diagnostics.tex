@@ -1,0 +1,44 @@
+\newcommand{\FlagCount}{950}
+\newcommand{\CommonSellers}{29}
+\newcommand{\TitleQueries}{6}
+\newcommand{\TitleRows}{58}
+\newcommand{\TitleLatency}{681}
+\newcommand{\EditionQueries}{20}
+\newcommand{\EditionRows}{17}
+\newcommand{\EditionLatency}{287}
+\newcommand{\EditionCount}{4}
+\newcommand{\CandidateCount}{16}
+\newcommand{\BindingCount}{4}
+\newcommand{\AllPilotCalls}{77}
+\newcommand{\LaterRows}{52}
+\newcommand{\LaterCandidates}{49}
+\newcommand{\MinRemoval}{170}
+\newcommand{\MinFlagRemoval}{208}
+\newcommand{\IdentityTable}{\begin{tabular}{lrrrr}
+\toprule
+Screen & Groups & Fee & 95\% interval & All pairs \\
+\midrule
+Original codes & 1,381 & 8.35 & [6.23, 11.70] & 8.22 \\
+No disjoint pair flag & 431 & 10.11 & [3.29, 21.01] & 9.80 \\
+Identical titles & 47 & 0.35 & [0.00, 0.97] & 0.33 \\
+\bottomrule
+\end{tabular}}
+\newcommand{\ReversalTable}{\begin{tabular}{rrrr}
+\toprule
+Fee (\$) & Cap minus all (\$) & Any code & Flagged only \\
+\midrule
+2.52275 & +7.33 & 252 & Infeasible \\
+10.21 & -2.56 & 170 & 208 \\
+25.555 & -22.31 & 953 & Infeasible \\
+\bottomrule\end{tabular}}
+\newcommand{\RetrievalTable}{\begin{tabular}{lrrrrr}
+\toprule
+Run & Calls & Variants & Candidates & Binding & Median ms \\
+\midrule
+1. Title & 6 & 58 & n/a & n/a & 680.8 \\
+2. ISBN & 20 & 17 & 16 & 4 & 286.6 \\
+3. Separate records & 25 & 25 & 25 & 10 & 272.5 \\
+4. Nested fields & 12 & 12 & 12 & 6 & 492.5 \\
+5. Condition check & 4 & 4 & 3 & 1 & 304.7 \\
+6. Listing recovery & 10 & 11 & 9 & 2 & 304.2 \\
+\bottomrule\end{tabular}}

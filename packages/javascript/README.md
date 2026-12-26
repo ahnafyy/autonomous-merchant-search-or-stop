@@ -11,7 +11,34 @@ package makes deterministic decisions; it never contacts a merchant.
 npm install agentic-shopping-search-or-stop
 ```
 
-## Quick start
+Both packages expose the paper's **fitted UCP policy**, a **fixed-depth cap**
+and a **one-step calculator**. The fitted policy uses the observed price history
+and remaining sellers. The calculator estimates the saving from one more
+inspection using your price samples. All three return a search decision.
+A stop decision leaves purchase approval with the host.
+
+## Replay the fitted policy
+
+Use a local installation from this checkout for the replay and fixed-depth APIs
+until your registry version includes them. Five sellers are available in this
+example. The first two quoted $100 each. The learned rule continues under the
+catalog-expansion workload. A fixed cap of two stops.
+
+```js
+import { ucpReplayAction } from "agentic-shopping-search-or-stop";
+
+console.log(ucpReplayAction({
+  scenario: "catalog_expansion", inspected: 2, sellers: 5,
+  firstMinor: 10000, bestMinor: 10000, canInspect: true,
+})); // SEARCH
+```
+
+Select `catalog_expansion`, `agentic_review_2m` or `long_horizon_research_5m`.
+Use only observed prices in cents. The caller verifies that the next inspection
+is permitted and affordable. An unseen state or exhausted horizon returns
+`STOP`. These are frozen research policies calibrated for the study workloads.
+
+## One-step calculator
 
 Call `createRecalledSearchHook` after every seller reveal when the agent can retain
 the best offer it has already seen. The hook implements:
@@ -40,13 +67,62 @@ const decision = afterOffer({
   remainingBudget: { time_ms: 45000, api_calls: 3, api_cost_minor: 100 },
 });
 
-if (decision.action === "SEARCH") await callSellerTool();
-else await buyBestRetainedOffer();
+console.log(decision.action); // SEARCH
 ```
 
 `decideRecalledSearch` exposes the same calculation without closing over the calibrated
 samples. Both return feasibility, expected saving, the full inspection-cost breakdown,
 net value, and reservation price so an LLM host can log or render its decision.
+
+## Fixed-depth comparison
+
+The source version includes this helper. Use a local install from this checkout
+until your registry version exports it. Set the permit flag only when another
+eligible seller is available, the budget fits and the host allows the call.
+Choose the cap from calibration data for your workload.
+
+```js
+import { fixedDepthAction } from "agentic-shopping-search-or-stop";
+
+console.log(fixedDepthAction({ inspected: 1, depth: 2, canInspect: true })); // SEARCH
+console.log(fixedDepthAction({ inspected: 2, depth: 2, canInspect: true })); // STOP
+```
+
+<!-- ucp-results:start -->
+## What the replay found
+
+**Exploratory historical results.** Some merchant codes join unrelated products.
+A parent listing minimum could also stand in for an individual variant price.
+These comparisons cannot establish realized savings on an identical purchase.
+
+On 1,381 held-out UCP SKUs, the learned policy beat
+exhaustive search on normalized cost across all three modeled workloads.
+Calibration chose a two-seller cap each time. Every paired 95% interval
+for the normalized difference against that cap included zero.
+
+| Fee per inspection | Adaptive | Fixed cap | Search all |
+| ---: | ---: | ---: | ---: |
+| $2.52 | $406.94 | $409.04 | $401.55 |
+| $10.21 | $424.78 | $424.42 | $426.81 |
+| $25.55 | $460.61 | $455.11 | $477.24 |
+
+The table shows mean modeled dollars per SKU, including inspection fees.
+Normalized cost divides each total by its deck median before averaging.
+At the lowest fee, exhaustive search costs less in dollars. The fixed-cap
+comparison is exploratory. The intervals leave the advantage of adapting
+to observed prices unresolved.
+
+At the modeled $10.21 fee, the fixed cap costs less than exhaustion.
+The all-pairs ranking can flip by dropping 170
+whole codes, or 208 when only flagged codes
+are eligible for removal. Removing every flagged code preserves the ranking.
+
+Six development runs made 77 live catalog searches. Among 52 variants
+in the last four runs, none had both recognized new condition and single-pack
+evidence. All live runs are excluded from policy scoring.
+
+[Methods and paired intervals](https://ahnafyy.github.io/autonomous-merchant-search-or-stop/paper/#results)
+<!-- ucp-results:end -->
 
 ## LLM tool registration
 
@@ -98,6 +174,10 @@ implementation.
 
 ## Public API
 
+- `ucpReplayAction` replays a fitted workload policy.
+
+- `fixedDepthAction` compares the inspected count with an explicit cap.
+
 - `decideRecalledSearch` — decide `SEARCH` or `STOP` after a retained-offer reveal
   using calibrated next-price samples and declared costs.
 - `createRecalledSearchHook` — bind calibration samples and shadow prices once for a
@@ -107,7 +187,7 @@ implementation.
 
 ## Operational boundaries
 
-The public runtime surface is `decideRecalledSearch`, `createRecalledSearchHook`,
+The public runtime surface is `ucpReplayAction`, `fixedDepthAction`, `decideRecalledSearch`, `createRecalledSearchHook`,
 `recalledSearchToolSchema`, and `runRecalledSearchTool`. The package contains no
 merchant clients, provider SDKs, credentials, or network calls. Your host must provide
 trustworthy same-product calibration samples, enforce actual resource budgets, validate

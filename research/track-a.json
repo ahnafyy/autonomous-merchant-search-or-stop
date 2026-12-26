@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "stage": "development, prospective scoring not authorized by this configuration",
+  "design": "fixed-order, free-recall policy replay with separately reported feasibility studies",
+  "actors": {
+    "agent": {
+      "observes": [
+        "current and earlier quotes",
+        "known number of sellers",
+        "fee",
+        "remaining calls"
+      ],
+      "hidden": [
+        "future prices",
+        "whole deck median",
+        "hindsight oracle"
+      ],
+      "actions": [
+        "stop and retain lowest quote",
+        "inspect next merchant in seeded order"
+      ]
+    },
+    "operator": "chooses objective and feasible budget before calibration",
+    "merchant": "provides a variant-specific, time stamped USD catalog quotation"
+  },
+  "audit": {
+    "metadata": "panel-2026-09-02-expanded.jsonl.gz",
+    "seed": 20261223,
+    "resamples": 2000,
+    "unit": "SKU, averaged within dates and orders",
+    "source": "research/hidden-card-analysis.json",
+    "screens": [
+      "all",
+      "no_disjoint",
+      "exact_title"
+    ],
+    "endpoint": "mean price gap divided by mean additional inspections, USD per reveal",
+    "inference": "post hoc paired SKU percentile intervals, conditional on screening and shared merchants",
+    "tolerance_usd": 1e-06
+  },
+  "pilot": {
+    "inputs": [
+      "data/pilots/books-01",
+      "data/pilots/books-02",
+      "data/pilots/books-03",
+      "data/pilots/books-04",
+      "data/pilots/books-05",
+      "data/pilots/books-06"
+    ],
+    "purpose": "observation feasibility and latency only",
+    "exclusions": "all pilot editions and historical observations excluded from confirmation",
+    "billing": "unobserved",
+    "run_count": 6,
+    "expected": "record digests match, calls and returned counts reconcile",
+    "review": "blind to price, use edition identifiers and option evidence, resolve corporate ownership independently",
+    "record_files": [
+      [
+        "measurements.json"
+      ],
+      [
+        "editions.json"
+      ],
+      [
+        "identities.json",
+        "quotes.json"
+      ],
+      [
+        "identities.json",
+        "quotes.json"
+      ],
+      [
+        "identities.json",
+        "quotes.json"
+      ],
+      [
+        "identities.json",
+        "quotes.json"
+      ]
+    ],
+    "reduced_archive": "Run six retains derived screen indicators, request counts and timings. It cannot reconstruct offers or rerun classification."
+  },
+  "prospective": {
+    "status": "unfrozen",
+    "primary": "paired dollar cost difference, scale-aware minus best fixed depth chosen on calibration",
+    "secondary": "refit for normalized loss separately; do not interpret as dollar savings",
+    "policies": [
+      "first",
+      "two",
+      "tuned-fixed",
+      "exhaustive",
+      "original serial (normalized deck fit, evaluated under the declared objective)",
+      "ratio-only",
+      "scale-aware",
+      "batched"
+    ],
+    "comparison": "keep merchant order and feasible horizon identical for the sequential policies; account for all launched calls in batches",
+    "uncertainty": "Draw products with replacement separately for calibration and evaluation. Retain dates and orders. Share both draws across arms and schedules. Refit on calibration. Report pointwise 95% percentile intervals on equal-product paired losses. No simultaneous coverage claim.",
+    "success": "negative upper 95% endpoint for improvement; no equivalence conclusion without predefined margin",
+    "pre_score": [
+      "define deployment fee and primary contrast",
+      "choose economically relevant difference and simulate precision on independent calibration",
+      "freeze plan and sample size with input hashes",
+      "verify ownership, product identity, data permissions and pre-excluded cases",
+      "later held-out dates with disjoint products"
+    ],
+    "diagnostics": {
+      "timing": "Lock version 3 requires a closed evaluation window and retained product-days spanning at least 30 calendar days inclusive. Freeze product_dates and minimum_observed_dates. Reconcile every planned slot against one reviewed deck or one reason in missing_product_days. Report dates, counts and reasons before interpreting conditional estimates.",
+      "contrasts": "Scale-aware minus each comparator, including the original rule only in serial comparisons. Cross-schedule comparisons use secondary minus primary scale-aware loss in identical units.",
+      "calendar": "Keep calibration fixed. Omit one evaluation date at a time, average orders within day and remaining days within each product. Report surviving products and paired loss. Missing contrasts are null.",
+      "market": "Partition evaluation product-days by three versus at least four distinct owners before truncating reveal budgets. A product may contribute to both strata. Separately delete one owner across both cohorts and refit after removing decks with fewer than three owners.",
+      "limits": "Dependence checks change coverage. They do not correct the product interval for correlated sellers or dates. Treat the nonprimary contrasts as descriptive."
+    }
+  },
+  "invalidating_conditions": [
+    "price expiry or changing stock",
+    "ambiguous variants or merchant aliases",
+    "unreported marginal charges",
+    "adaptive retrieval order",
+    "selection of outcomes after evaluation"
+  ],
+  "type": [
+    "analytical model",
+    "retrospective observational replay",
+    "separate live feasibility checks"
+  ],
+  "execution": {
+    "actor": "Deterministic, fitted stopping policies conditional on a seeded seller order.",
+    "model_service": "No language model acts as the subject. Model prices enter declared workload assumptions only.",
+    "prompts": null,
+    "tools": "The replay exposes the next merchant quote only. Feasibility calls use a declared read-only search_catalog capability. No checkout or payment.",
+    "order_effects": "Use identical orders across arms. Shuffle the sorted seller IDs with Python random.Random seeded by seed:deck_id:replicate. For the historical panel, deck_id is the literal code, @, ISO date and ::ucp-panel concatenated in that order. Replicates start at 0.",
+    "environment": "Python 3.11 or newer, random.Random, project Python code and PyYAML 6.0.2 or newer. Typeset with latexmk, pdfTeX and BibTeX.",
+    "failed_calls": "During each feasibility run, record failures separately, never fill an absent quote, and do not retry a refusal. Search timing excludes discovery and deliberate pacing.",
+    "stochasticity": "Recalculate using the archived data and fixed seeds. New live calls are a new sample, with no expected equality of prices or durations."
+  },
+  "data_provenance": {
+    "ucp": "Load the ten configured USD daily catalog observation files. Require presence, an SKU, domain and positive integer amount. Use the first qualifying price per domain and code and at least three domains. Prices can be parent minima and products can differ. The unit of inference is a historical code, not an authenticated product.",
+    "global_catalog": "Load the frozen study report for the recovered prefix of 39 of 48 queries. The title rule replaced a zero-yield match. This build reads its stored study results. Independent reconstruction from raw source responses has not been established.",
+    "matched_reference": "Join the earlier reference panel on merchant domain and code. Lowercase titles, replace runs outside a-z and 0-9 with spaces. Flag a group if any pair observed together has two unambiguous nonempty titles with disjoint words. Strict inclusion requires a single identical nonempty title across domains after removing generic services.",
+    "feasibility": "Six archived runs comprise six title queries and 71 edition queries. Run 3 adds paired identity and quote files. Runs 4 through 6 inspect typed barcode arrays and nested descriptions. Joint evidence requires explicit new condition and a single pack on the same variant. Title suffixes and a sale basis of each do not qualify. Reconcile digests and per-query counts before reporting. All pilots are excluded from scoring.",
+    "access": "The private draft contains derived inputs for a limited offline check. Source-level replication requires separately permitted inputs. Neither de-identification nor file digests establish rights. External access and licensing remain unresolved."
+  },
+  "historical_replication": {
+    "derived_check": {
+      "command": "python -I verify_historical.py study.json",
+      "input": "derived.json beside study.json, generated privately only. Pin the SHA-256 in the staged configuration.",
+      "groups": "One row per historical held-out code in split order. Disjoint-title flag, strict-title inclusion, then numerator and denominator pairs for the exact excess price in cents, calls saved and sampled excess price in cents. All are date means for two versus exhaustion. Apply masks before resampling.",
+      "runs": "Six arrays in pilot order. Each contains sorted [search request milliseconds, returned variants] pairs for successful calls. No billing inference.",
+      "coverage": "Screen sizes from supplied flags, ratio estimates and paired intervals, exact boundaries, deletion counts, pilot counts and median durations. Both modes refit the normalized historical adaptive rule and fixed cap for each workload. Verify normalized loss, USD and reveal means for first, fixed, adaptive and exhaustive search and paired adaptive contrasts against fixed and exhaustive search.",
+      "limits": "Assumes the source linkage, masks, order draws and aggregation. Cannot establish rights, independence or authenticity. Sparse paths may be linkable and inverse medians can reveal price levels. Keep private pending review.",
+      "policy": {
+        "states": "Calibration rows sorted by seller count, depth and incumbent bin in basis points. Next fields are path count, summed incumbent/median, summed depth/median and [next bin, count] pairs. Both sums use hexadecimal numerator and denominator strings. Prices and fees are in cents.",
+        "fixed": "In ascending cap order, sums over codes of within-code means of incumbent/median and depth/median. Multiply the second term by the fee and add to the first. Minimize across caps.",
+        "first": "Across held-out codes, sums of mean first quote/median, mean first quote and mean inverse median. Common starting values cancel in paired differences.",
+        "test": "In sorted held-out code order, path count and an array of increments. Each row gives seller count, prior bin sequence, visits, summed change in the minimum in cents, summed change divided by respective medians and sum of inverse medians. Include an increment only if every prior decision continues. Add fees per inspection and divide by the code's full path count. Do not join to groups by row position."
+      }
+    },
+    "offline_check": {
+      "command": "python -I verify_historical.py study.json INPUT_ROOT",
+      "inputs": "INPUT_ROOT is the directory containing the data tree identified by input_sha256. Supply permitted copies separately.",
+      "coverage": "All staged input digests, code split, title screen counts, paired ratio intervals, fixed price means, exact boundaries, modeled fees and deletion sensitivity. The sorted-price calculation weights rank i by n-i-1 for zero-based ranks. Rebuild all policy inputs for the same four arms from the ten daily files.",
+      "limits": "Neither mode independently reconstructs threshold, random, oracle, fee-grid or other source results. Neither verifies merchant responses, product equivalence or redistribution rights."
+    },
+    "split": "Sort distinct product IDs, shuffle with random.Random(random_seed), use round(0.6 * count) in calibration, with all dates together. Shuffle each source independently.",
+    "agent": "Group by prefix length, remaining sellers, remaining budget and incumbent-to-first ratio rounded down in 0.05 increments. Fit backward using the lower of mean stopping loss and average fitted value of next states. Stop on ties, unseen states and the final reveal. For the historical adaptive fit, pool calibration visits across all days and orders. Each deck fits within the horizon so remaining budget equals remaining sellers. The fixed-cap fit and held-out scores instead weight codes equally.",
+    "objective": "Normalize incumbent cents plus cumulative inspection fees by each deck median. Include the first call. Average orders and dates per product before taking equal-weight product means. Score dollars on the same policies as a separate outcome.",
+    "comparators": "Cap at the feasible horizon. Minimize calibration normalized loss over integer depths one to fourteen and separately over the declared relative thresholds. Favor earlier stops on ties. Report first, uniform random depth, exhaustion and a hindsight lower bound.",
+    "uncertainty": "Resample paired product codes with replacement 2000 times, conditioning on the fitted rule. Use pointwise percentile endpoints. For each screen, retain the held-out shuffle order. Restart random.Random at the audit seed. Draw n codes with replacement using choices, recompute ratios of sums, sort and take zero-based indices floor(0.025 B) and floor(0.975 B) for B draws. For policy contrasts use sorted held-out codes and random.Random(random_seed + zero-based workload index). Draw n indices with randrange(n) per replicate. Reuse draws across both comparators and scales and take the same percentile ranks.",
+    "tolerances": {
+      "group_counts": "exact",
+      "order_counts": "exact",
+      "primary_mean_absolute_error": 1e-06,
+      "table_values": "agree after rounding to displayed precision using the same implementation and seeds",
+      "intervals": "diagnose seed ordering and percentile convention if rounded endpoints differ",
+      "policy_check_absolute_error": 1e-08
+    },
+    "reversal": "Use every unordered pair in a group-day and average its excess minimum over exhaustion. Subtract the exact fee times avoided calls, then average over dates. Sort whole-code margins in the direction of the original total and remove the smallest prefix that strictly reverses the sign. Repeat allowing removal only of codes with a disjoint-title flag. Retain at least one group and report null if reversal is impossible."
+  },
+  "questions": [
+    {
+      "id": "cap",
+      "target": "mean retained-price gap divided by mean avoided calls for two versus exhaustion",
+      "decision": "A constant fee at least as high as this ratio favors the cap under the stated weighting. Recompute on each screen. Do not use the historical value as a market prescription."
+    },
+    {
+      "id": "increment",
+      "target": "paired loss of adaptive minus the calibration-selected cap",
+      "decision": "An upper interval endpoint below zero favors the adaptive rule for that objective. A zero-crossing interval establishes neither equivalence nor superiority. Historical controls were added post hoc."
+    },
+    {
+      "id": "one_remaining",
+      "target": "minimum of expected positive and expected negative parts of the conditional net gain",
+      "decision": "Positive exactly when both signs occur with positive probability under the final-reveal assumptions."
+    },
+    {
+      "id": "metadata",
+      "target": "Per-run calls, variants, screen candidates, median successful search duration and joint explicit new and single-pack signals in runs 3 through 6.",
+      "decision": "Use for feasibility only. Do not convert latency to spend without independent evidence."
+    },
+    {
+      "id": "reversal",
+      "target": "Smallest number of whole codes whose removal reverses the dollar cost ranking of the cap and exhaustion.",
+      "decision": "A budget below this number cannot reverse the ranking under deletion alone. The check leaves prices and the two fixed actions unchanged."
+    }
+  ]
+}

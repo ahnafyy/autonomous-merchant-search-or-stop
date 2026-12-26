@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 
 from autonomous_shopping_optimizer.panels import base_domain, load_snapshot
+from autonomous_shopping_optimizer.variant_evidence import match_offers
 
 
 def build_panel(rows, *, min_merchants: int, single_currency: bool) -> dict[str, list]:
@@ -48,6 +49,28 @@ def main(argv: list[str] | None = None) -> int:
         help="Keep mixed-currency SKUs too (they cannot become episodes)",
     )
     args = parser.parse_args(argv)
+
+    manifest = args.data_dir / f"{args.prefix}-matches-{args.date}.json"
+    out = args.data_dir / f"panel-{args.date}.jsonl.gz"
+    if out.exists():
+        parser.error("refusing to replace a dated panel")
+    if json.loads(manifest.read_text())["schema_version"] == 3:
+        rows = args.data_dir / f"{args.prefix}-rows-{args.date}.jsonl"
+        with rows.open(encoding="utf8") as f:
+            groups, excluded = match_offers(
+                (json.loads(line) for line in f), minimum=args.min_merchants
+            )
+        with gzip.open(out, "xt", encoding="utf8") as target:
+            for group in groups.values():
+                for row in group:
+                    target.write(json.dumps(row, sort_keys=True) + "\n")
+        report = {"schema_version": 2, "status": "candidates_only",
+                  "groups": len(groups), "exclusions": excluded}
+        out.with_suffix("").with_suffix(".manifest.json").write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\n"
+        )
+        print(json.dumps(report))
+        return 0
 
     snapshot = load_snapshot(
         args.data_dir / f"{args.prefix}-rows-{args.date}.jsonl",

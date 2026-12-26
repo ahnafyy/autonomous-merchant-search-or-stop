@@ -1,33 +1,121 @@
-\section{Checks and Boundaries}
+\section{How Much Depends on Product Matching?}
 \label{sec:robustness}
 
-The replay harness has several checks that prevent easy but misleading comparisons.
-Decks have one currency; seller and company identifiers must be unique within a deck;
-seller-order permutations are deterministic from the registered seed; and adaptive
-policy fitting is separated from evaluation by product. Search-all and adaptive
-stopping receive the same replay order and full deck horizon.
+\paragraph{Identity audit.}
+We joined the held-out daily records to the September 2 reference catalog by
+domain and merchant code. A group receives a flag if at least one pair of
+co-observed merchants has unambiguous, nonempty reference titles with no
+alphanumeric words in common after lowercasing and tokenization. This flags
+\FlagCount{} groups. Different wording can describe the same item, and
+different products can share words. The flag is a diagnostic, not an estimate
+of the false-match rate. For example, two listings can agree on a model
+while a third merchant reuses the code for another product. Retaining
+the pair requires checking the variant and seller ownership. With only
+two independent sellers, a two-seller cap and exhaustive search coincide.
 
-The free-recall edge case is also tested directly: with zero inspection cost, opening
-every feasible card is weakly optimal. This is a model check, not an empirical claim
-about a merchant's checkout system. The inspection-cost scenarios in
-Table~\ref{tab:pandora-study} and the market-rate multiplier check in
-Table~\ref{tab:ucp-cost-sensitivity} express a deployment tradeoff. The multiplier
-check changes the complete declared cost, not token, API, or time fields separately;
-it therefore distinguishes a cost-level conclusion from an arbitrary workload change.
+A stricter screen requires one unambiguous title per domain and identical
+normalized titles across all observed merchants. It removes generic items
+such as gift cards, protection, warranties and donations. We keep the
+original product split and seller orders in each screen. We do not retrain
+a learned rule on the screened cohorts.
 
-For the UCP series, the quality analysis checks comparable-domain transitions and
-flags common-mode loss. The excluded discontinuity is retained in provenance rather
-than silently removed. Repeated daily decks are clustered by SKU before the split and
-bootstrap, protecting against date-level pseudo-replication. This protects the
-interpretation of the panel, but does not turn catalog observations into a
-price-persistence or checkout experiment.
+\begin{table}[htbp]
+\centering
+\small
+\IdentityTable
+\caption{Fee in dollars per inspection at which a two-seller cap and
+exhaustion have equal mean dollar cost. The last column integrates over
+every first pair instead of sampling orders.}
+\label{tab:identity}
+\end{table}
+% Claim UCP-IDENTITY-AUDIT-001.
 
-The full August--September UCP scans form a separate month-apart robustness stratum.
-They must retain their own collection identity, matching rule, and quality checks;
-they should not be silently mixed with the daily September panel. That analysis is
-reported only after its evaluator and claim are registered.
+Table~\ref{tab:identity} applies Proposition~\ref{prop:boundary} with $k=2$.
+Each interval recomputes the ratio in 2,000 whole-group bootstrap samples.
+The intervals condition on a post hoc screen. The same combination of
+merchant domains accounts for \CommonSellers{} groups in the strict sample.
+Neither the change in product mix nor dependence between products sharing
+merchants is removed by resampling codes. The nonmonotonic movement in the
+fee is a reason to withhold a deployment threshold. Even identical titles
+cannot recover variant prices missing from the original data.
 
-The strongest remaining falsification is prospective: fix the identity rule,
-collection window, cost model, and advantage criterion before collecting additional
-seller decks. A result that changes under that exercise should stand beside this
-study as a separate registered result, not be silently pooled with it.
+\paragraph{How many exclusions can change the decision?}
+A screening rule specifies which codes to remove. A complementary question
+asks how few removals could reverse the ranking, even if an analyst chose
+the most influential codes after seeing prices. We use the deletion
+perspective of \citet{giordano2026robustness}. With fixed actions we can
+solve this problem exactly.
+
+Let $D_i(c)$ be the dollar cost of the two-seller cap minus the dollar cost
+of exhaustion for code $i$. We average over every possible first pair on
+each date and then over dates. Set $S=\sum_i D_i(c)$ and suppose $S\ne 0$.
+For every code eligible for deletion, compute
+$z_i=\operatorname{sign}(S)D_i(c)$ and sort these scores from largest to
+smallest. The minimum deletion count for a strict reversal is the first
+$r$ such that
+\[
+    \sum_{j=1}^{r} z_{(j)} > |S|,\qquad r < n .
+\]
+If no prefix qualifies, a reversal is infeasible. To see this, multiply
+the sum on the retained codes by the original sign. The result is $|S|$
+less the sum of the deleted scores. For any $r$, the first $r$ scores
+maximize this reduction, and dividing by the number retained preserves
+the sign. An exact tie does not count as a reversal.
+
+\begin{table}[htbp]
+\centering
+\small
+\ReversalTable
+\caption{Minimum whole-code deletions needed to reverse the cost ranking.
+A positive difference favors exhaustive search. Fees retain their full
+modeled precision. The final column restricts deletion to title flags.}
+\label{tab:deletion}
+\end{table}
+% Claim UCP-DELETION-001.
+
+At \$10.21 per call the cap costs less on average. An unrestricted deletion
+of \MinRemoval{} suitably chosen codes reverses this decision. Restricting
+deletion to the flagged codes raises the minimum to \MinFlagRemoval{}.
+Removing \emph{all} flagged codes leaves the cap preferred at this fee,
+as the all-pairs boundary in Table~\ref{tab:identity} shows. The flagged
+set includes observations favoring each action. An analyst who reports
+only the full exclusion could therefore miss a reversal within that set.
+
+The calculation holds prices and actions fixed. Repairing one erroneous
+price, changing a seller set within a code, or refitting the agent can
+change the underlying margins. The deletion counts provide no guarantee
+under those interventions.
+
+\paragraph{What can the agent verify before comparing prices?}
+Six December 2026 pilots made \AllPilotCalls{} catalog searches. In the
+five ISBN runs a candidate needed title agreement, an identifier signal
+(which could be a local code equal to the ISBN), availability and a
+positive US dollar variant price. Binding counts candidates whose title
+or option specified the expected format.
+
+\begin{table}[htbp]
+\centering
+\small
+\RetrievalTable
+\caption{Live retrieval checks. The title query had no target edition.
+The last column gives median elapsed time per successful search request.}
+\label{tab:retrieval}
+\end{table}
+% Claim UCP-PILOT-001.
+
+In the last four runs, \LaterCandidates{} of \LaterRows{} variants passed
+the screen. None had explicit fields for both new condition and one
+copy. In run five the only title labeled new failed the identifier check.
+
+Run six followed two hardcover editions with differing titles across
+stores. We searched the two original stores and three more. The reduced
+archive supports recounting candidates and timing requests. It cannot
+establish ownership, reclassify listings or reconstruct prices.
+
+Only the last three collectors inspected barcode arrays and nested
+descriptions. Queries and merchants varied too, precluding a causal
+comparison of collectors. No pilot enters policy estimates.
+
+Search latency excludes discovery, pacing and reasoning. Requests may
+overlap or return several quotes. We observed neither end-to-end waiting
+time nor billing.

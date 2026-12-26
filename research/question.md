@@ -16,9 +16,10 @@ giving up worthwhile price improvements.
 **When should an autonomous shopping agent stop inspecting sellers and buy the best
 offer it has retained?**
 
-The deliverable is a recall-aware Pandora-search rule: given a retained best offer,
-the likely value of unopened sellers, and the cost of another inspection, should the
-agent inspect again or buy now?
+The primary comparison asks whether adaptive stopping improves normalized cost
+against exhaustive search. The exploratory comparison asks whether price history
+adds value beyond a fixed inspection cap chosen on calibration SKUs. A separate
+package calculator estimates the expected gain from the next reveal only.
 
 ## Why This Is Answerable Now
 
@@ -27,19 +28,15 @@ response, making contemporaneous seller decks observable. The Shopify stratum us
 the recovered complete 39-query prefix of a deeper frozen collection; it does not
 silently treat its nine uncollected planned queries as absent. This can remove discovery
 work inside the graph it covers, but the collection does not establish universal
-merchant coverage. A separate UCP direct-merchant panel documents a fragmented,
-partially reachable catalog surface and collection discontinuities; it is not pooled
-with the Shopify replay data.
+merchant coverage. The main policy replay uses UCP direct-merchant decks, grouped by SKU across
+dates. The Shopify replay remains separate and exploratory.
 
 ## Benchmark
 
 An episode is one product deck with seller cards in one currency. A card reveals a
 seller and price. The agent retains the cheapest revealed card, then either buys that
-best offer or pays a declared inspection cost to reveal another card. Product decks,
-not seller-order permutations, are the independent units. Both online policies face
-the same deterministic seller orders and full deck horizon. Search-all reveals every
-card and pays every declared inspection cost; adaptive stopping may buy after any
-reveal. Held-out seller prices remain hidden from both online policies.
+best offer or pays a declared inspection cost to reveal another card. Every policy faces the same seeded orders. All dates of a SKU belong
+to the same split. Unopened prices remain hidden from online policies.
 
 ## Policies Compared
 
@@ -48,19 +45,27 @@ reveal. Held-out seller prices remain hidden from both online policies.
 | Search all | Online control: reveal every available seller and pay every inspection cost |
 | Adaptive stopping | Recall-aware dynamic policy fitted only on calibration decks |
 
-## Primary Outcome
+| Fixed depth | Tune a single cap on calibration products |
+| Threshold | Stop at a calibrated fraction of the first price |
+| First | Stop after the first reveal |
+| Random | Draw a feasible depth uniformly |
+| Oracle | Hindsight minimum over prefixes including fees |
 
-Normalized total acquisition cost: retained best item price plus declared inspection
-cost, compared between adaptive stopping and costed search-all using product-clustered
-paired bootstrap intervals. The inspection-cost grid is sensitivity analysis, not
-observed Shopify billing.
+The last five arms are exploratory UCP controls added after the original analysis.
+
+## Primary outcome
+
+For each replay, divide the retained price plus inspection fees by the full
+deck median. The median is available for scoring only. Average across orders
+and dates within each SKU and give each SKU equal weight. Report paired
+bootstrap intervals across SKUs. Also report unscaled USD outcomes for the
+same fitted policies. Fees model workload assumptions, not checkout spending.
 
 ## Falsifiers
 
 - A comparative advantage is not reportable unless its product-clustered held-out
   interval excludes zero under a preregistered inspection-cost scenario.
-- Seller-order permutations are not independent evidence; the product deck is the
-  resampling unit.
+- Seller-order permutations are not independent evidence; resample by UCP SKU or Shopify title cluster.
 - If inspection cost is zero and recall is free, every feasible card should be opened;
   failure indicates an implementation error.
 - A product identity rule introduced after collection makes the resulting analysis

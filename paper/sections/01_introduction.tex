@@ -1,44 +1,31 @@
 \section{Introduction}
 \label{sec:introduction}
 
-A shopping agent faces a simple operational question after every useful result: buy
-now, or pay to search once more? Another merchant inspection can lower the eventual
-price, but it consumes time, calls, money, and user attention. The paper is about
-whether that next search action is worth its cost.
+An agent has checked two merchants and can still buy the better quote.
+Should it pay to inspect a third? A retailer deciding how to build the agent
+faces a second question. Would a counter that always stops at two perform
+nearly as well as a learned rule that responds to prices?
 
-We answer that question with a mathematical decision rule and two complementary
-datasets. Contemporaneous seller decks from a frozen Shopify Global Catalog collection
-provide competing offers inside an observed product graph, allowing a held-out
-comparison of adaptive stopping and costed search-all. A UCP direct-merchant panel series
-measures the broader catalog surface an agent may choose to search beyond that graph.
-The implementation retains the best observed seller card; this state detail isolates
-the marginal value of another inspection. Together, the sources turn ``keep looking''
-from a heuristic into a measurable economic action. They are analyzed separately
-because they answer different parts of the same decision.
+Those questions have different economic answers. A cap can beat an exhaustive
+policy simply by avoiding fees. The extra value of learning comes from
+identifying \emph{which} searches should continue. At the same time, a catalog
+can manufacture apparent savings by joining a low price for one item to an
+expensive quote for another. A decision rule can look particularly valuable
+on exactly those mistaken comparisons.
 
-\paragraph{Benchmark construction and safeguards.}
-The frozen Shopify collection is transformed into replayable single-currency seller
-decks under the benchmark rules; this construction is not an estimate of all retail
-sellers. The UCP lifecycle-quality procedure records and excludes common-mode
-retrieval discontinuities instead of reclassifying them as offer disappearance.
+We study three decisions a platform must make before delegating search. It
+chooses which offers qualify as substitutes, how it prices a marginal
+inspection, and whether to make later calls contingent on earlier prices.
+For a given set of offers we derive a break-even fee for a fixed cap and
+show how the boundary changes with the objective and execution schedule.
+For one remaining seller we isolate the value of conditioning on history.
 
-\paragraph{Registered policy results.}
-The UCP panel favors adaptive stopping over costed search-all in every registered
-real-dollar scenario; the smaller Shopify replay favors it at the long-horizon cost
-and is inconclusive at the two lower costs.
+We use the original catalog replay as a diagnostic of how these choices
+affect a benchmark. An audit found cross-product collisions and prices taken
+from parent listings. We retain the original comparisons for reproducibility
+and compute how many whole groups an analyst would need to remove to
+reverse the cost ranking. Separately, we test whether
+live catalog calls return enough evidence to identify a particular book
+edition. Neither exercise estimates realized customer savings.
 % Claim UCP-PANDORA-REPLAY-001.
-% Claim PANDORA-ADVANTAGE-001.
-
-\paragraph{Why two sources matter.}
-The sources expose the two levers an agent must price. Shopify shows the value of
-looking among competing sellers already visible for a product. UCP shows that reaching
-outside an observed graph is itself an inspection problem, with collection and
-validation cost. The same mathematics governs both: continue only when the expected
-improvement exceeds the next search cost. This makes the rule useful to an agent that
-searches inside an aggregator, expands beyond it, or does both in sequence.
-
-\paragraph{Scope.}
-Every numerical value is generated from collected data and configured analysis.
-The study asks whether adaptive stopping earns its complexity by avoiding inspections
-that cost more than their expected saving. Section~\ref{sec:limitations} states the
-boundaries of that conclusion.
+% Claim UCP-DEPTH-CONTROL-001.

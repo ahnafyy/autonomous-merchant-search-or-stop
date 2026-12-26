@@ -1,0 +1,128 @@
+\subsection{What does adaptation buy?}
+
+Write $M_t$ for the lowest item price after $t$ inspections, $N$ for the
+feasible horizon and $K=\min(k,N)$ for a cap. We compare prefixes of the
+same order and assume all retained quotes remain available. Let $w=1$ for
+dollars or $w=1/m_d$ for the normalized objective. Expectation first averages
+orders and dates within each group and then gives each group equal weight.
+
+\begin{proposition}[Fixed-cap boundary]
+\label{prop:boundary}
+For a common marginal fee $c$ and $\mathbb E[w(N-K)]>0$, a fixed cap has
+weakly lower expected weighted cost than exhaustion exactly when
+\[
+ c\ \geq\ c_k^\star =
+ \frac{\mathbb E[w(M_K-M_N)]}{\mathbb E[w(N-K)]}.
+\]
+\end{proposition}
+\begin{proof}
+Subtract the cost at $N$ from the cost at $K$. The expected difference is
+$\mathbb E[w(M_K-M_N)]-c\,\mathbb E[w(N-K)]$. Dividing by the positive
+coefficient gives the result. If the denominator vanishes, the two rules
+inspect the same prefix almost surely.
+\end{proof}
+
+The ratio is a saving per avoided reveal, so averaging a separate ratio
+for each product would change the estimand. No independent price draws are
+needed. For a deck of $n$ cards with prices $p_i$ and a uniform random
+order, the mean two-seller price can also be computed exactly by averaging
+$\min(p_i,p_j)$ over the $\binom{n}{2}$ unordered pairs. This gives a check
+on the finite permutation approximation.
+
+\begin{proposition}[One remaining seller]
+\label{prop:adaptation}
+Let $H$ denote the information revealed after the common prefix. For dollar
+loss let $X=\mathbb E[(M_t-P_{t+1})^+\mid H]-c$. The gross value of making
+the last inspection conditional on $H$ relative to the better unconditional
+decision is
+\[
+ \mathbb E[X^+]-(\mathbb E[X])^+
+ =\min\{\mathbb E[X^+],\mathbb E[(-X)^+]\}.
+\]
+It is strictly positive exactly when both positive and negative values of
+$X$ have positive probability.
+\end{proposition}
+\begin{proof}
+With one seller left, the best conditional rule collects expected net benefit
+$X^+$ relative to stopping. Committing before observing $H$ gives
+$\max(0,\mathbb E[X])$. Substitute $X=X^+-(-X)^+$ and consider the two
+signs of its expectation.
+\end{proof}
+
+This comparison assumes access to the true conditional mean. A learned
+rule can lose money through estimation error. A gain from avoiding calls
+alone does not identify the gain from adapting. For weighted loss the sign
+test uses $\mathbb E[w((M_t-P_{t+1})^+-c)\mid H]$, because the full-deck
+median can be unknown and correlated with the next price.
+
+\paragraph{How much estimation error can the agent afford?}
+Suppose that a fitted rule uses estimate $\widehat X(H)$ and continues
+only if that estimate is positive. Let $A$ be the event that its decision
+differs from the one using $X$, with ties resolved by stopping. Its gain
+against the better unconditional decision, after an incremental policy
+cost $v$ per query, is exactly
+\[
+ \min\{\mathbb E[X^+],\mathbb E[(-X)^+]\}
+ -\mathbb E[|X|\mathbf{1}_A]-v .
+\]
+Indeed, a wrong decision gives up $|X|$ in conditional net benefit, and
+all other decisions give up zero. On $A$ the error
+$|\widehat X-X|$ is at least $|X|$. Hence an upper bound on mean absolute
+estimation error plus $v$ below the gross value suffices for a positive
+gain. Classification accuracy alone cannot certify that inequality.
+
+For example, suppose two equally likely histories imply expected price
+improvements of zero and ten cents. At a five-cent fee, committing to
+either action has the same expected cost. The informed rule saves
+2.5 cents per query. If the fitted rule takes the wrong action on a fifth
+of queries, it gives up one cent per query. Only 1.5 cents remains to
+cover its operating cost. This example illustrates the calculation and
+uses no observed prices.
+
+\paragraph{Execution schedule.}
+Let $b$ denote the spend per launched call, $\lambda$ the cost per second
+of incremental waiting and $T_j$ the time on the critical path for $j$ calls.
+Exhaustion has lower expected dollar cost precisely when
+\[
+ \mathbb E[M_K-M_N] >
+ b\,\mathbb E[N-K]+\lambda\,\mathbb E[T_N-T_K].
+\]
+For serial calls with fixed duration $\tau$, this reduces to the fee
+$b+\lambda\tau$. For simultaneous calls of equal duration the waiting
+difference vanishes. Parallel retrieval pays for every launched request,
+including those whose result goes unused. Prices returned in the same
+batch cannot inform the decision to launch that batch.
+
+Figure~\ref{fig:schedule-boundary} expresses this comparison in units of
+the expected price improvement from the extra calls. Parallel scheduling
+can move a workload downward by reducing time on the critical path. It
+leaves the per-call charge unchanged for a fixed number of launches.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(334,203)(0,0)
+  \put(48,38){\vector(1,0){251}}
+  \put(48,38){\vector(0,1){151}}
+  \put(48,138){\line(1,-1){100}}
+  \put(148,35){\line(0,1){6}}
+  \put(45,138){\line(1,0){6}}
+  \put(41,28){\makebox(0,0){\small $0$}}
+  \put(148,28){\makebox(0,0){\small $1$}}
+  \put(38,138){\makebox(0,0){\small $1$}}
+  \put(38,190){\makebox(0,0){$y$}}
+  \put(312,38){\makebox(0,0){$x$}}
+  \put(80,69){\makebox(0,0){\small Search all}}
+  \put(155,88){\makebox(0,0)[l]{\small Stop at the cap}}
+  \put(100,138){\makebox(0,0)[l]{\small Equal expected cost on $x+y=1$}}
+  \put(173,8){\makebox(0,0){\small Extra call charges divided by expected price improvement}}
+  \put(14,109){\rotatebox{90}{\makebox(0,0){\small Relative waiting cost}}}
+\end{picture}
+\caption{Fixed-cap cost boundary for a positive expected price improvement
+$G=\mathbb E[M_K-M_N]$. The horizontal coordinate is
+$x=b\,\mathbb E[N-K]/G$ and the vertical coordinate is
+$y=\lambda\,\mathbb E[T_N-T_K]/G$. In the region $x+y<1$, the expected
+price improvement exceeds the cost of the additional calls. The drawing
+shows the analytical rule and takes no inputs from the historical replay.}
+\label{fig:schedule-boundary}
+\end{figure}

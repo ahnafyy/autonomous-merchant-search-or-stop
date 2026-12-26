@@ -1,0 +1,60 @@
+---
+import data from "../generated/site-data.json";
+const replay = data.results.ucp_direct_panels.pandora_replay;
+const scenarios = replay.cost_results.map((row) => {
+  const control = replay.controls.find((item) => item.scenario === row.cost_scenario);
+  if (!control) throw new Error("Missing fixed-depth comparison");
+  return { id: row.cost_scenario, fee: row.inspection_cost_usd, depth: control.fixed_k };
+});
+---
+<div class="experiment recalled-workbench" data-policy-replay>
+  <h3>Try the paper’s stopping rule</h3>
+  <p>Imagine five sellers. You checked two and both quoted $100. Would a lower second quote or a higher inspection fee change the next decision?</p>
+  <form class="recalled-workbench__controls">
+    <fieldset>
+      <legend>Inspection workload</legend>
+      <label>Modeled fee
+        <select name="scenario">
+          {scenarios.map((s) => <option value={s.id} data-depth={s.depth}>
+            {s.id.replaceAll("_", " ")} (${s.fee.toFixed(2)})
+          </option>)}
+        </select>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Observed prices</legend>
+      <label>Second offer in USD<input type="number" min="0.01" max="1000000" step="0.01" value="100" name="quote" required /></label>
+    </fieldset>
+  </form>
+  <p class="experiment__readout" data-comparison aria-live="polite"></p>
+  <p class="workbench__boundary">This example assumes permission and budget for the next inspection. Both policies retain the cheaper quote. Changing the fee selects a different policy fitted on the calibration SKUs.</p>
+</div>
+<style>
+  select { width: 100%; min-width: 0; max-width: 100%; font: inherit; color: inherit; background: transparent; }
+</style>
+<script>
+  import { fixedDepthAction, ucpReplayAction } from "agentic-shopping-search-or-stop";
+  const root = document.querySelector<HTMLElement>("[data-policy-replay]");
+  if (root) {
+    const quote = root.querySelector<HTMLInputElement>("[name=quote]")!;
+    const select = root.querySelector<HTMLSelectElement>("[name=scenario]")!;
+    const output = root.querySelector<HTMLElement>("[data-comparison]")!;
+    const refresh = () => {
+      if (!quote.validity.valid) {
+        output.textContent = "Enter a positive offer in dollars and cents.";
+        return;
+      }
+      const depth = Number(select.selectedOptions[0]!.dataset.depth);
+      const bestMinor = Math.min(10000, Math.round(quote.valueAsNumber * 100));
+      const adaptive = ucpReplayAction({
+        inspected: 2, sellers: 5, firstMinor: 10000, bestMinor,
+        scenario: select.value, canInspect: true,
+      });
+      const fixed = fixedDepthAction({ inspected: 2, depth, canInspect: true });
+      output.textContent = `Learned policy: ${adaptive}. Fixed cap (${depth} sellers): ${fixed}.`;
+    };
+    root.addEventListener("input", refresh);
+    root.querySelector("form")?.addEventListener("submit", (ev) => ev.preventDefault());
+    refresh();
+  }
+</script>

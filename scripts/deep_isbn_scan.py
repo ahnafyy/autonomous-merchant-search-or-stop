@@ -1,28 +1,9 @@
 #!/usr/bin/env python3
-"""Deep catalog scan: paginate several pages per domain, not just the default
-top-10, to build a real-scale corpus of cross-merchant same-SKU matches instead
-of a handful found by luck.
+"""Paginated read-only discovery. Keep variant offers and quarantine local codes.
 
-Targets: the domains already confirmed to expose GTIN-shaped SKUs, plus any
-books_media-keyword-tagged domains not yet confirmed (a second chance -- their
-default top-10 sample may simply not have surfaced a book), plus every endpoint
-in the declared-capability inventory.
-
-For each domain, fetches up to --max-pages pages of --page-size products via
-search_catalog(query="", pagination={limit, cursor}), stopping early if the
-server reports no next page. Every variant SKU is kept (not just GTIN-shaped
-ones, so we can inspect what a "no ISBN" bookstore looks like too). Matches are
-computed by exact SKU value across domains with different base (registrable)
-domains, with a specific ISBN-prefix (978/979) flag since that is the identifier
-convention that actually produced real matches so far.
-
-Output paths are derived from --date so repeated runs produce comparable
-snapshots rather than overwriting earlier evidence. Per-domain reachability is
-recorded so a later snapshot can distinguish "merchant unreachable" from "SKU no
-longer offered".
-
-This performs real network requests against live merchant infrastructure. Only
-run this against domains explicitly approved for live calls.
+New shared keys require explicit barcode evidence. Candidate groups remain
+exploratory until identity and ownership are reviewed. The fixed historical
+snapshots retain their original schema.
 """
 from __future__ import annotations
 
@@ -34,11 +15,16 @@ import threading
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages/python/src"))
+
+from autonomous_shopping_optimizer.variant_evidence import (  # noqa: E402
+    variant_rows,
+)
 from probe_gtin_support import (  # noqa: E402
-    GTIN_PATTERN,
     MerchantRefused,
     discover_mcp_endpoint,
     search_catalog_page,
@@ -88,7 +74,7 @@ def target_domains(
     if include_inventory and INVENTORY_PATH.is_file():
         inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
         for entry in inventory.get("endpoints", []):
-            domain = entry.get("domain")
+            domain = entry.get("merchant_id")
             if domain:
                 targets.setdefault(domain, entry.get("endpoint"))
     if include_candidates and CANDIDATES_PATH.is_file():
@@ -143,24 +129,7 @@ def deep_scan_domain(
             cursor=cursor,
             timeout_seconds=request_timeout_seconds,
         )
-        for product in products:
-            price = product.get("price_range", {}).get("min", {})
-            for variant in product.get("variants", []):
-                sku = variant.get("sku")
-                if not sku:
-                    continue
-                rows.append(
-                    {
-                        "domain": domain,
-                        "sku": sku,
-                        "is_isbn_shaped": bool(ISBN_PATTERN.fullmatch(sku)),
-                        "is_gtin_shaped": bool(GTIN_PATTERN.fullmatch(sku)),
-                        "title": product.get("title"),
-                        "url": product.get("url"),
-                        "price_amount": price.get("amount"),
-                        "price_currency": price.get("currency"),
-                    }
-                )
+        rows.extend(variant_rows(domain, products, datetime.now(UTC).isoformat()))
         if not has_next or not cursor:
             return rows, "ok"
     # Cap reached while more pages remained: a SKU missing from this snapshot may
@@ -201,7 +170,8 @@ def summarize(
     isbn_rows = [r for r in rows if r["is_isbn_shaped"]]
 
     return {
-        "schema_version": 2,
+        "schema_version": 3,
+        "match_status": "discovery_only",
         "scan_date": scan_date,
         "max_pages": max_pages,
         "page_size": page_size,
@@ -254,6 +224,8 @@ def main(argv: list[str] | None = None) -> int:
     rows_path = DATA_DIR / f"{args.output_prefix}-rows-{args.date}.jsonl"
     matches_path = DATA_DIR / f"{args.output_prefix}-matches-{args.date}.json"
 
+    if rows_path.exists() or matches_path.exists() or rows_path.with_suffix(".jsonl.gz").exists():
+        parser.error("refusing to replace a dated scan")
     targets = target_domains(include_candidates=args.include_candidates)
     if args.limit_domains is not None:
         targets = dict(sorted(targets.items())[: args.limit_domains])

@@ -1,27 +1,30 @@
 \section{Implications for Shopping Agents}
 \label{sec:implications}
 
-The practical rule is simple: search again only when its expected saving exceeds its
-cost. An agent should estimate that value from the price spread it sees, the sellers
-still reachable, and the resources another inspection consumes. If it can return to
-an earlier offer at the observed price, retain the best card in state; if it must
-revalidate or faces expiry risk, price that transition as part of the next search.
+\paragraph{Decide when to spend on information.}
+A platform can start with the best fixed depth selected on earlier queries.
+It should log the first quotes, the state used to continue, the elapsed time
+on the critical path, and the price and availability of the retained offer.
+A separate audit sample that completes the search is necessary to learn about
+prices that the deployed rule would have skipped.
 
-An aggregator lowers search cost inside its observed product--seller graph. That is
-precisely where a decision rule can recognize that another reveal is cheap enough to
-earn its keep. A direct merchant lookup, a different aggregator, or a revalidation
-call is a higher-cost expansion step. Agents should use the same calculation to
-decide whether to take it, rather than applying one fixed search depth everywhere.
+Suppose the next call costs two cents and adds three seconds of user waiting
+valued at \$36 per hour. The expected price improvement must exceed five
+cents. If the same request finishes behind another task and adds no delay,
+the threshold falls to two cents. These values illustrate how scheduling
+affects the decision. They are not billing observations.
 
-Our held-out result adds an operational guardrail: adaptive search can beat search-all
-when inspection cost is material because it stops before low-value remaining reveals.
-Retain a best offer, keep calibration separate from evaluation, and include inspection
-cost in total acquisition cost. At near-zero cost, search-all is not reliably worse;
-at exactly zero cost it is reliably better. As the cost rises, adaptation earns its
-complexity by stopping selectively.
+\paragraph{Budget for adaptation.}
+If a learned rule saves an estimated $g$ dollars per query over a calibrated
+cap, and deploying it adds $F$ dollars of fixed cost and $v$ dollars per
+query, then $Q$ queries justify the system on expected cost grounds only
+when $Q(g-v)>F$. Forecast uncertainty, fallback behavior and changes in
+seller coverage all matter near that boundary. Our historical intervals
+give no basis for assuming a positive $g$ in a new deployment.
 
-For agent hosts, the release also provides the \texttt{agent-shopping-search-or-stop}
- procedure through Skills.sh. The procedure directs an agent to invoke the versioned
- decision runtime with same-product calibration and declared permits; it does not
- dispatch merchant calls, validate checkout terms, or authorize a purchase. This is an
- implementation aid, not additional evidence for the replayed empirical comparison.
+\paragraph{Protect the purchase decision.}
+A price comparison should start with a verifiable variant, unit quantity,
+condition and seller identity. A locally assigned code can help retrieve
+a candidate. The agent should defer a recommendation when product identity
+or the ability to obtain the quoted price remains unresolved. Revalidating
+the winning quote would introduce another decision cost.

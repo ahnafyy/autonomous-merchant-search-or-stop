@@ -14,6 +14,8 @@ def stage_generated_files(root: Path) -> Path:
     artifacts = root / "artifacts"
     generated = root / "paper" / "generated"
     required = {
+        artifacts / "tables" / "diagnostics.tex": generated / "diagnostics.tex",
+        artifacts / "tables" / "controls.tex": generated / "controls.tex",
         artifacts / "tables" / "project_metadata.tex": generated / "project_metadata.tex",
         artifacts / "tables" / "result_macros.tex": generated / "result_macros.tex",
         artifacts / "tables" / "claim_status.tex": generated / "claim_status.tex",

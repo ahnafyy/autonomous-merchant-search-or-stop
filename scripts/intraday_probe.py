@@ -23,7 +23,8 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from deep_isbn_scan import DATA_DIR, deep_scan_domain, load_denylist  # noqa: E402
+from autonomous_shopping_optimizer.variant_evidence import unique_rows  # noqa: E402
+from deep_isbn_scan import DATA_DIR, deep_scan_domain, load_denylist, record_refusal  # noqa: E402
 from probe_gtin_support import MerchantRefused  # noqa: E402
 
 DEFAULT_OFFSETS = (0, 1, 5, 15, 30, 60)
@@ -35,6 +36,8 @@ def select_sample(panel: Path, *, merchants: int, min_overlap: int) -> dict[str,
     with gzip.open(panel, "rt", encoding="utf-8") as handle:
         for line in handle:
             row = json.loads(line)
+            if row.get("schema_version") != 2 or not row["sku"].startswith("gtin:"):
+                raise ValueError("legacy panel needs rediscovery before re-probing")
             by_sku[row["sku"]].add(row["domain"])
 
     ranked = sorted(
@@ -97,6 +100,8 @@ def main(argv: list[str] | None = None) -> int:
             while time.monotonic() < target:
                 time.sleep(min(15.0, target - time.monotonic()))
             for domain in sorted(sample):
+                if domain in denied:
+                    continue
                 try:
                     rows, status = deep_scan_domain(
                         domain,
@@ -106,6 +111,8 @@ def main(argv: list[str] | None = None) -> int:
                         delay_seconds=args.delay_seconds,
                     )
                 except MerchantRefused as refusal:
+                    denied.add(domain)
+                    record_refusal(domain, str(refusal.status))
                     print(f"  {domain}: refused {refusal.status}", file=sys.stderr)
                     continue
                 except Exception as exc:  # noqa: BLE001 - keep the window on schedule
@@ -113,12 +120,17 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 if status not in ("ok", "truncated"):
                     continue
-                seen = {row["sku"]: row for row in rows}
+                seen = unique_rows(rows)
+                ambiguous = {r["sku"] for r in rows} - seen.keys()
                 for sku in sorted(sample[domain]):
+                    if sku in ambiguous:
+                        continue
                     row = seen.get(sku)
                     handle.write(
                         json.dumps(
                             {
+                                **(row or {}),
+                                "schema_version": 2,
                                 "offset_minutes": offset,
                                 "domain": domain,
                                 "sku": sku,

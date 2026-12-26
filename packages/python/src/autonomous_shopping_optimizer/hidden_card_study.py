@@ -325,6 +325,7 @@ def run_hidden_card_study(
     config_value: Mapping[str, object],
     *,
     splitter: callable = split_decks,
+    include_controls: bool = False,
 ) -> dict[str, object]:
     config = load_analysis_config(config_value)
     seed = int(config["random_seed"])
@@ -337,6 +338,7 @@ def run_hidden_card_study(
         calibration_fraction=float(config["calibration_fraction"]),
     )
     cost_results: list[dict[str, object]] = []
+    controls = []
     for scenario in config["cost_scenarios"]:
         cost_minor, components = scenario_cost_minor(scenario)
         adaptive = fit_empirical_policy(
@@ -361,6 +363,21 @@ def run_hidden_card_study(
             seed=seed + len(cost_results),
             replicates=int(config["bootstrap_replicates"]),
         )
+        if include_controls:
+            from autonomous_shopping_optimizer.controls import compare
+
+            control = compare(
+                calibration, held_out, config, cost_minor, adaptive, seed + len(cost_results)
+            )
+            check = control["arms"]["search_all"]
+            for actual, field in zip(
+                [check["delta"], *check["ci"]],
+                ["mean_difference", "ci_lower", "ci_upper"],
+                strict=True,
+            ):
+                if abs(actual - comparison[field]) > 1e-9:
+                    raise ValueError("control replay disagrees with original paired analysis")
+            controls.append({"scenario": scenario["id"], **control})
         cost_results.append(
             {
                 "cost_scenario": scenario["id"],
@@ -388,6 +405,7 @@ def run_hidden_card_study(
         "permutations_per_product": permutations,
         "permutations_are_independent": False,
         "cost_results": cost_results,
+        **({"controls": controls} if include_controls else {}),
     }
 
 

@@ -16,6 +16,8 @@ from paperkit.config import ProjectConfig, load_yaml
 from paperkit.publication import (
     render_bibliography,
     render_claim_table,
+    render_controls,
+    render_diagnostics,
     render_pandora_study_table,
     render_project_metadata,
     render_source_table,
@@ -266,6 +268,10 @@ def build(root: Path, output_dir: Path | None = None) -> Path:
     closed_form = _load_module(root, config.analysis_import_name, "closed_form")
     pandora = _load_module(root, config.analysis_import_name, "pandora")
     results = analysis.run_analysis(seed=config.random_seed)
+    diagnostic = _load_module(root, config.analysis_import_name, "identity_audit")
+    scenarios = results["ucp_direct_panels"]["pandora_replay"]["cost_results"]
+    fees = [row["inspection_cost_usd"] for row in scenarios]
+    results = {**results, "identity_audit": diagnostic.audit(root, fees)}
     evaluations = evaluate_claims(results, claims)
 
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -322,6 +328,12 @@ def build(root: Path, output_dir: Path | None = None) -> Path:
         )
         (staging / "tables" / "ucp_cost_sensitivity.tex").write_text(
             render_ucp_cost_sensitivity_table(results), encoding="utf-8"
+        )
+        (staging / "tables" / "diagnostics.tex").write_text(
+            render_diagnostics(results), encoding="utf-8"
+        )
+        (staging / "tables" / "controls.tex").write_text(
+            render_controls(results), encoding="utf-8"
         )
         (staging / "tables" / "source_context.tex").write_text(
             render_source_table(results), encoding="utf-8"

@@ -3,13 +3,55 @@
 **Make "one more seller?" a deterministic, auditable decision.**
 
 `agentic-shopping-search-or-stop` helps shopping agents decide whether another
-merchant inspection is worth its time, tokens, API calls, and money. It returns
+merchant inspection is worth its time, tokens, API calls, and money. The one-step calculator returns
 `SEARCH` only when the next inspection fits the remaining budget and its expected
 saving exceeds its declared cost. Otherwise, it returns `STOP` with a complete
 decision breakdown.
 
 The runtimes are local decision utilities. They make no network calls, hold no
 credentials, and never authorize a purchase.
+
+Both packages expose the paper's **fitted UCP policy**, a **fixed-depth cap**
+and a **one-step calculator**. The fitted policy uses the observed price history
+and remaining sellers. The calculator estimates the saving from one more
+inspection using your price samples. All three return a search decision.
+A stop decision leaves purchase approval with the host.
+
+<!-- ucp-results:start -->
+## What the replay found
+
+**Exploratory historical results.** Some merchant codes join unrelated products.
+A parent listing minimum could also stand in for an individual variant price.
+These comparisons cannot establish realized savings on an identical purchase.
+
+On 1,381 held-out UCP SKUs, the learned policy beat
+exhaustive search on normalized cost across all three modeled workloads.
+Calibration chose a two-seller cap each time. Every paired 95% interval
+for the normalized difference against that cap included zero.
+
+| Fee per inspection | Adaptive | Fixed cap | Search all |
+| ---: | ---: | ---: | ---: |
+| $2.52 | $406.94 | $409.04 | $401.55 |
+| $10.21 | $424.78 | $424.42 | $426.81 |
+| $25.55 | $460.61 | $455.11 | $477.24 |
+
+The table shows mean modeled dollars per SKU, including inspection fees.
+Normalized cost divides each total by its deck median before averaging.
+At the lowest fee, exhaustive search costs less in dollars. The fixed-cap
+comparison is exploratory. The intervals leave the advantage of adapting
+to observed prices unresolved.
+
+At the modeled $10.21 fee, the fixed cap costs less than exhaustion.
+The all-pairs ranking can flip by dropping 170
+whole codes, or 208 when only flagged codes
+are eligible for removal. Removing every flagged code preserves the ranking.
+
+Six development runs made 77 live catalog searches. Among 52 variants
+in the last four runs, none had both recognized new condition and single-pack
+evidence. All live runs are excluded from policy scoring.
+
+[Methods and paired intervals](https://ahnafyy.github.io/autonomous-merchant-search-or-stop/paper/#results)
+<!-- ucp-results:end -->
 
 ## Install
 
@@ -52,7 +94,7 @@ The Skill gives compatible agents a safe procedure for calling either runtime.
 - **Host control:** merchant access, credentials, validation, and purchase approval
 	remain outside the model and outside this package.
 
-## Decision rule
+## One-step decision rule
 
 ```text
 SEARCH iff the next inspection fits the remaining budget
@@ -66,11 +108,19 @@ usage.
 
 ## Public integrations
 
-- Python: `RecalledSearchHook`, `pandora_decision`,
+- Python: `RecalledSearchHook`, `pandora_decision`, `ucp_replay_action`, `fixed_depth_action`,
 	`recalled_search_tool_schema`, and `run_recalled_search_tool`
-- JavaScript: `createRecalledSearchHook`, `decideRecalledSearch`,
+- JavaScript: `createRecalledSearchHook`, `decideRecalledSearch`, `ucpReplayAction`, `fixedDepthAction`,
 	`recalledSearchToolSchema`, and `runRecalledSearchTool`
 - Agent Skill: `agent-shopping-search-or-stop`
+
+## Reproduce the results
+
+Run `make build` after installation, then `python scripts/export_ucp_policy.py`
+and `python scripts/sync_readmes.py` to refresh both package models and the four README
+tables. Run `python scripts/check_replay_packages.py` to verify both implementations
+against every held-out path. Run `make paper` and `make site` to rebuild the manuscript
+and site from the same artifacts. See the [study design](research/question.md).
 
 ## Development
 
@@ -84,9 +134,9 @@ npm run pack:check --prefix packages/javascript
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full validation workflow.
 
-## Evidence
+## Additional evidence
 
-The useful result is narrow: **inspection cost changes which policy wins**.
+The following comparisons use total cost divided by the deck median price.
 
 - In the held-out UCP replay, adaptive stopping beats costed search-all across all
 	three declared real-dollar scenarios over 1,381 SKU clusters

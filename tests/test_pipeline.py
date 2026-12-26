@@ -61,6 +61,10 @@ def test_build_is_deterministic_and_claims_pass(tmp_path: Path) -> None:
     ] == [False, False, False, True, True]
     claim_statuses = {claim["id"]: claim["status"] for claim in site_data["claims"]}
     assert claim_statuses == {
+        "UCP-IDENTITY-AUDIT-001": "numerical",
+        "UCP-DELETION-001": "numerical",
+        "UCP-PILOT-001": "numerical",
+        "UCP-DEPTH-CONTROL-001": "numerical",
         "PANDORA-ADVANTAGE-001": "numerical",
         "UCP-MARKET-RATE-SENSITIVITY-001": "numerical",
         "UCP-PANDORA-REPLAY-001": "numerical",
@@ -79,7 +83,9 @@ def test_build_is_deterministic_and_claims_pass(tmp_path: Path) -> None:
     claim_table = (first / "tables" / "claim_status.tex").read_text(encoding="utf-8")
     assert "PANDORA-ADVANTAGE-001" in claim_table
     source_table = (first / "tables" / "source_context.tex").read_text(encoding="utf-8")
-    assert "not pooled with Shopify decks" in source_table
+    assert "SKU-clustered policy replay" in source_table
+    assert len(ucp_replay["controls"]) == len(ucp_replay["cost_results"])
+    assert (first / "tables" / "controls.tex").is_file()
     study_table = (first / "tables" / "pandora_study.tex").read_text(encoding="utf-8")
     assert "search all" in study_table
     ucp_study_table = (first / "tables" / "ucp_pandora_study.tex").read_text(

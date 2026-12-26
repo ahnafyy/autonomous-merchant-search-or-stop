@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from autonomous_shopping_optimizer.replay import SellerCard, SellerDeck
+from autonomous_shopping_optimizer.variant_evidence import match_offers
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,8 @@ def build_ucp_panel_decks(
     if min_sellers < 2:
         raise ValueError("min_sellers must be at least two")
     rows = _load_rows(path)
+    if any("schema_version" in r or "variant_id" in r for r in rows):
+        raise ValueError("use build_reviewed_decks for fresh data, never pool with legacy SKUs")
     by_sku: dict[str, dict[str, int]] = defaultdict(dict)
     exclusions: Counter[str] = Counter()
     for row in rows:
@@ -101,3 +104,30 @@ def _load_rows(path: Path) -> list[dict[str, object]]:
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", encoding="utf-8") as handle:
         return [json.loads(line) for line in handle]
+
+def build_reviewed_decks(
+    rows: list[dict], *, observation_date: str, reviews: dict, companies: dict
+) -> UcpDeckBuildResult:
+    """Explicitly separate reviewed offers from the frozen SKU-only replication."""
+    if not observation_date or any(
+        r.get("schema_version") != 2 or (r.get("present", True) is True
+        and not str(r.get("observed_at", "")).startswith(observation_date + "T"))
+        for r in rows
+    ):
+        raise ValueError("expected one dated variant batch")
+    groups, exclusions = match_offers(
+        [r for r in rows if r.get("present", True) is True],
+        companies=companies, reviews=reviews, require_review=True,
+    )
+    exclusions["not_present"] += sum(r.get("present", True) is not True for r in rows)
+    decks = tuple(
+        SellerDeck(
+            deck_id=f"{key}@{observation_date}::reviewed-v2", product_id=key,
+            title=None, option_key=key,
+            cards=tuple(SellerCard(
+                seller_id=r["domain"], company_id=r["company_id"],
+                variant_id=r["variant_id"], price_minor=r["price_amount"], currency="USD"
+            ) for r in group),
+        ) for key, group in groups.items()
+    )
+    return UcpDeckBuildResult(decks, len(rows), dict(exclusions))

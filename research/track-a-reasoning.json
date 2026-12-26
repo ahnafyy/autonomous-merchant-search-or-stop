@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "stage": "Exploratory study and formal model. The plan for a new evaluation remains open.",
+  "unit_of_analysis": "A shopping agent facing a sequence of costly requests, with free recall within the query.",
+  "decision": "Should a platform pay for a rule that reacts to observed prices after it has optimized a fixed search cap?",
+  "mechanism": [
+    {
+      "premise": "The operator chooses the allowed merchant set, objective, search schedule and budget before seeing future prices.",
+      "implication": "A fixed cap can avoid fees without using any information in the observed prices."
+    },
+    {
+      "premise": "One seller is left and the net conditional value of inspecting it varies across histories.",
+      "implication": "The gain over the better unconditional choice is the smaller of the expected positive and negative parts of that net value. Positive gain requires both signs."
+    },
+    {
+      "premise": "Future responses have already been requested in parallel.",
+      "implication": "The agent can avoid only uncommitted charges and incremental waiting. A reply cannot retroactively change which calls were launched."
+    }
+  ],
+  "intellectual_context": [
+    {
+      "source": "weitzman1979optimal",
+      "relation": "restricts",
+      "scope": "Retains costly inspection and recall. Merchant order is imposed and the distribution is learned, so no optimal ordering claim follows."
+    },
+    {
+      "source": "montgomery2004shopbot",
+      "relation": "narrows",
+      "scope": "Holds retrieval order fixed to isolate the benefit of conditioning depth on observations."
+    },
+    {
+      "source": "delossantos2012testing",
+      "relation": "reframes",
+      "scope": "Fixed-size and sequential search are alternative engineering choices. Random orders do not reveal human preferences."
+    },
+    {
+      "source": "umesh1989time",
+      "relation": "extends",
+      "scope": "A delegated request can take time without delaying the user. Separate service charges from incremental waiting."
+    },
+    {
+      "source": "grover2006dark",
+      "relation": "qualifies",
+      "scope": "Dispersion across merchants can include unrelated goods after an erroneous catalog join."
+    },
+    {
+      "source": "giordano2026robustness",
+      "relation": "specializes",
+      "scope": "Compare fixed actions using additive margins to obtain an exact whole-group deletion count. The calculation does not apply to refitting a policy."
+    }
+  ],
+  "design_history": [
+    {
+      "trigger": "Exact catalog product and option matching produced zero decks.",
+      "choice": "Report the revised normalized-title Shopify sample separately.",
+      "consequence": "The revised eligibility rule is exploratory."
+    },
+    {
+      "trigger": "Search-all confounds avoiding charges with using observed prices.",
+      "choice": "Compare against depth tuned only on calibration.",
+      "consequence": "A gain over exhaustion alone cannot justify a learned policy."
+    },
+    {
+      "trigger": "Local merchant codes collide and the historical collector propagated a parent minimum.",
+      "choice": "Keep the old bytes for a diagnostic, count title warnings, and require attributable variant prices in new collection.",
+      "consequence": "Removing suspect groups changes composition. Neither screen estimates a corrected market effect."
+    },
+    {
+      "trigger": "Title search supplied no explicit barcode recognized by the parser.",
+      "choice": "Use publisher-anchored queries. Separate identity evidence from quotes in a later development pilot.",
+      "consequence": "The ability to retrieve a candidate cannot establish comparability or independent ownership."
+    }
+  ],
+  "extensions": [
+    {
+      "change": "Change the monetary value of waiting or concurrency.",
+      "hold_fixed": "Product, eligible sellers, ordering seed and assessment objective.",
+      "failure_condition": "Variable service times or correlated delays require a measured critical path."
+    },
+    {
+      "change": "Test a scale-aware rule on new products observed later.",
+      "hold_fixed": "Both calibration objectives, product identity thresholds and primary contrast fixed before evaluation.",
+      "failure_condition": "Decline transfer claims if seller overlap, selection or calibration instability dominates the contrast."
+    },
+    {
+      "change": "Allow price expiration, stock loss or seller reordering.",
+      "hold_fixed": "Log all attempts, including failures and revalidation charges.",
+      "failure_condition": "The fixed-prefix identities alone no longer identify policy cost."
+    }
+  ]
+}

@@ -1,16 +1,14 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-The central question is whether one more merchant inspection earns its cost. We
-provide a replayable costly-search implementation that answers it with mathematics
-rather than an always-search shopping heuristic. Shopify seller decks quantify the value of
-another reveal inside an observed graph; UCP direct-merchant panels characterize the
-wider search surface that an agent can choose to enter.
-
-The registered held-out result is that adaptive stopping reliably beats costed
-search-all on the UCP panel at every declared real-dollar scenario and on Shopify at
-the long-horizon cost. At zero cost search-all is reliably better; at the two small
-positive-cost sensitivity levels, the policies are not reliably separated.
-That is actionable: a shopping agent should keep searching only while the prospective
-saving repays the next inspection, rather than assuming that every seller must be
-opened.
+A fixed cap can save fees even if adapting to prices adds little. With a
+single inspection remaining, adaptation is useful when the expected gain
+from continuing falls on different sides of the marginal cost across
+histories. The historical comparison is sensitive to which records are
+treated as substitutes. At the middle fee, dropping every flagged code
+preserves the ranking even though dropping a subset can reverse it.
+In live catalogs the agent could retrieve plausible editions while still
+lacking the evidence needed to compare condition and quantity. A deployment estimate requires
+independent verification of offers, a specified cost objective and a
+prospective comparison on fresh products. The current results establish
+neither an optimal universal depth nor a general dollar threshold.

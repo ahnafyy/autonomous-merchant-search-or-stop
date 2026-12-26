@@ -9,10 +9,11 @@ const siteRoot = basePath.endsWith("/") ? basePath : `${basePath}/`;
 const paperHref = `${siteRoot}paper/`;
 const shopify = results.shopify_global_catalog;
 const shopifyCollection = shopify.report.collection;
-const ucpPanel = results.ucp_direct_panels;
+
 const ucpReplay = results.ucp_direct_panels.pandora_replay;
 const totalUcpClusterCount = ucpReplay.calibration_product_count + ucpReplay.held_out_product_count;
-const primaryClaim = claims.find((claim) => claim.id === "UCP-PANDORA-REPLAY-001");
+const depthClaim = claims.find((claim) => claim.id === "UCP-DEPTH-CONTROL-001");
+if (!depthClaim?.passed) throw new Error("Fixed-depth evidence is missing or unverified.");
 const sensitivityClaim = claims.find((claim) => claim.id === "UCP-MARKET-RATE-SENSITIVITY-001");
 const shopifyClaim = claims.find((claim) => claim.id === "PANDORA-ADVANTAGE-001");
 ---
@@ -46,7 +47,7 @@ const shopifyClaim = claims.find((claim) => claim.id === "PANDORA-ADVANTAGE-001"
         </div>
         <h1 id="research-title">{project.title}</h1>
         <p class="subtitle">{project.subtitle}</p>
-        <p class="product-summary">This paper evaluates when selective stopping beats search-all under declared inspection costs. Its companion open-source Python and JavaScript package provides a deterministic, auditable <code>SEARCH</code> or <code>STOP</code> decision for shopping agents.</p>
+        <p class="product-summary">Does an agent need to react to prices, or can it simply check two sellers? We tested both on {ucpReplay.held_out_product_count.toLocaleString("en-US")} held-out SKUs. Some SKU codes join unrelated products. This historical replay cannot establish savings on an identical purchase.</p>
         <div class="product-actions">
           <a class="action-link action-link--primary" href={paperHref}>Read the paper</a>
           <a class="action-link" href="#package">Explore the package</a>
@@ -60,8 +61,9 @@ const shopifyClaim = claims.find((claim) => claim.id === "PANDORA-ADVANTAGE-001"
     <section class="section" id="package" aria-labelledby="install-title">
       <div class="section__heading">
         <p class="section-number">1</p>
-        <div><span class="eyebrow">Research package</span><h2 id="install-title">Run the decision rule in your stack</h2></div>
+        <div><span class="eyebrow">Research package</span><h2 id="install-title">Run the paper’s policy in your stack</h2></div>
       </div>
+      <p class="section-intro">The source packages provide the paper’s fitted UCP policy, a fixed cap and the one-step calculator shown above. <a href={`${paperHref}#model`}>Try the fitted policy against the cap.</a></p>
       <div class="integration-grid">
         <article class="integration">
           <span class="integration__label">Python</span>
@@ -87,26 +89,26 @@ const shopifyClaim = claims.find((claim) => claim.id === "PANDORA-ADVANTAGE-001"
     <section class="section" id="evidence" aria-labelledby="evidence-title">
       <div class="section__heading">
         <p class="section-number">2</p>
-        <div><span class="eyebrow">Evidence</span><h2 id="evidence-title">The useful claim is cost sensitivity</h2></div>
+        <div><span class="eyebrow">Evidence</span><h2 id="evidence-title">What changes when we cap search?</h2></div>
       </div>
-      <p class="section-intro">The runtime does not claim that adaptive stopping always wins. Its value appears when inspections have material cost; at zero cost, opening every feasible seller is the correct baseline.</p>
+      <p class="section-intro">The adaptive rule beat exhaustive search on cost relative to each product’s median price under all three modeled workloads. In dollars, exhaustive search was cheaper on average at the lowest fee. The original data can assign a parent minimum to a variant. Both the objective and the product match matter.</p>
       <div class="evidence-grid">
         <article class="evidence-panel evidence-panel--primary">
           <span class="evidence-panel__label">UCP panel study</span>
           <h3>{totalUcpClusterCount.toLocaleString()} SKU clusters</h3>
-          <p>{primaryClaim?.detail}</p>
-          <small>{ucpReplay.calibration_product_count.toLocaleString()} calibration, {ucpReplay.held_out_product_count.toLocaleString()} held out across 10 registered quality dates. {ucpPanel.cost_overlay.total_merchant_probe_calls.toLocaleString()} merchant probes across {ucpPanel.included_lifecycle_dates.length} included lifecycle dates.</small>
+          <p>{depthClaim.statement}</p>
+          <small>{ucpReplay.calibration_product_count.toLocaleString()} calibration, {ucpReplay.held_out_product_count.toLocaleString()} held out across {ucpReplay.observation_dates.length} replay dates. The fixed-depth comparison is exploratory.</small>
         </article>
         <article class="evidence-panel">
           <span class="evidence-panel__label">Boundary result</span>
           <h3>Cost changes the answer</h3>
           <p>{sensitivityClaim?.detail}</p>
-          <small>Zero cost favors search-all; very low positive costs remain inconclusive.</small>
+          <small>Cost here includes the retained price and all inspection fees, divided by the deck median.</small>
         </article>
         <article class="evidence-panel evidence-panel--caution">
           <span class="evidence-panel__label">Exploratory replication</span>
           <h3>{shopify.product_deck_count} Shopify decks · {shopify.seller_card_count} seller cards</h3>
-          <p>{shopifyClaim?.detail}</p>
+          <p>{shopifyClaim?.statement}</p>
           <small>{shopifyCollection.eligible_offer_row_count.toLocaleString()} retained offer rows from {shopifyCollection.completed_query_count} of {shopifyCollection.planned_query_count} queries. Deck split: {shopify.calibration_product_count} calibration, {shopify.held_out_product_count} held out; title identity changed after collection.</small>
         </article>
       </div>
@@ -121,7 +123,7 @@ const shopifyClaim = claims.find((claim) => claim.id === "PANDORA-ADVANTAGE-001"
       <div class="boundary-grid">
         <p><strong>You provide:</strong> same-product price samples, declared inspection resources, and remaining hard budgets.</p>
         <p><strong>You enforce:</strong> merchant permissions, credentials, actual usage, offer validity, and checkout approval.</p>
-        <p><strong>The runtime returns:</strong> feasibility, expected saving, cost components, net value, reservation price, and <code>SEARCH</code> or <code>STOP</code>.</p>
+        <p><strong>The one-step calculator returns:</strong> feasibility, expected saving, cost components, net value, reservation price, and <code>SEARCH</code> or <code>STOP</code>.</p>
       </div>
     </section>
   </main>
