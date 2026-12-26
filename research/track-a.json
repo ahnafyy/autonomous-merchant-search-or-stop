@@ -138,9 +138,17 @@
     "global_catalog": "Load the frozen study report for the recovered prefix of 39 of 48 queries. The title rule replaced a zero-yield match. This build reads its stored study results. Independent reconstruction from raw source responses has not been established.",
     "matched_reference": "Join the earlier reference panel on merchant domain and code. Lowercase titles, replace runs outside a-z and 0-9 with spaces. Flag a group if any pair observed together has two unambiguous nonempty titles with disjoint words. Strict inclusion requires a single identical nonempty title across domains after removing generic services.",
     "feasibility": "Six archived runs comprise six title queries and 71 edition queries. Run 3 adds paired identity and quote files. Runs 4 through 6 inspect typed barcode arrays and nested descriptions. Joint evidence requires explicit new condition and a single pack on the same variant. Title suffixes and a sale basis of each do not qualify. Reconcile digests and per-query counts before reporting. All pilots are excluded from scoring.",
-    "access": "This internal configuration records digests, not access permission. Archive and rights review are pending. It is not sufficient for external replication without input data."
+    "access": "The private draft contains derived inputs for a limited offline check. Source-level replication requires separately permitted inputs. Neither de-identification nor file digests establish rights. External access and licensing remain unresolved."
   },
   "historical_replication": {
+    "derived_check": {
+      "command": "python -I verify_historical.py study.json",
+      "input": "derived.json beside study.json, generated privately only. Pin the SHA-256 in the staged configuration.",
+      "groups": "One row per historical held-out code in split order. Disjoint-title flag, strict-title inclusion, then numerator and denominator pairs for the exact excess price in cents, calls saved and sampled excess price in cents. All are date means for two versus exhaustion. Apply masks before resampling.",
+      "runs": "Six arrays in pilot order. Each contains sorted [search request milliseconds, returned variants] pairs for successful calls. No billing inference.",
+      "coverage": "Screen sizes from supplied flags, ratio estimates and paired intervals, exact break-even boundaries, deletion counts, pilot request and variant totals and median durations.",
+      "limits": "Does not verify upstream linkage, screening, absolute price levels, randomized order generation, adaptive policies, raw responses, independence or public access. The derived rows may be linkable to the original sample. Do not distribute without review."
+    },
     "offline_check": {
       "command": "python -I verify_historical.py study.json INPUT_ROOT",
       "inputs": "INPUT_ROOT is the directory containing the data tree identified by input_sha256. Supply permitted copies separately.",

@@ -652,3 +652,53 @@ outside the veto list still requires ownership evidence. Continue with
 independent verification of the non-book leads, particularly package sizes
 and store control for the five food codes. Do not infer equivalent offers
 from check digits or the same title.
+
+## December 25, 2026 · private replication without a checkout
+
+Continue on the cumulative PR #21 only. Baseline 1b3cb8d passed push
+51797846476 and PR 51797849244. Checked the push workflows, logs and
+artifact inventories for 51456107816, 51456515213, 51459777103,
+51460898196, 51488422675 and 51706692937. All six reported empty refusal
+lists. No catalog call or scoring of those pilots was repeated.
+
+The [Track A call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
+requires access to all data used. A manifest of 29 hashes does not give
+an anonymous reader the inputs. The internal staging command now derives
+one numeric record per held-out historical code and one timing/count pair
+per successful pilot request. It writes them only inside the private staging
+directory. CI runs the check there and does not upload that directory.
+Do not commit it or distribute it pending a license and linkage review.
+
+Test with only `study.json`, `derived.json` and `verify_historical.py` in a
+clean folder. Run `python -I -S verify_historical.py study.json`. This uses
+the standard library and no checkout, network, credentials or live services.
+The generator verifies the source hashes and checks the historical calculations
+before writing. The reader checks the derived digest, then recomputes the
+three screen sizes, sampled and integrated fee boundaries, product bootstrap
+intervals, three deletion contrasts and six timing summaries. All 1,381
+code rows retain split order to match the bootstrap draws. The 77 call
+records retain durations and variant counts, without storefront labels.
+No merchant strings, code labels, raw prices or listing URLs are written to
+the derived file. The file still contains potentially linkable differences.
+
+The reader must trust the supplied gaps and masks. The source mode with
+INPUT_ROOT remains necessary for title classification, order generation,
+absolute price verification and packet linkage. Neither mode establishes
+rights or repeats the original adaptive fit. This is a partial reproduction
+test. It does not meet the full access requirement on its own. Next, identify
+which adaptive results can be reconstructed from permitted inputs, check
+the underlying terms and keep claims without reproducible inputs out of
+the submission version. Retain historical materials for audit.
+
+### Non-book screening
+
+The remaining stationery codes illustrate different risks. In the September
+title file, 51513 joins a three-pen set and a drawing pencil. Exclude the
+pair. WW-WOODLAND links a named workbook to a generic workbook title.
+The [studio](https://shop.emilylex.com/products/woodland-watercolor-workbook-1)
+describes the woodland version and [Magnolia](https://magnolia.com/products/woodland-watercolor-workbook)
+lists a corresponding title. Neither proves the option selected at the other
+historical store. The studio is outside the current transport pins. No third
+eligible seller was established. The five food leads remain on hold as
+described in the PR. Keep looking for variant-level evidence before making
+live calls. No eligibility decision follows from an absent search result.

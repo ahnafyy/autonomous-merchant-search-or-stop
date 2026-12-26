@@ -138,10 +138,9 @@ def verify_split_runs(study, base):
         print(folder.name, len(timings), len(ids), counts["candidates"], observed["median_ms"])
 
 
-def verify(study, base):
+def historical_rows(study, base):
     verify_inputs(study, base)
     verify_split_runs(study, base)
-    reported = study["reconstruction_checks"]["identity_audit"]
     settings = study["historical_settings"]
     panels = defaultdict(list)
     for d in settings["ucp_pandora_observation_dates"]:
@@ -220,6 +219,15 @@ def verify(study, base):
             and not re.search(generic, next(iter(title_set)))
         )
 
+    return flags, gains, saved, sample, strict, low
+
+
+def check_results(study, flags, gains, saved, sample, strict, low=None):
+    reported = study["reconstruction_checks"]["identity_audit"]
+    settings = study["historical_settings"]
+    n = study["reconstruction_checks"]["historical_held_out_groups"]
+    if not n or any(len(a) != n for a in (flags, gains, saved, sample, strict)):
+        raise ValueError("historical group count differs")
     if sum(flags) != reported["flagged"] or len(reported["deletion"]) != 3:
         raise ValueError("flag or scenario count differs")
     tolerance = study["audit"]["tolerance_usd"]
@@ -231,7 +239,7 @@ def verify(study, base):
             raise ValueError((value, target))
 
     for screen, mask in (
-        ("all", [True] * len(held)),
+        ("all", [True] * n),
         ("no_disjoint", [not x for x in flags]),
         ("exact_title", strict),
     ):
@@ -244,8 +252,10 @@ def verify(study, base):
             raise ValueError("screen counts differ")
         check(average(gains) / average(saved) / 100, result["exact"])
         check(average(sample) / average(saved) / 100, result["fee"])
-        check(average(low) / 100, result["raw_all"])
-        check((average(low) + average(sample)) / 100, result["raw_two"])
+        check(average(saved), result["extra"])
+        if low is not None:
+            check(average(low) / 100, result["raw_all"])
+            check((average(low) + average(sample)) / 100, result["raw_two"])
         lower, upper = interval(sample, saved, mask, study["audit"])
         check(lower, result["low"])
         check(upper, result["high"])
@@ -255,13 +265,101 @@ def verify(study, base):
         check(c / 100, row["fee_usd"])
         margins = [g - c * k for g, k in zip(gains, saved, strict=True)]
         check(mean(margins) / 100, row["cap_minus_exhaustive_usd"])
-        results = least(margins, [True] * len(held)), least(margins, flags)
+        results = least(margins, [True] * n), least(margins, flags)
         if results != (row["minimum_removed"], row["minimum_flagged_removed"]):
             raise ValueError("deletion counts differ")
         print(float(c / 100), float(mean(margins) / 100), results)
 
 
+def latency_rows(study, base):
+    runs = []
+    for path in study["pilot"]["inputs"]:
+        summary = json.loads((base / path / "summary.json").read_bytes())
+        if summary["billing_usd"] is not None or summary["refusals"]:
+            raise ValueError("review changed pilot billing or refusal evidence")
+        calls = summary.get("calls") or list(summary["domains"].values())
+        if any(c["status"] != "ok" for c in calls):
+            raise ValueError("audit unsuccessful calls separately")
+        runs.append(sorted([c["search_request_ms"], c["variants"]] for c in calls))
+    return runs
+
+
+def check_timings(study, runs):
+    audit = study["reconstruction_checks"]["identity_audit"]
+    targets = [audit["title_pilot"], audit["edition_pilot"]]
+    targets.extend(audit["split_pilots"][f"books-{i:02}"] for i in range(3, 7))
+    for i, (calls, target) in enumerate(zip(runs, targets, strict=True), 1):
+        ms, counts = zip(*calls, strict=True)
+        if (
+            any(type(t) not in (float, int) or not math.isfinite(t) or t < 0 for t in ms)
+            or any(type(c) is not int or c < 0 for c in counts)
+            or len(ms) != target["calls"]
+            or len(ms) != target["success"]
+            or sum(counts) != target["variants"]
+            or median(ms) != target["median_ms"]
+        ):
+            raise ValueError("pilot timing or count differs")
+        print("pilot", i, len(ms), sum(counts), median(ms))
+
+
+def derived_bytes(study, base):
+    """For private staging only. No code labels, dates, domains, levels or free text."""
+    flags, gains, saved, sample, strict, low = historical_rows(study, base)
+    check_results(study, flags, gains, saved, sample, strict, low)
+    runs = latency_rows(study, base)
+    check_timings(study, runs)
+    rows = []
+    for flag, exact, avoided, sampled, same in zip(
+        flags, gains, saved, sample, strict, strict=True
+    ):
+        row = [flag, same]
+        for x in (exact, avoided, sampled):
+            row.extend([x.numerator, x.denominator])
+        rows.append(row)
+    return (json.dumps({"groups": rows, "runs": runs}, separators=(",", ":")) + "\n").encode()
+
+
+def read_rows(rows):
+    flags, gains, saved, sample, strict = [], [], [], [], []
+    for row in rows:
+        if (
+            len(row) != 8
+            or any(type(x) is not bool for x in row[:2])
+            or all(row[:2])
+            or any(type(x) is not int or x < 0 for x in row[2:])
+            or min(row[3], row[4], row[5], row[7]) < 1
+        ):
+            raise ValueError("invalid derived group")
+        flags.append(row[0])
+        strict.append(row[1])
+        gains.append(Fraction(row[2], row[3]))
+        saved.append(Fraction(row[4], row[5]))
+        sample.append(Fraction(row[6], row[7]))
+    return flags, gains, saved, sample, strict
+
+
+def verify_derived(study, payload):
+    expected = study["historical_replication"]["derived_check"]["sha256"]
+    if hashlib.sha256(payload).hexdigest() != expected:
+        raise ValueError("derived data digest mismatch")
+    data = json.loads(payload)
+    if set(data) != {"groups", "runs"}:
+        raise ValueError("unexpected derived fields")
+    check_timings(study, data["runs"])
+    check_results(study, *read_rows(data["groups"]))
+
+
+def verify(study, base):
+    check_results(study, *historical_rows(study, base))
+    check_timings(study, latency_rows(study, base))
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("Usage: python -I verify_historical.py study.json INPUT_ROOT")
-    verify(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), Path(sys.argv[2]))
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("Usage: python -I verify_historical.py study.json [INPUT_ROOT]")
+    config = Path(sys.argv[1])
+    spec = json.loads(config.read_bytes())
+    if len(sys.argv) == 2:
+        verify_derived(spec, config.with_name("derived.json").read_bytes())
+    else:
+        verify(spec, Path(sys.argv[2]))

@@ -35,12 +35,14 @@ the flagged set and repeat. This calculation keeps all remaining prices
 and actions fixed. It cannot measure the effect of repairing a price or
 retraining the agent.
 
-From the draft folder run `python -I verify_historical.py study.json INPUT_ROOT`
-with Python 3.11 or newer. Supply the permitted data tree separately under
-INPUT_ROOT. The checker verifies the input hashes and reconstructs the
-historical screens, price means, break-even intervals and deletion counts
-using sorted prices. It cannot refit the adaptive rule or validate the
-original merchant responses. No live searches are required.
+Run `python -I verify_historical.py study.json` with Python 3.11 or newer.
+The accompanying derived file contains screen flags, average price gaps,
+avoided calls and pilot timings with variant counts. The checker recomputes
+boundaries, intervals, deletions and timing summaries without a checkout.
+This assumes the supplied flags and gaps. Add INPUT_ROOT as the final
+argument to check permitted source files, reconstruct screens and seller
+orders, and verify absolute means. Neither mode refits the adaptive rule
+or authenticates merchant responses. Redistribution remains under review.
 
 The reasoning file explains the fixed cap and the limits of free recall.
 A prospective extension would refit all rules on common calibration draws

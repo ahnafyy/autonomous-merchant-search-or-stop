@@ -7,11 +7,13 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import yaml
 
 from paperkit.publication import render_bibliography
+from scripts.verify_historical import derived_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -163,7 +165,10 @@ def stage(folder, root=ROOT):
         raise ValueError("artifact note outside 300-500 words")
     pdf = root / "paper/anonymous.pdf"
     paper_check(pdf, root)
+    derived = derived_bytes(spec, root)
+    spec["historical_replication"]["derived_check"]["sha256"] = hashlib.sha256(derived).hexdigest()
     bundle = {
+        "derived.json": derived.decode("ascii"),
         "study.json": json.dumps(spec, indent=2, sort_keys=True) + "\n",
         "reasoning.json": json.dumps(reasoning, indent=2, sort_keys=True) + "\n",
         "artifact-note.md": note,
@@ -171,10 +176,16 @@ def stage(folder, root=ROOT):
     }
     for item in bundle.values():
         screen(item, root)
-    folder.mkdir(parents=True, exist_ok=False)
+    folder.mkdir(mode=0o700, parents=True, exist_ok=False)
     for filename, content in bundle.items():
         (folder / filename).write_text(content, encoding="utf-8")
     (folder / "manuscript.pdf").write_bytes(pdf.read_bytes())
+    # Exercise the same files a reviewer would receive, outside the source tree.
+    subprocess.run(
+        [sys.executable, "-I", "verify_historical.py", "study.json"],
+        cwd=folder,
+        check=True,
+    )
     return {p.name: sha(p) for p in sorted(folder.iterdir())}
 
 
