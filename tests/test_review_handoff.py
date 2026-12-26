@@ -11,7 +11,7 @@ from scripts import edition_pilot
 from scripts.review_handoff import development_decks
 
 PLAN = json.loads(Path("research/pilots/books-04.json").read_text())
-DOMAINS = PLAN["domains"][:3]
+DOMAINS = ["first.example", "second.example", "third.example"]
 EDITION = PLAN["editions"][0]
 
 
@@ -51,6 +51,9 @@ def fake_batch(monkeypatch, folder, *, edit=None, change_day=False):
             originals.append(r)
         return rows, {"status": "ok", "variants": len(rows), "observed_at": now}
 
+    # Historical plans include retired stores. Exercise the packet handoff
+    # against fictional endpoints without running merchant preflight or I/O.
+    monkeypatch.setattr(edition_pilot, "preflight", lambda plan: dict.fromkeys(DOMAINS, "mock"))
     monkeypatch.setattr(edition_pilot, "collect", collect)
     plan = {**PLAN, "domains": DOMAINS, "editions": [EDITION]}
     assert edition_pilot.run(plan, folder) == 0

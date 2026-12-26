@@ -82,14 +82,17 @@ def test_no_foreign_urls_or_edition_autoconfirmation():
 
 
 def test_duplicate_plan_or_bad_author_and_reference_fail_offline():
-    ep.validate(PLAN)
+    with pytest.raises(ValueError, match="ineligible domain: pastforward.org"):
+        ep.validate(PLAN)
+    active = {**PLAN, "domains": [DOMAIN]}
+    ep.validate(active)
     for replacement in (
         {"isbn": "9780743273565"},
         {"author": ""},
         {"publisher": "https://www.simonandschuster.com.evil.example"},
     ):
         with pytest.raises(ValueError):
-            ep.validate({**PLAN, "editions": [{**E, **replacement}]})
+            ep.validate({**active, "editions": [{**E, **replacement}]})
 
 
 def test_third_pilot_archive():

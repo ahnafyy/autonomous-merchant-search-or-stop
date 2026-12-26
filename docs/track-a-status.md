@@ -702,3 +702,56 @@ historical store. The studio is outside the current transport pins. No third
 eligible seller was established. The five food leads remain on hold as
 described in the PR. Keep looking for variant-level evidence before making
 live calls. No eligibility decision follows from an absent search result.
+
+### December 25 evening · access review superseding the earlier lead counts
+
+The old August inventory alone is insufficient for deciding whom to query.
+Before this review, 148 of 240 storefronts cleared the offline preflight,
+75 others matched an existing exclusion by storefront or pinned host, and
+17 lacked a usable transport pin. The inventory labels all 240 rate limits
+as assumed. Preserve the rate cap and require current capability checks.
+Keep the historical snapshots, all six completed plans and their results
+unchanged. No live request was made to test the following restrictions.
+
+| Source | Evidence and treatment |
+|---|---|
+| [Sons and Daughters](https://sonsanddaughtersbooks.com/password) | The store reports permanent closure and shows a password page. Retire both the storefront and its pinned transport permanently. |
+| [American Bookworm](https://americanbookworm.com/policies/terms-of-service) and [Lowplex](https://www.lowplexbooks.com/policies/terms-of-service) | Both require prior written consent for automated extraction. Neither had an eligible transport pin. Keep both excluded. |
+| [Magnolia](https://magnolia.com/policies/terms-of-service) | The site restricts automated data extraction. No research exception was established. |
+| [Past Forward](https://pastforward.org/policies/terms-of-service) | The site lists Heritage Future as operator and prohibits crawling and scraping. Its [participation page](https://pastforward.org/pages/participate) identifies Ingram as a supplier. Supplier relationships can also induce dependence between distinct retailers. |
+| [Netrition](https://netrition.com/policies/terms-of-service) and [VYSN](https://vysn.com/terms) | The terms restrict automated extraction or copying outside permitted uses. Conservatively exclude both given unresolved permission for research extraction and reuse. VYSN dates its terms December 8, 2026. |
+
+These are prospective source decisions, not recorded HTTP refusals or
+conclusions about historical collection. Site terms and a declared catalog
+interface answer different questions. Do not infer a right to reproduce
+merchant data from a service declaration. Do not retry excluded hosts.
+An inaccessible terms page in a search index does not imply consent or an
+HTTP refusal. Keep unexplained cases out of new plans pending evidence.
+
+A concrete discovery example is the [Bloomsbury seven-volume paperback
+set](https://www.bloomsbury.com/uk/harry-potter-box-set-the-complete-collection-childrens-paperback-9781408856772/).
+The indexed [American Bookworm](https://americanbookworm.com/collections/best-sellers/products/j-k-rowling-harry-potter-complete-collection-box-set-paperback)
+barcode and the [Lowplex](https://www.lowplexbooks.com/collections/bestseller/products/harry-potter-full-7-books-box-set-collection-by-j-k-rowling-purple-box)
+and [Universal Reads](https://universalreads.com/products/harry-potter-complete-collection-box-set-7-books)
+listings all pointed to 9781408856772. But the first two sources are
+excluded, Lowplex showed sterling and Universal Reads presented multiple
+bindings. No corresponding transport is pinned for any of the three.
+Exclude this exploratory ISBN from future confirmation, including its
+GTIN alias. No price or availability was collected for scoring.
+
+After exclusions, `python -m scripts.listing_recovery` finds 143 pinned
+storefronts and 57 two-transport codes. Of those, 54 share an operator,
+51513 is a title conflict and just two ISBN leads survive. They are
+9780500027776 (two UK museum shops, check currency before planning)
+and 9781797236483 (two historical stores, one additional owner still
+needed). There is no three-transport code in this particular intersection.
+This is a limitation of the historical frame and current restrictions.
+It says nothing about the proportion of genuine matching SKUs in general.
+
+Next, look outside the September code intersection for products with a
+manufacturer identifier, an unambiguous sale unit and three or more
+documented independent sellers among the remaining eligible sources.
+Screen terms and evidence of condition before planning requests. A future
+lock must include all manually investigated editions in exploratory
+exclusions. Do not count extra dates, permutations or supplier aliases
+toward the required number of independent products.

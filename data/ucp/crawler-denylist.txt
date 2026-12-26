@@ -668,3 +668,22 @@ thebookmarkpr.com  # unavailable after 3 attempts: The read operation timed out
 storkcraft.com  # unavailable after 3 attempts: The read operation timed out
 youngla.com  # 401
 shop.lonelyplanet.com  # 401
+americanbookworm.com  # 2026-12-25 terms require prior written consent for automated extraction
+www.americanbookworm.com  # American Bookworm alias
+lowplexbooks.com  # 2026-12-25 terms require prior written consent for automated extraction
+www.lowplexbooks.com  # Lowplex Books alias
+sonsanddaughtersbooks.com  # 2026-12-25 storefront permanently closed, password wall
+www.sonsanddaughtersbooks.com  # Sons and Daughters alias
+42f227-44.myshopify.com  # Sons and Daughters pinned transport
+pastforward.org  # 2026-12-25 terms prohibit crawling and scraping, no separate research permission established
+www.pastforward.org  # Past Forward alias
+without-books.myshopify.com  # Past Forward pinned transport
+magnolia.com  # 2026-12-25 automated extraction restriction in site terms
+www.magnolia.com  # Magnolia alias
+magnoliamom.myshopify.com  # Magnolia pinned transport
+netrition.com  # 2026-12-25 conservative hold, express permission for research extraction unresolved
+www.netrition.com  # Netrition alias
+netrition.myshopify.com  # Netrition pinned transport
+vysn.com  # 2026-12-25 conservative hold, automated copying requires express permission under Dec 8 terms
+www.vysn.com  # VYSN alias
+senditures.myshopify.com  # VYSN pinned transport

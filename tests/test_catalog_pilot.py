@@ -134,3 +134,24 @@ def test_refusal_in_transport_success_is_redacted_and_stops_batch(tmp_path, monk
         p.parse_response({"error": {"code": -32602, "message": "invalid params"}})
     products = [{"title": "Access Denied"}]
     assert p.parse_response({"result": {"structuredContent": {"products": products}}}) == products
+
+
+def test_retired_storefronts_and_pinned_transports_stay_excluded():
+    denied = {
+        line.split("#")[0].strip()
+        for line in (p.DATA / "crawler-denylist.txt").read_text().splitlines()
+    }
+    for host, pin in [
+        ("americanbookworm.com", None),
+        ("lowplexbooks.com", None),
+        ("sonsanddaughtersbooks.com", "42f227-44.myshopify.com"),
+        ("pastforward.org", "without-books.myshopify.com"),
+        ("magnolia.com", "magnoliamom.myshopify.com"),
+        ("netrition.com", "netrition.myshopify.com"),
+        ("vysn.com", "senditures.myshopify.com"),
+    ]:
+        assert {host, "www." + host} <= denied
+        if pin:
+            assert pin in denied
+        with pytest.raises(ValueError, match="ineligible domain"):
+            p.preflight({"domains": [host]})
