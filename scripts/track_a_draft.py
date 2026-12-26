@@ -81,6 +81,7 @@ def configuration(root=ROOT):
         "historical_calibration_groups": panel["calibration_product_count"],
         "historical_held_out_groups": panel["held_out_product_count"],
         "controls": panel["controls"],
+        "continue_counts": [r["adaptive_continue_state_count"] for r in panel["cost_results"]],
     }
     return spec
 

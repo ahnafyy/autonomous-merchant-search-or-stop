@@ -219,7 +219,8 @@ def historical_rows(study, base):
             and not re.search(generic, next(iter(title_set)))
         )
 
-    return flags, gains, saved, sample, strict, low
+    policy = policy_inputs(settings, panels, codes[: len(codes) - len(held)], held)
+    return flags, gains, saved, sample, strict, low, policy
 
 
 def check_results(study, flags, gains, saved, sample, strict, low=None):
@@ -302,9 +303,232 @@ def check_timings(study, runs):
         print("pilot", i, len(ms), sum(counts), median(ms))
 
 
+def pack_ratio(value):
+    # Hex avoids interpreter-specific decimal digit limits for sums of fractions.
+    return [hex(value.numerator), hex(value.denominator)]
+
+
+def policy_inputs(settings, panels, train, held):
+    """Private sufficient statistics for fixed-order, normalized historical fits only."""
+    width = settings["relative_price_bin_basis_points"]
+    repeats = settings["permutations_per_product"]
+    horizon = settings["maximum_reveals"]
+    seed = settings["random_seed"]
+    # Stop loss = incumbent / median + fee * depth / median.
+    states = defaultdict(lambda: [0, Fraction(), Fraction(), Counter()])
+    fixed = [[0.0, 0.0] for _ in range(horizon)]
+    first = [0.0, 0.0, 0.0]
+    test = []
+    for training, cohort in ((True, train), (False, sorted(held))):
+        for code in cohort:
+            days = panels[code]
+            count = repeats * len(days)
+            steps = defaultdict(lambda: [0, 0, 0.0, 0.0])
+            for stamp, offers in days:
+                size = len(offers)
+                if not 3 <= size <= horizon:
+                    raise ValueError("require full historical horizon")
+                inv = 1 / Fraction(median(offers.values()))
+                scale = float(inv)
+                # Pool positions within a day before adding exact rational sums.
+                daily = defaultdict(lambda: [0, 0])
+                for j in range(repeats):
+                    order = sorted(offers)
+                    random.Random(f"{seed}:{code}@{stamp}::ucp-panel:{j}").shuffle(order)
+                    prices = list(accumulate((offers[s] for s in order), min))
+                    bins = tuple(p * 10000 // prices[0] // width * width for p in prices)
+                    if training:
+                        for i, bucket in enumerate(bins):
+                            key = (size, i + 1, bucket)
+                            daily[key][0] += 1
+                            daily[key][1] += prices[i]
+                            if i + 1 < size:
+                                states[key][3][bins[i + 1]] += 1
+                        for k in range(1, horizon + 1):
+                            used = min(k, size)
+                            fixed[k - 1][0] += prices[used - 1] * scale / count
+                            fixed[k - 1][1] += used * scale / count
+                    else:
+                        first[0] += prices[0] * scale / count
+                        first[1] += prices[0] / count
+                        first[2] += scale / count
+                        for k in range(1, size):
+                            change = prices[k] - prices[k - 1]
+                            entry = steps[size, bins[:k]]
+                            entry[0] += 1
+                            entry[1] += change
+                            entry[2] += change * scale
+                            entry[3] += scale
+                for key, (visits, total) in daily.items():
+                    record = states[key]
+                    record[0] += visits
+                    record[1] += total * inv
+                    record[2] += key[1] * visits * inv
+            if not training:
+                test.append([count, [[n, path, *row] for (n, path), row in sorted(steps.items())]])
+    return {
+        "states": [
+            [*key, visits, pack_ratio(a), pack_ratio(b), sorted(edges.items())]
+            for key, (visits, a, b, edges) in sorted(states.items())
+        ],
+        "fixed": fixed,
+        "first": first,
+        "test": test,
+    }
+
+
+def refit(inputs, cost):
+    """Backward induction. All remaining sellers fit in the original reveal budget."""
+    values, decisions = {}, set()
+    incoming = Counter()
+    for n, k, bucket, count, a, b, edges in reversed(inputs["states"]):
+        key = n, k, bucket
+        if key in values or count <= 0 or not 1 <= k <= n:
+            raise ValueError("invalid calibration state")
+        stop = (
+            Fraction(*(int(x, 16) for x in a)) + cost * Fraction(*(int(x, 16) for x in b))
+        ) / count
+        if sum(t for _, t in edges) != (count if k < n else 0):
+            raise ValueError("invalid transition count")
+        values[key] = stop
+        if edges:
+            future = Fraction()
+            for child, t in edges:
+                successor = n, k + 1, child
+                if t <= 0 or successor not in values:
+                    raise ValueError("invalid transition")
+                incoming[successor] += t
+                future += values[successor] * t
+            if future < count * stop:
+                decisions.add(key)
+                values[key] = future / count
+    if any(incoming[n, k, b] != count for n, k, b, count, *_ in inputs["states"] if k > 1):
+        raise ValueError("calibration flow differs")
+    losses = [a + float(cost) * b for a, b in inputs["fixed"]]
+    return decisions, losses.index(min(losses)) + 1
+
+
+def evaluate_steps(steps, decisions, depth, cost):
+    """Score each additional inspection only if the whole preceding path continues."""
+    count, rows = steps
+    if count <= 0 or sum(row[2] for row in rows if len(row[1]) == 1) != count:
+        raise ValueError("incomplete evaluation paths")
+    flow = Counter()
+    seen = set()
+    sums = {name: [0.0, 0.0, 0.0] for name in ("adaptive", "fixed", "search_all")}
+    for size, path, visits, cents, scaled, inv in rows:
+        if not 1 <= len(path) < size or not 0 < visits <= count or cents > 0 or inv <= 0:
+            raise ValueError("invalid evaluation step")
+        key = size, tuple(path)
+        if (
+            key in seen
+            or path[0] != 10000
+            or not math.isfinite(inv)
+            or not math.isfinite(scaled)
+            or scaled > 0
+            or any(not 0 <= b <= a for a, b in zip(path, path[1:], strict=False))
+        ):
+            raise ValueError("invalid prefix")
+        seen.add(key)
+        if len(path) < size - 1:
+            flow[key] += visits
+        if len(path) > 1:
+            flow[size, tuple(path[:-1])] -= visits
+        advance = all((size, k, bucket) in decisions for k, bucket in enumerate(path, 1))
+        for name, use in (
+            ("adaptive", advance),
+            ("fixed", len(path) < depth),
+            ("search_all", True),
+        ):
+            if use:
+                sums[name][0] += (scaled + cost * inv) / count
+                sums[name][1] += (cents + cost * visits) / (100 * count)
+                sums[name][2] += visits / count
+    if any(flow.values()):
+        raise ValueError("incomplete prefix flow")
+    return sums
+
+
+def paired_bounds(rows, seed, reps):
+    """Common code draws for fixed and exhaustive contrasts in both objectives."""
+    rng = random.Random(seed)
+    differences = [
+        tuple(row["adaptive"][i] - row[arm][i] for arm in ("fixed", "search_all") for i in (0, 1))
+        for row in rows
+    ]
+    n = len(rows)
+    draws = [[] for _ in range(4)]
+    for _ in range(reps):
+        sample = [differences[rng.randrange(n)] for _ in range(n)]
+        for column, values in zip(draws, zip(*sample, strict=True), strict=True):
+            column.append(math.fsum(values) / n)
+    for column in draws:
+        column.sort()
+    return [[col[int(reps * q)] for q in (0.025, 0.975)] for col in draws]
+
+
+def check_policies(study, inputs):
+    settings = study["historical_settings"]
+    check = study["reconstruction_checks"]
+    n = check["historical_held_out_groups"]
+    if len(inputs["test"]) != n or len(inputs["fixed"]) != settings["maximum_reveals"]:
+        raise ValueError("policy sample or cap grid differs")
+    reps = settings["bootstrap_replicates"]
+
+    def close(x, y):
+        if not math.isclose(x, y, abs_tol=1e-8, rel_tol=0):
+            raise ValueError("historical policy reconstruction differs")
+
+    for j, (scenario, expected) in enumerate(
+        zip(settings["cost_scenarios"], check["controls"], strict=True)
+    ):
+        charge = fee(scenario)
+        decisions, depth = refit(inputs, charge)
+        if (
+            expected["scenario"] != scenario["id"]
+            or depth != expected["fixed_k"]
+            or len(decisions) != check["continue_counts"][j]
+            or expected["clusters"] != n
+        ):
+            raise ValueError("historical policy fit differs")
+        c = float(charge)
+        rows = [evaluate_steps(entry, decisions, depth, c) for entry in inputs["test"]]
+        a, b, inv = inputs["first"]
+        first = [(a + c * inv) / n, (b / n + c) / 100, 1.0]
+        metrics = ["normalized", "usd", "reveals"]
+        means = {"first": first}
+        for arm in rows[0]:
+            means[arm] = [
+                v + math.fsum(row[arm][i] for row in rows) / n for i, v in enumerate(first)
+            ]
+        for arm, scores in means.items():
+            for metric, value in zip(metrics, scores, strict=True):
+                close(value, expected["arms"][arm][metric])
+        bounds = paired_bounds(rows, settings["random_seed"] + j, reps)
+        for i, arm in enumerate(("fixed", "search_all")):
+            result = expected["arms"][arm]
+            delta = means["adaptive"][0] - means[arm][0]
+            close(delta, result["delta"])
+            for actual, wanted in zip(
+                bounds[2 * i : 2 * i + 2], (result["ci"], result["usd_ci"]), strict=True
+            ):
+                for x, y in zip(actual, wanted, strict=True):
+                    close(x, y)
+            print(
+                scenario["id"],
+                "cap",
+                depth,
+                "adaptive minus",
+                arm,
+                delta,
+                bounds[2 * i],
+                bounds[2 * i + 1],
+            )
+
+
 def derived_bytes(study, base):
-    """For private staging only. No code labels, dates, domains, levels or free text."""
-    flags, gains, saved, sample, strict, low = historical_rows(study, base)
+    """Private only. Aggregated paths and reciprocal medians can reveal prices."""
+    flags, gains, saved, sample, strict, low, policy = historical_rows(study, base)
     check_results(study, flags, gains, saved, sample, strict, low)
     runs = latency_rows(study, base)
     check_timings(study, runs)
@@ -316,7 +540,9 @@ def derived_bytes(study, base):
         for x in (exact, avoided, sampled):
             row.extend([x.numerator, x.denominator])
         rows.append(row)
-    return (json.dumps({"groups": rows, "runs": runs}, separators=(",", ":")) + "\n").encode()
+    return (
+        json.dumps({"groups": rows, "runs": runs, "policy": policy}, separators=(",", ":")) + "\n"
+    ).encode()
 
 
 def read_rows(rows):
@@ -343,14 +569,17 @@ def verify_derived(study, payload):
     if hashlib.sha256(payload).hexdigest() != expected:
         raise ValueError("derived data digest mismatch")
     data = json.loads(payload)
-    if set(data) != {"groups", "runs"}:
+    if set(data) != {"groups", "runs", "policy"}:
         raise ValueError("unexpected derived fields")
     check_timings(study, data["runs"])
     check_results(study, *read_rows(data["groups"]))
+    check_policies(study, data["policy"])
 
 
 def verify(study, base):
-    check_results(study, *historical_rows(study, base))
+    *rows, policy = historical_rows(study, base)
+    check_results(study, *rows)
+    check_policies(study, policy)
     check_timings(study, latency_rows(study, base))
 
 

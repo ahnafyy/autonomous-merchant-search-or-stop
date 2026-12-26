@@ -755,3 +755,77 @@ Screen terms and evidence of condition before planning requests. A future
 lock must include all manually investigated editions in exploratory
 exclusions. Do not count extra dates, permutations or supplier aliases
 toward the required number of independent products.
+
+### December 26 · source eligibility and independent replay
+
+PR #21 at `c5762e2` passed push 51882119480 and PR 51882123820.
+Rechecked the six push runs 51456107816, 51456515213, 51459777103,
+51460898196, 51488422675 and 51706692937. All six succeeded, ten
+artifacts were listed and no pilot refusal was recorded. Preserve prior
+refusals from other runs. No new catalog requests, live quotes or tests
+of merchant restrictions were needed for this screen.
+
+The [Courtauld Shop](https://shop.courtauld.ac.uk/policies/terms-of-service),
+[MOCA Store](https://mocastore.org/policies/terms-of-service),
+[Santa Barbara Museum of Art shop](https://sbmastore.net/policies/terms-of-service),
+[The Analog Stationer](https://theanalogstationer.com/policies/terms-of-service)
+and [BIGiDESIGN](https://bigidesign.com/policies/terms-of-service)
+restrict crawling and scraping. The SBMA page redirects to sbmashop.net.
+[Royal Museums Greenwich](https://shop.rmg.co.uk/pages/terms-and-conditions)
+limits website material to personal use and restricts redistribution.
+We have no separate evidence covering research extraction and reuse through
+these catalog interfaces. Exclude the six storefronts, aliases and pinned
+transports from future plans. These are conservative access decisions,
+separate from HTTP refusals. Preserve the historical replay unchanged.
+
+After those exclusions, `python -m scripts.listing_recovery` finds 137
+pinned storefronts. Of the historical codes, 37,011 have no remaining
+transport, 685 have one and 54 have two. All 54 pairs share an operator.
+No pair in this intersection remains a candidate for adding a third owner.
+This describes access to one archived inventory and cannot estimate how
+often titles or SKUs match in a wider catalog.
+
+Outside that intersection, [WR Book House](https://www.whiterainbookhouse.com/products/the-let-them-theory-mel-robbins-9781401971366)
+identifies the hardcover by ISBN 9781401971366. The [Surprise Castle
+collection](https://surprisecastle.com/collections/non-fiction-books)
+contains a similar title. The collection alone cannot establish an identical
+edition, condition or unit. Keep this ISBN and its GTIN alias exploratory.
+Also keep the screened Catan sixth edition and Ticket to Ride USA base
+games and the Abolition title searches out of a prospective sample.
+An unavailable terms page in a search index is neither permission nor
+a recorded refusal.
+
+#### What an isolated reader can now verify
+
+This supersedes the earlier limitation on adaptive refitting. In a private
+directory with only the checker, study file and derived data, run
+`python -I -S verify_historical.py study.json`. Calibration uses 2,072
+historical codes. The checker fits the adaptive rule from state totals
+and transitions using rational arithmetic and tunes the fixed cap over
+depths 1–14. Across the three workloads it selects two each time and
+continues in 261, 49 and 27 states respectively. It uses full observed
+prefixes to prevent stopped paths from restarting. On 1,381 held-out
+codes it checks means for four rules, then pairs adaptive with the fitted
+cap and exhaustion on common draws. All six comparisons reproduce the
+archived normalized and dollar intervals with 2,000 code resamples each.
+The dollar outcomes evaluate normalized fits. The normalized intervals
+against the tuned cap all include zero. This cannot establish equivalence
+or a benefit on independently matched products.
+
+With the 29 permitted inputs available, append INPUT_ROOT to reconstruct
+the aggregates from the sources. The three-file test alone assumes the
+order draws, masks and path summaries. Neither mode checks every comparator,
+the other catalog studies or the original merchant responses. Sparse
+prefixes and reciprocal medians can disclose price information. Keep the
+derived file private. No distribution permission or anonymous external
+access follows from an isolated local run.
+
+Next, screen independently operated sellers outside the September overlap
+for affirmative evidence of permitted machine access and reviewable data
+before selecting a new product family. Do not revisit the archived pairs.
+The [Track A call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
+requires accessible inputs. Separate claims that lack that access from any
+submission version while keeping the full historical record reproducible.
+The prospective design remains unfrozen. Lock exclusions, objectives,
+comparators, precision and sampling before collecting a fresh holdout over
+at least 30 days. No pilot or discovery item qualifies for confirmation.

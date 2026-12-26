@@ -1,19 +1,15 @@
 # Artifact Note
 
 The study examines when an automated buyer should acquire one more quote.
-The artifact separates three tasks that use different information. The first
-reconstructs a historical catalog replay. The second measures the sensitivity
-of a fixed search cap to record linkage. The third documents six live feasibility runs. The first three
-collectors omitted barcode arrays. The final three checked typed barcodes
-and nested descriptions. The last four runs link observations by packet identifier. Run six retains
-classification flags and timings without prices or listing text. Reconcile the planned merchant and edition
-pairs, timestamps, counts and file digests before summarizing the runs.
-The live searches supply evidence about retrieval and latency only.
+The artifact reconstructs a historical catalog replay, tests sensitivity
+to linkage and documents six live feasibility runs. The first three
+collectors omitted barcode arrays. The last three checked typed barcodes
+and nested descriptions. The last four link observations by packet
+identifier. Run six retains flags and timings without prices or listing
+text. The live searches inform retrieval and latency only.
 
-The structured configuration describes what the agent can observe, the
-actions available after each reveal, the aggregation unit and the limits of
-the design. The configuration includes the historical seed, dates,
-workloads and seller order count. The agent retains the lowest quote and
+The configuration specifies observations, actions, seeds, dates and workloads.
+The agent retains the lowest quote and
 cannot see unopened prices. A full group median enters only the retrospective
 loss and training targets. All dates of a merchant code stay on the same side
 of the calibration split. The comparison weights codes equally after averaging
@@ -36,15 +32,22 @@ and actions fixed. It cannot measure the effect of repairing a price or
 retraining the agent.
 
 Run `python -I verify_historical.py study.json` with Python 3.11 or newer.
-The accompanying derived file contains screen flags, average price gaps,
-avoided calls and pilot timings with variant counts. The checker recomputes
-boundaries, intervals, deletions and timing summaries without a checkout.
-This assumes the supplied flags and gaps. Add INPUT_ROOT as the final
-argument to check permitted source files, reconstruct screens and seller
-orders, and verify absolute means. Neither mode refits the adaptive rule
-or authenticates merchant responses. Redistribution remains under review.
+The private derived file supplies screen flags, gaps, avoided calls,
+pilot durations and counts, calibration transitions and held-out
+price changes grouped by prior observations. The checker recomputes
+boundaries, intervals, deletions and timing summaries. It fits the
+adaptive rule by backward induction on pooled visits and chooses
+a fixed cap by mean normalized loss across calibration codes. It
+checks both rules against first and exhaustive search on common orders.
+Dollar results evaluate the same rules. Intervals resample codes while
+holding fits fixed.
 
-The reasoning file explains the fixed cap and the limits of free recall.
+This assumes the supplied aggregates. Add INPUT_ROOT as the final
+argument to check permitted source files and rebuild the screens,
+orders and policy inputs. Neither mode authenticates merchant responses
+or reproduces every comparator. Inverse medians can reveal prices.
+Redistribution remains under review.
+
 A prospective extension would refit all rules on common calibration draws
 and pair their losses on fresh products observed later. Inspect date and
 owner omissions separately. Products sharing sellers or market shocks can

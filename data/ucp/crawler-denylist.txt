@@ -687,3 +687,23 @@ netrition.myshopify.com  # Netrition pinned transport
 vysn.com  # 2026-12-25 conservative hold, automated copying requires express permission under Dec 8 terms
 www.vysn.com  # VYSN alias
 senditures.myshopify.com  # VYSN pinned transport
+mocastore.org  # 2026-12-26 terms restrict crawling and scraping, research access unresolved
+www.mocastore.org  # MOCA Store alias
+mocastore.myshopify.com  # MOCA Store pinned transport
+sbmastore.net  # 2026-12-26 terms redirect to sbmashop.net, crawling and scraping restricted
+www.sbmastore.net  # SBMA Store alias
+sbmashop.net  # SBMA Shop redirected domain
+www.sbmashop.net  # SBMA Shop alias
+sbmastore.myshopify.com  # SBMA Store pinned transport
+theanalogstationer.com  # 2026-12-26 terms restrict crawling and scraping, research access unresolved
+www.theanalogstationer.com  # The Analog Stationer alias
+drrbv5-md.myshopify.com  # The Analog Stationer pinned transport
+bigidesign.com  # 2026-12-26 terms restrict crawling and scraping, research access unresolved
+www.bigidesign.com  # BIGiDESIGN alias
+bigidesign-usa.myshopify.com  # BIGiDESIGN pinned transport
+shop.courtauld.ac.uk  # 2026-12-26 terms restrict crawling and scraping, research access unresolved
+www.shop.courtauld.ac.uk  # Courtauld Shop alias
+the-courtauld-shop.myshopify.com  # Courtauld Shop pinned transport
+shop.rmg.co.uk  # 2026-12-26 personal use only, no established research or redistribution exception
+www.shop.rmg.co.uk  # Royal Museums Greenwich alias
+royal-museums-greenwich.myshopify.com  # Royal Museums Greenwich pinned transport

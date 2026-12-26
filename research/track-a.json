@@ -146,26 +146,33 @@
       "input": "derived.json beside study.json, generated privately only. Pin the SHA-256 in the staged configuration.",
       "groups": "One row per historical held-out code in split order. Disjoint-title flag, strict-title inclusion, then numerator and denominator pairs for the exact excess price in cents, calls saved and sampled excess price in cents. All are date means for two versus exhaustion. Apply masks before resampling.",
       "runs": "Six arrays in pilot order. Each contains sorted [search request milliseconds, returned variants] pairs for successful calls. No billing inference.",
-      "coverage": "Screen sizes from supplied flags, ratio estimates and paired intervals, exact break-even boundaries, deletion counts, pilot request and variant totals and median durations.",
-      "limits": "Does not verify upstream linkage, screening, absolute price levels, randomized order generation, adaptive policies, raw responses, independence or public access. The derived rows may be linkable to the original sample. Do not distribute without review."
+      "coverage": "Screen sizes from supplied flags, ratio estimates and paired intervals, exact boundaries, deletion counts, pilot counts and median durations. Both modes refit the normalized historical adaptive rule and fixed cap for each workload. Verify normalized loss, USD and reveal means for first, fixed, adaptive and exhaustive search and paired adaptive contrasts against fixed and exhaustive search.",
+      "limits": "Assumes the source linkage, masks, order draws and aggregation. Cannot establish rights, independence or authenticity. Sparse paths may be linkable and inverse medians can reveal price levels. Keep private pending review.",
+      "policy": {
+        "states": "Calibration rows sorted by seller count, depth and incumbent bin in basis points. Next fields are path count, summed incumbent/median, summed depth/median and [next bin, count] pairs. Both sums use hexadecimal numerator and denominator strings. Prices and fees are in cents.",
+        "fixed": "In ascending cap order, sums over codes of within-code means of incumbent/median and depth/median. Multiply the second term by the fee and add to the first. Minimize across caps.",
+        "first": "Across held-out codes, sums of mean first quote/median, mean first quote and mean inverse median. Common starting values cancel in paired differences.",
+        "test": "In sorted held-out code order, path count and an array of increments. Each row gives seller count, prior bin sequence, visits, summed change in the minimum in cents, summed change divided by respective medians and sum of inverse medians. Include an increment only if every prior decision continues. Add fees per inspection and divide by the code's full path count. Do not join to groups by row position."
+      }
     },
     "offline_check": {
       "command": "python -I verify_historical.py study.json INPUT_ROOT",
       "inputs": "INPUT_ROOT is the directory containing the data tree identified by input_sha256. Supply permitted copies separately.",
-      "coverage": "All staged input digests, code split, title screen counts, paired ratio intervals, fixed price means, exact boundaries, modeled fees and deletion sensitivity. The sorted-price calculation weights rank i by n-i-1 for zero-based ranks.",
-      "limits": "Does not refit policies, reconstruct upstream merchant responses, judge matches or establish permission to redistribute the inputs."
+      "coverage": "All staged input digests, code split, title screen counts, paired ratio intervals, fixed price means, exact boundaries, modeled fees and deletion sensitivity. The sorted-price calculation weights rank i by n-i-1 for zero-based ranks. Rebuild all policy inputs for the same four arms from the ten daily files.",
+      "limits": "Neither mode independently reconstructs threshold, random, oracle, fee-grid or other source results. Neither verifies merchant responses, product equivalence or redistribution rights."
     },
     "split": "Sort distinct product IDs, shuffle with random.Random(random_seed), use round(0.6 * count) in calibration, with all dates together. Shuffle each source independently.",
-    "agent": "Group by prefix length, remaining sellers, remaining budget and incumbent-to-first ratio rounded down in 0.05 increments. Fit backward using the lower of mean stopping loss and average fitted value of next states. Stop on ties, unseen states and the final reveal.",
+    "agent": "Group by prefix length, remaining sellers, remaining budget and incumbent-to-first ratio rounded down in 0.05 increments. Fit backward using the lower of mean stopping loss and average fitted value of next states. Stop on ties, unseen states and the final reveal. For the historical adaptive fit, pool calibration visits across all days and orders. Each deck fits within the horizon so remaining budget equals remaining sellers. The fixed-cap fit and held-out scores instead weight codes equally.",
     "objective": "Normalize incumbent cents plus cumulative inspection fees by each deck median. Include the first call. Average orders and dates per product before taking equal-weight product means. Score dollars on the same policies as a separate outcome.",
     "comparators": "Cap at the feasible horizon. Minimize calibration normalized loss over integer depths one to fourteen and separately over the declared relative thresholds. Favor earlier stops on ties. Report first, uniform random depth, exhaustion and a hindsight lower bound.",
-    "uncertainty": "Resample paired product codes with replacement 2000 times, conditioning on the fitted rule. Use pointwise percentile endpoints. For each screen, retain the held-out shuffle order. Restart random.Random at the audit seed. Draw n codes with replacement using choices, recompute ratios of sums, sort and take zero-based indices floor(0.025 B) and floor(0.975 B) for B draws.",
+    "uncertainty": "Resample paired product codes with replacement 2000 times, conditioning on the fitted rule. Use pointwise percentile endpoints. For each screen, retain the held-out shuffle order. Restart random.Random at the audit seed. Draw n codes with replacement using choices, recompute ratios of sums, sort and take zero-based indices floor(0.025 B) and floor(0.975 B) for B draws. For policy contrasts use sorted held-out codes and random.Random(random_seed + zero-based workload index). Draw n indices with randrange(n) per replicate. Reuse draws across both comparators and scales and take the same percentile ranks.",
     "tolerances": {
       "group_counts": "exact",
       "order_counts": "exact",
       "primary_mean_absolute_error": 1e-06,
       "table_values": "agree after rounding to displayed precision using the same implementation and seeds",
-      "intervals": "diagnose seed ordering and percentile convention if rounded endpoints differ"
+      "intervals": "diagnose seed ordering and percentile convention if rounded endpoints differ",
+      "policy_check_absolute_error": 1e-08
     },
     "reversal": "Use every unordered pair in a group-day and average its excess minimum over exhaustion. Subtract the exact fee times avoided calls, then average over dates. Sort whole-code margins in the direction of the original total and remove the smallest prefix that strictly reverses the sign. Repeat allowing removal only of codes with a disjoint-title flag. Retain at least one group and report null if reversal is impossible."
   },

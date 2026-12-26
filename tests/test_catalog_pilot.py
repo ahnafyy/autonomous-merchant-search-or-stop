@@ -149,6 +149,13 @@ def test_retired_storefronts_and_pinned_transports_stay_excluded():
         ("magnolia.com", "magnoliamom.myshopify.com"),
         ("netrition.com", "netrition.myshopify.com"),
         ("vysn.com", "senditures.myshopify.com"),
+        ("mocastore.org", "mocastore.myshopify.com"),
+        ("sbmastore.net", "sbmastore.myshopify.com"),
+        ("sbmashop.net", "sbmastore.myshopify.com"),
+        ("theanalogstationer.com", "drrbv5-md.myshopify.com"),
+        ("bigidesign.com", "bigidesign-usa.myshopify.com"),
+        ("shop.courtauld.ac.uk", "the-courtauld-shop.myshopify.com"),
+        ("shop.rmg.co.uk", "royal-museums-greenwich.myshopify.com"),
     ]:
         assert {host, "www." + host} <= denied
         if pin:

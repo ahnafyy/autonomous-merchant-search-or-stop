@@ -60,7 +60,7 @@ def test_derived_offline_integrity_and_timing(tmp_path):
     study = configuration()
     raw = derived_bytes(study, Path("."))
     data = json.loads(raw)
-    assert set(data) == {"groups", "runs"}
+    assert set(data) == {"groups", "runs", "policy"}
     assert len(data["groups"]) == 1381
     assert [len(run) for run in data["runs"]] == [6, 20, 25, 12, 4, 10]
     assert all(type(x) in (bool, int) for row in data["groups"] for x in row)
@@ -84,3 +84,42 @@ def test_derived_offline_integrity_and_timing(tmp_path):
     spec["sha256"] = hashlib.sha256(changed).hexdigest()
     with pytest.raises(ValueError, match="pilot timing or count"):
         verify_derived(study, changed)
+
+
+def test_refit_exact_tie_prefers_stop_and_checks_transition_flow():
+    from fractions import Fraction
+
+    from scripts.verify_historical import pack_ratio, refit
+
+    inputs = {
+        "states": [
+            [3, 1, 10000, 1, pack_ratio(1), pack_ratio(1), [[5000, 1]]],
+            [3, 2, 5000, 1, pack_ratio(Fraction(1, 2)), pack_ratio(2), [[5000, 1]]],
+            [3, 3, 5000, 1, pack_ratio(Fraction(1, 2)), pack_ratio(3), []],
+        ],
+        "fixed": [[1, 1], [0.5, 2], [0.5, 3]],
+    }
+    assert refit(inputs, Fraction(1, 2)) == (set(), 1)
+    assert refit(inputs, Fraction(1, 4)) == ({(3, 1, 10000)}, 2)
+    inputs["states"][-1][3] = 2
+    with pytest.raises(ValueError, match="calibration flow"):
+        refit(inputs, Fraction(1, 4))
+
+
+def test_stopped_paths_cannot_restart_when_their_later_states_coincide():
+    from scripts.verify_historical import evaluate_steps
+
+    rows = [
+        [4, [10000], 2, -50, -0.5, 0.02],
+        [4, [10000, 5000], 1, 0, 0, 0.01],
+        [4, [10000, 10000], 1, -50, -0.5, 0.01],
+        [4, [10000, 5000, 5000], 1, -45, -0.45, 0.01],
+        [4, [10000, 10000, 5000], 1, -5, -0.05, 0.01],
+    ]
+    decisions = {(4, 1, 10000), (4, 2, 10000), (4, 3, 5000)}
+    increments = evaluate_steps([2, rows], decisions, 2, 1)
+    assert increments["adaptive"] == pytest.approx([-0.505, -0.505, 2])
+    assert increments["fixed"] == pytest.approx([-0.24, -0.24, 1])
+    assert increments["search_all"] == pytest.approx([-0.72, -0.72, 3])
+    with pytest.raises(ValueError, match="prefix flow"):
+        evaluate_steps([2, rows[:-1]], decisions, 2, 1)
