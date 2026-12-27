@@ -1,0 +1,102 @@
+{
+  "identifier_screen": {
+    "candidate_dates_3plus": {
+      "2026-08-09": 2,
+      "2026-08-16": 20,
+      "2026-08-20": 1404,
+      "2026-08-21": 4527
+    },
+    "canonical_gtin_day_screen": {
+      "days_3plus": 5953,
+      "days_4plus": 297,
+      "distinct_days": 22,
+      "first_day": "2026-07-23",
+      "keys_30_3plus_days": 0,
+      "keys_repeat_3plus_days": 2,
+      "keys_with_3plus": 5951,
+      "last_day": "2026-11-23",
+      "max_3plus_days": 2,
+      "max_names": 8,
+      "product_days": 2358599,
+      "products": 1400169,
+      "products_3plus": 5951,
+      "products_4plus": 297
+    },
+    "days_3plus": 5953,
+    "days_4plus": 297,
+    "distinct_days": 22,
+    "distinct_gtins_3plus": 5951,
+    "distinct_gtins_4plus": 297,
+    "distinct_nonempty_categories_3plus": 0,
+    "first_day": "2026-07-23",
+    "keys_30_3plus_days": 0,
+    "keys_repeat_3plus_days": 2,
+    "keys_with_3plus": 5951,
+    "last_day": "2026-11-23",
+    "max_3plus_days": 2,
+    "max_names": 8,
+    "product_days": 2359121,
+    "products": 1401962,
+    "products_3plus": 5951,
+    "products_4plus": 297
+  },
+  "manifest_sha256": {
+    "offers": "f2fb0360c5dd24ef6387f17febb4873c6fa1039ac3499b191e2d8182005e527a",
+    "products": "5e5bf83edbcae04372bb197734f55040d1ecac3c3bff2e8ff4046ce7bb8e2ce2"
+  },
+  "offer_name_screen": {
+    "days_3plus": 7272,
+    "days_4plus": 365,
+    "distinct_days": 22,
+    "first_day": "2026-07-23",
+    "keys_30_3plus_days": 0,
+    "keys_repeat_3plus_days": 9,
+    "keys_with_3plus": 7263,
+    "last_day": "2026-11-23",
+    "max_3plus_days": 2,
+    "max_names": 8,
+    "product_days": 3094083,
+    "products": 1795456,
+    "products_3plus": 7263,
+    "products_4plus": 365
+  },
+  "offer_rows_by_screen": {
+    "eligible_name_screen": 3508553,
+    "not_explicitly_in_stock": 226459,
+    "other_currency": 1306667
+  },
+  "partial_owner_screen": {
+    "candidate_upper_bound": {
+      "days_3plus": 4927,
+      "days_4plus": 127,
+      "distinct_days": 4,
+      "first_day": "2026-08-09",
+      "keys_30_3plus_days": 0,
+      "keys_repeat_3plus_days": 2,
+      "keys_with_3plus": 4925,
+      "last_day": "2026-08-21",
+      "max_3plus_days": 2,
+      "max_names": 5,
+      "product_days": 5953,
+      "products": 5951,
+      "products_3plus": 4925,
+      "products_4plus": 127
+    },
+    "dates_3plus": {
+      "2026-08-09": 2,
+      "2026-08-16": 20,
+      "2026-08-20": 1404,
+      "2026-08-21": 3501
+    },
+    "dates_4plus": {
+      "2026-08-20": 39,
+      "2026-08-21": 88
+    }
+  },
+  "product_rows": {
+    "product_row_usd": 1846467,
+    "rows": 1857001,
+    "valid_gtin": 1460246
+  },
+  "release": "2026-11.2"
+}

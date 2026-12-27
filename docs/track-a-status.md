@@ -876,3 +876,40 @@ titles using the edition pilot's title normalization instead yields 517
 distinct normalized titles, each confined to one operator key. Neither
 check tests fuzzy matches or verifies current products. Do not reinterpret
 these counts as a failure of matching in the full historical sample.
+
+### December 26 evening · full open archive feasibility
+
+The intervening head `81f01aa` added a Shopify public dataset screen and a
+permission request draft. Push 51974437984 and PR 51974444514 passed. Preserve
+that work; the request was not sent. Rechecked all six original pilot push
+jobs and their ten artifact entries. No repeat requests.
+
+The [full archive audit](shopify-public-data-audit.md#full-november-archive-check-december-26-evening)
+downloaded all 29 USD-partition gzip files of the November Pricelists.org
+release anonymously and verified their checksums and row counts. The offer
+partition includes 1,306,667 non-USD rows; the screen uses only actual positive
+USD offers explicitly marked in stock. It finds 5,951 checksum-valid canonical
+GTINs with 3+ distinct merchant labels on a recorded UTC day, including 297
+with 4+. A partial independently documented ownership collapse reduces these
+upper bounds to 4,925 and 127. Four manufacturer and retail reference checks
+support plausible matched products across personal care, grocery, electronics
+and games. They lack complete offer-level condition, unit and market evidence.
+No sample qualifies for confirmation. The candidate dates span August 9–21
+only, and at most two product-days per canonical GTIN survive the 3+ screen.
+The archive does not establish a 30-day panel. No policy score was generated.
+
+The audit is repeatable using `scripts/audit_pricelists_release.py` and
+`research/pricelists-2026-11.2-feasibility.json`. The local aggregate output
+matched on two independent runs against the same immutable source files.
+Do not upload the private downloaded archive or its SQLite database. Retain
+source-specific attribution and the manifest license, and check any additional
+rights required for a final study. The November release is development only.
+Next verify a separately licensed longitudinal panel and genuine common
+market/variant coverage, or await a later immutable release with distinct
+products and a sufficient date span. Do not repeat unchanged archives.
+
+PriceLens v1 public metadata was accessible but its advertised CHECKS.md
+download returned HTTP 403 and the folder-list request returned 404.
+No source file or price row was obtained. Do not retry the refused file or
+seek an alternate route to it. This is distinct from the historical catalog
+denylist. The source remains ineligible for the review bundle.

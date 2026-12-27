@@ -126,3 +126,119 @@ granted.
 
 Keep the six historical pilots exploratory; no new Shopify API request,
 publication, score or study lock was made in this work.
+
+## Full November archive check, December 26 evening
+
+The public manifests and all 29 gzip files in their USD partitions were
+downloaded without authentication, then checked against exact lengths, SHA-256
+and declared row counts. This involved only released files, not live catalog
+requests or refreshed merchant quotes. The two manifest digests are pinned in
+`scripts/audit_pricelists_release.py`. The expected counts are in
+`research/pricelists-2026-11.2-feasibility.json`. On a second execution with
+a separate database and the same verified files, the output matched byte for
+byte. No raw rows are committed. This establishes access to these archived
+files from this environment on December 26, not to historical Shopify
+inputs, nor to a final anonymous study bundle.
+
+To reproduce, retrieve the two manifests linked above into a local directory
+as `offers.json` and `products.json`. In each manifest select
+`currencies.USD.files` entries with format `jsonl.gz`, retain their order,
+and save as `offer-01.gz` through `offer-21.gz` or `product-01.gz` through
+`product-08.gz`. These contain about 89 MB and 146 MB of compressed data,
+respectively. Verify every hash before processing. With Python 3.11+ and
+SQLite in the standard library, run:
+
+```sh
+python scripts/audit_pricelists_release.py LOCAL_INPUT_DIR NEW_SQLITE_PATH
+```
+
+The database contains individual source rows' identifiers and merchant
+labels. Keep it private. Use the aggregate JSON output for comparisons. The
+script rechecks all digests, fails on duplicate eligible offer IDs or duplicate
+joinable product IDs, checks positive finite prices and converts offset-aware
+timestamps to UTC dates. A checksum-valid GTIN is an identifier lead and not
+proof that every offer references the same variant. Different catalogue
+product IDs with one GTIN are not pooled to manufacture seller coverage.
+
+### Counts obtained from released data
+
+The named USD offer partition contains 5,041,679 rows, including 1,306,667
+offers actually denominated in other currencies. Filter per offer. The
+remaining USD rows are 3,735,012, of which 3,508,553 had explicit stock,
+positive finite prices, usable identifiers and valid aware timestamps. The
+partition is not a complete inventory of every USD quote across all other
+shards. Of 1,857,001 rows in the corresponding product partition, 1,460,246
+had checksum-valid GTINs. The join is restricted to those retrieved files.
+
+| Same-day screen | Three or more labels or partial owner groups | Four or more |
+|---|---:|---:|
+| Product IDs before product-table join | 7,263 | 365 |
+| Canonical GTINs after join, no cross-ID pooling | 5,951 | 297 |
+| Canonical GTINs after partial documented owner collapse | 4,925 | 127 |
+
+The last row is still an upper bound. Only a few high-frequency ownership
+aliases were independently checked. Unmapped names may represent aliases,
+platforms, distributors with common ownership or marketplace intermediaries.
+The partial map collapses the following documented brand families.
+
+- [EssilorLuxottica's 2024 universal registration document](https://www.essilorluxottica.com/api/getCapContent/?download=true&id=247386#page=14)
+  and [Target Optical agreement](https://www.essilorluxottica.com/en/newsroom/press-releases/essilorluxottica-renews-license-agreement-target-optical/)
+  identify the eyewear banners. Oakley Standard Issue is an [Oakley line](https://www.oakley.com/en-us/product/W0OO9253INS).
+- [DICK'S September 2025 acquisition announcement](https://investors.dicks.com/news/press-releases/news-details/2025/DICKS-Sporting-Goods-Completes-Acquisition-of-Foot-Locker/)
+  includes WSS. The [ScoreCard terms](https://www.dickssportinggoods.com/s/scorecard/scorecard-terms-and-conditions)
+  link its other banners including Going Going Gone and Public Lands.
+- [Wayfair's brand portfolio](https://www.aboutwayfair.com/leadership-bios)
+  includes Perigold, AllModern, Joss & Main and Birch Lane.
+
+For example the Oakley Holbrook XL lead (UPC 888392336491) had eight
+same-day labels including six EssilorLuxottica banners. Those six cannot
+count as six independent sellers. Do not infer absence of matching products
+from a title screen. Genuine matching leads exist in the archive.
+
+The dates with any GTIN achieving the partial 3+ screen were August 9,
+16, 20 and 21, 2026 (2, 20, 1,404 and 3,501 canonical product-days,
+respectively). The separation from the first to the last is 12 days.
+Only two canonical GTINs qualified on more than one day and neither on more
+than two. No 30-day holdout is supported by this release. No nonempty
+category field was present for the 3+ GTIN leads in the joined product
+records. Price levels and merchant alternatives were not used for fitting
+or scoring.
+
+### Product identity spot checks
+
+Four varied leads have stronger product-reference evidence than an
+unverified merchant-local SKU. These are exploratory selections from the
+4+ name screen, before owner and offer adjudication. They do not establish
+that all archived offers were for the same unit, available at the same
+time, new, or deliverable to a fixed place. The individual offer table
+does not contain a variant GTIN, condition, quantity or shipping market.
+Current indexed references cannot retrospectively repair missing fields.
+
+| Canonical GTIN (zero-padded) | Product-reference evidence | Remaining gap |
+|---|---|---|
+| 00722510035005 | [O'Keeffe's Working Hands](https://www.okeeffescompany.com/products/working-hands) and [Blick's UPC](https://www.dickblick.com/items/okeeffes-working-hands-hand-cream/) support the archived hand cream title. | Other four merchant records not independently linked to the 3.4 oz unit. |
+| 00680692102000 | [Numi Rooibos Chai](https://numitea.com/collections/tea-bags/products/rooibos-chai), [Vitacost's 18-bag listing](https://www.vitacost.com/products/numi-tea-organic-herbal-teasan-rooibos-chai-caffeine-free-18-non-gmo-tea-bags-1-71-oz-48-6-g-62708), and [World Market](https://www.worldmarket.com/p/numi-organic-rooibos-chai-tea-18-count-488358.html) support the product and size. | The manufacturer sells other pack sizes. Condition, exact archived sale unit and common destination remain unknown; other indexed references may be regional. |
+| 00192876886878 | [ASUS PA247CV](https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-pa247cv/) and [Abt's model and UPC](https://www.abt.com/ASUS-23.8-ProArt-Display-1080P-Full-HD-Monitor-PA247CV/p/163778.html) establish the monitor identity; [UnbeatableSale's index](https://unbeatablesale.com/monitors?pagenumber=2) also identifies the model. | The other archived offers could be different conditions or packages. |
+| 00746775054540 | [Mattel's W4729 record](https://service.mattel.com/us/productPopup.aspx?prodno=W4729&siteid=27), [Zoro's model and UPC](https://www.zoro.com/mattel-card-game-phase-10-multicolored-12-pc-multicolored-w4729/i/G316252152/) and [Books-A-Million's product identifier](https://www.booksamillion.com/p/Phase/Mattel/F746775054540) agree. | At least a third independent offer with established unit, condition and common destination is needed. |
+
+Exclude the inspected product identifiers and aliases from confirmation.
+Treat this entire dated release as development evidence, and use GTIN
+disjointness when selecting a later holdout. The new results overcome the
+earlier 100-row preview's zero candidate count, but not the prospective
+access and evidence requirements. The research question remains sequential
+merchant search. No prospective lock, extrapolation to consumer savings,
+adaptive score or collection request has been made.
+
+### Separate longitudinal source access check
+
+[PriceLens v1](https://doi.org/10.17632/jvkn4hsjgp.1) describes an online
+electronics price panel in Bangladesh with a CC BY 4.0 release. On December
+26 the public file-list API returned metadata for five documentation files
+after correcting the folder parameter. The advertised public download of
+CHECKS.md (file ID `7d2878fb-a619-4a82-80b6-4ae0fabedc8d`) returned HTTP 403.
+The separate folder-list request, launched by the same command, returned
+404. No documentation or price rows were downloaded. Record this refusal
+and do not repeat the file request or try alternate routes to those restricted
+files. Anonymous file retrieval has not been established for this source.
+The repository description alone does not establish same-product overlap,
+condition, stock or comparability. No scoring or substitution was made.
