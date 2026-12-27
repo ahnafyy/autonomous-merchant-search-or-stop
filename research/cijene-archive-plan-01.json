@@ -1,0 +1,52 @@
+{
+  "purpose": "Exploratory posted-price data coverage only; no policy scores, no confirmation; do not change original online claim",
+  "source": "https://www.cijene.dev/docs/",
+  "permission": "FAQ explicitly includes scientific research, archives anonymous",
+  "request_plan": {
+    "manifest": "https://api.cijene.dev/v0/list",
+    "dates": [
+      "2026-11-20",
+      "2026-12-23"
+    ],
+    "max_zip_bytes": 419430400,
+    "max_list_bytes": 1048576,
+    "min_gap_seconds": 2,
+    "retries": 0,
+    "stop_on_refusal": true
+  },
+  "selection": "Two preselected non-holiday weekdays, 33 days apart, after 2026-11-17 schema change; ZIP archives may be revised. Screen Zagreb listings, chain-specific IDs joined through checksum-valid GTIN, exact package and positive price, no assumption of availability. One location per chain chosen by price-blind stable ID; corporate ownership collapse and availability explicitly tracked. No raw archive committed.",
+  "archives": [
+    {
+      "date": "2026-11-20",
+      "url": "https://api.cijene.dev/v0/archive/2026-11-20.zip",
+      "bytes": 242317405,
+      "updated_by_provider": "2026-11-20T23:57:40+01:00",
+      "sha256": "3b8eea0b8f73482ed2995be666131f85ec55ccc899c7d6c28b635790bcaf6a67",
+      "retrieval_start_utc": "2026-12-27T13:59:22Z",
+      "retrieval_end_utc": "2026-12-27T13:59:37Z",
+      "receipt": "http=200 bytes=242317405 time=15.304224"
+    },
+    {
+      "date": "2026-12-23",
+      "url": "https://api.cijene.dev/v0/archive/2026-12-23.zip",
+      "bytes": 388545151,
+      "updated_by_provider": "2026-12-24T21:09:22+01:00",
+      "sha256": "ff11263870206e8ed3aed3f534077007201793571848911a16705f5a6235a5dc",
+      "retrieval_start_utc": "2026-12-27T13:59:43Z",
+      "retrieval_end_utc": "2026-12-27T14:00:03Z",
+      "receipt": "http=200 bytes=388545151 time=20.342178"
+    }
+  ],
+  "manifest_observation": {
+    "http_status": 200,
+    "date_range": [
+      "2025-05-15",
+      "2026-12-27"
+    ],
+    "archive_count": 592,
+    "sha256": "95fe40e5dcfe86880d1a11b1957e81bf8c159ba85d2bfc9ff4d09e97ba49de12",
+    "retrieval_start_utc": "2026-12-27T13:59:08Z",
+    "seconds": 5.891747,
+    "bytes": 78838
+  }
+}

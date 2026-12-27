@@ -926,3 +926,42 @@ IDs permit duplicate detection but do not establish separate owners.
 Report actual provider request latency separately from hypothetical per-seller
 cost. See `research/pricelists-public-read-01.json` for the bounded plan,
 timestamps and receipt digests. Do not repeat the four exploratory products.
+
+### December 27 · anonymous longitudinal price-list feasibility
+
+The [Croatian archive audit](cijene-public-price-audit.md) advances the
+permitted-source search beyond Shopify and the November Pricelists
+release. Scientific use and anonymous archive downloads are explicitly
+documented by the publisher. The manifest lists 592 daily files. Two
+preselected dates 33 days apart returned 200, matching advertised sizes;
+the reproducible audit pins their exact hashes. With eight chain labels,
+one fixed Zagreb location per chain and a conservative owner collapse,
+2,807 canonical GTINs show concordant title-visible sizes across at least
+three documented groups on both dates; 1,537 across four or more. Eighty
+have at least three exact normalized titles on both dates. Prices span
+food, beverages, cosmetics, cleaning and household labels and several
+EUR bands. These are **posted-price candidates**, not verified online
+variants or a complete 30-day panel. They are not confirmatory data.
+
+No three-owner deck has explicit availability in the main screen.
+An expanded offline stock screen of four chains finds 215 GTINs reaching
+three chain labels on both dates, but zero after shared procurement/group
+collapse. No result implies an absence of stocks in the wider market.
+No policy score or fee estimate was calculated. The two public archive
+files can be downloaded without credentials as of this audit; unchanged
+future access and permission to deposit the exact material are not
+established. Preserve the aggregate receipts/analysis, not the source
+files or individual prices, in the PR.
+
+The newest promising online evidence path is retailer-designated Croatian
+webshop CSV/XML: the official November rule and ministry guidance provide
+for machine comparison, and some sources explicitly publish availability.
+A bounded three-source check stopped at the first documented stable URL
+(HTTP 302, zero bytes, no redirect followed; two requests unattempted).
+This is not an explicit refusal. Record it before further work and use
+separately declared direct archive paths only, not retries of unchanged
+URLs. See the audit for source links and exact measures. Prior Shopify
+hold and permanent refusal list remain unchanged. Next examine
+documented stock-bearing direct webshop export sources, verify at least
+three independent owners and exact variant references, and assess
+anonymous reproducibility before starting new prospectively locked data.
