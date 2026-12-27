@@ -52,6 +52,7 @@ def test_conflicting_size_blocks_strict_screen():
 
 def test_archive_pins_and_duplicate_rejection(tmp_path):
     from zipfile import ZipFile
+
     from scripts.audit_cijene_archives import scan, select_stores
 
     path = tmp_path / "fixture.zip"

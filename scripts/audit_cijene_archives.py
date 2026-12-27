@@ -5,14 +5,14 @@ selection is independent of price. Archive bytes are pinned before reading.
 """
 import argparse
 import csv
+import io
+import json
+import re
+import unicodedata
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
-import io
-import json
 from pathlib import Path
-import re
-import unicodedata
 from zipfile import ZipFile
 
 # Conservative group mapping, independently documented in the accompanying
@@ -50,7 +50,8 @@ def canonical_gtin(value):
         return None
     # Exclude restricted circulation codes, variable-weight (leading 2),
     # all-zero identifiers and retailer-local numeric identifiers under 8 digits.
-    if not int(value) or value.startswith(("2", "02")) or value.zfill(14).startswith(("0000002", "020")):
+    if (not int(value) or value.startswith(("2", "02"))
+            or value.zfill(14).startswith(("0000002", "020"))):
         return None
     return value.zfill(14)
 
@@ -100,7 +101,7 @@ def store_prices(z, chain, sid):
             if len(row) != len(fields):
                 raise ValueError(f"Malformed {chain} price row")
             if row[store_index] == sid:
-                yield dict(zip(fields, row))
+                yield dict(zip(fields, row, strict=True))
 
 
 def select_stores(z, chains=CHAINS):
@@ -222,7 +223,8 @@ def screen(decks, owners=OWNERS):
              "exact_normalized_title_owner", "size_corroborated_owner",
              "size_and_explicit_stock_owner") for n in (3, 4)]
     groups = {k: groups[k] for k in keys}
-    return groups, dict(sorted(categories.items(), key=lambda item: (-item[1], item[0]))[:20]), dict(sorted(price_bands.items()))
+    top_categories = dict(sorted(categories.items(), key=lambda item: (-item[1], item[0]))[:20])
+    return groups, top_categories, dict(sorted(price_bands.items()))
 
 
 def audit(paths, expected, owners=OWNERS, chains=CHAINS):
