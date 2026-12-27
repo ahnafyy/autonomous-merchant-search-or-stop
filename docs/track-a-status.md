@@ -913,3 +913,16 @@ download returned HTTP 403 and the folder-list request returned 404.
 No source file or price row was obtained. Do not retry the refused file or
 seek an alternate route to it. This is distinct from the historical catalog
 denylist. The source remains ineligible for the review bundle.
+
+A four-call feasibility check of the separately documented Pricelists.org
+public read-only product API succeeded (all HTTP 200, zero refusals, no
+authentication or purchases). The four returned EANs matched the archive
+product records and 55 offers were returned, including 33 originally USD
+and explicitly in stock. No offer had a nonnull condition, destination
+country, shipping or last-seen field. Only four of these 33 had a last
+change since December 1. This is successful current retrieval of catalog
+records, with no evidence that all quotes were freshly observed. Merchant
+IDs permit duplicate detection but do not establish separate owners.
+Report actual provider request latency separately from hypothetical per-seller
+cost. See `research/pricelists-public-read-01.json` for the bounded plan,
+timestamps and receipt digests. Do not repeat the four exploratory products.

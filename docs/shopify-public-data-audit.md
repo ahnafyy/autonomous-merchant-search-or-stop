@@ -242,3 +242,53 @@ and do not repeat the file request or try alternate routes to those restricted
 files. Anonymous file retrieval has not been established for this source.
 The repository description alone does not establish same-product overlap,
 condition, stock or comparability. No scoring or substitution was made.
+
+### Bounded current public API feasibility, December 26
+
+The [developer documentation](https://pricelists.org/en/agent-docs) expressly
+offers a public, unauthenticated read API, including a product-ID GET that
+returns at most 50 offers and states a 60 requests/minute limit. The
+[terms](https://pricelists.org/en/terms) distinguish automated collection
+through the API from collection outside it. The paid API pricing matrix
+does not determine the documented public read route. No registration,
+purchase, paid plan, API key, write call or direct merchant query occurred.
+The general data license still needs source-specific review for a final
+deposit. This source is not Shopify; the Shopify collection hold and
+existing refusal list remain unchanged.
+
+The plan was four exact product IDs from the four spot checks above, one
+request each with at least 2.1 seconds between completed requests,
+no redirects and no retries. The request budget was entirely used. All
+four returned HTTP 200. Record the response receipt digests and actual
+request durations in
+`research/pricelists-public-read-01.json`. The receipt dates are December 27
+UTC, December 26 local. No refusal was recorded. These are actual retrieval
+durations for an aggregator (median 1,953.93 ms, range 1,478.79–2,401.12 ms),
+including response reading and JSON parsing. They are not independent
+seller response times or billing amounts. Actual billing is unknown.
+
+| Product lead | Returned offers | Explicit in-stock, original USD offers | Distinct merchant IDs among those |
+|---|---:|---:|---:|
+| Hand cream | 11 | 11 | 8 |
+| Tea | 12 | 9 | 9 |
+| Monitor | 7 | 7 | 6 |
+| Card game | 25 | 6 | 6 |
+
+Every product response returned the exact archived product ID and EAN.
+Some merchants had multiple records. Use the original currency field:
+the response normalizes displayed prices to USD even when the original
+currency differs. There were 55 returned offers in total, 33 in-stock
+original USD records, and no nonnull condition, target-country, shipping
+cost or last-seen timestamp across all 55. The API returns a last-changed
+and an updated timestamp; neither substitutes for the absent last-seen
+evidence. Only four of the 33 original USD in-stock records had last
+changed since December 1. This fresh read establishes actual accessibility
+and a richer schema with named merchant IDs. It does not establish fresh
+merchant quotes, condition, delivery market or independent ownership.
+Do not convert missing fields to a new-condition or US flag.
+
+All four products remain exploratory. Do not repeat this plan. For any
+later distinct developmental plan, require a documented path to observed
+date and per-seller unit, condition, country and independent owner; use
+the data access terms and declared request budget. No policies have been
+scored, and no raw API responses are committed.
