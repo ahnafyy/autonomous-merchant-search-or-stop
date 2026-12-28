@@ -707,3 +707,5 @@ the-courtauld-shop.myshopify.com  # Courtauld Shop pinned transport
 shop.rmg.co.uk  # 2026-12-26 personal use only, no established research or redistribution exception
 www.shop.rmg.co.uk  # Royal Museums Greenwich alias
 royal-museums-greenwich.myshopify.com  # Royal Museums Greenwich pinned transport
+protis.hr  # 2026-12-27 web research tool explicitly blocked by robots.txt, non-retryable; no direct attempt
+www.protis.hr  # Protis alias; permanent exclusion

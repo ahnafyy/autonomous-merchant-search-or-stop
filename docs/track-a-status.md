@@ -965,3 +965,45 @@ hold and permanent refusal list remain unchanged. Next examine
 documented stock-bearing direct webshop export sources, verify at least
 three independent owners and exact variant references, and assess
 anonymous reproducibility before starting new prospectively locked data.
+
+### December 27 evening · actual dated online offer archives
+
+Verified the preceding head `205f28c`: push 52120942846 and PR 52120947457
+both passed (227 Python, 71 JavaScript, four browser tests; 17-page
+anonymous manuscript; 29 input digests). No pilot jobs rerun.
+
+The [direct Croatian online price-list audit](croatian-webshop-audit.md)
+is a successful bounded read of six date-pinned webshop/catalog archive
+sources for the preselected December 23 day. All six metadata and six CSV
+GETs returned 200; archived CSVs total 13,486,045 bytes. Among 80,234
+parsed records there are 33,003 retained nonpromotional positive EUR
+source-label GTIN candidates. 979 canonical GTINs have posted prices
+at three or more labels and 61 at four or more. Exclude the unattributed
+marketplace and the counts become 87 and zero. All ten GTINs with three
+availability labels received a manual multilingual title check. Nine had
+compatible model cues and one HP model had inconsistent rated yield; some
+manufacturer/distributor references confirm exact identifiers or models.
+The stock-on-request label and unattributed marketplace leave zero
+three-label nonconflicting stock decks. These are meaningful matches,
+not independently verified available offers, and all remain exploratory.
+No policy effect or billing estimate is calculated. December 23 is one
+publisher date, not a new prospectively observed 30-day panel.
+
+Exact receipt and output hashes, source mapping, strict exclusions,
+coverage counts, manufacturer references and limits are persisted. Ten
+synthetic tests and Ruff passed; duplicate offline runs produced
+byte-identical aggregate JSON. No private CSVs, titles or per-offer
+prices are deposited. Actual measured archive transfer latency is
+reported separately from hypothetical search cost. An explicit
+non-retryable robots.txt block for Protis during source discovery is
+recorded in the permanent denylist (no direct attempt). No known refusals
+were retried. No new Shopify catalog collection.
+
+Next prioritize ADM, Links and HGSPOT's declared archives only where
+online store, stock field, independent owner, and public access can be
+established. Excetra is a separate stock-bearing appliance lead.
+Do not repeat the six unchanged files. Establish actual three-owner stock
+coverage and durable anonymous reviewer availability before collecting
+a new prospectively locked product/time sample. A Croatia EUR listed
+price experiment would require its own market/estimand and pre-score
+lock, not silently replace the USD online study. Maintain PR #21 in draft.
