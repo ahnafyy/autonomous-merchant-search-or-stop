@@ -1,4 +1,4 @@
-"""Offline coverage screening of the six 2026-12-23 webshop archives.
+"""Offline coverage screening of receipt-pinned 2026-12-23 webshop archives.
 
 This produces aggregates, not verified variant decks or a policy score.
 Run only on the exact receipt-pinned CSVs; never export individual offers.
@@ -12,10 +12,17 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
+from itertools import combinations
 from pathlib import Path
 
 # title, local ID, brand, price, barcode fields, promotion, availability, category
 SCHEMAS = {
+    "adm": (";", "Naziv", "Sifra", "Marka", "MaloprodajnaCijena",
+            ("Barkod",), "PosebniOblikProdaje", "Dostupnost", ""),
+    "racunala": (";", "Naziv", "Sifra", "Marka", "MaloprodajnaCijena",
+                 ("Barkod", "EAN"), "PosebniOblikProdaje", "", ""),
+    "centar": (";", "naziv", "sifra", "marka", "maloprodajna_cijena",
+               ("barkod",), "poseban_oblik_prodaje", "dostupnost", ""),
     "bukal": (";", "naziv", "sifra", "marka", "maloprodajna_cijena",
               ("barkod",), "posebni_oblik_prodaje", "dostupnost", "kategorija"),
     "futura": (";", "NazivRobe", "SifraRobe", "MarkaRobe", "MaloprodajnaCijena",
@@ -175,6 +182,37 @@ def overlaps(data, names):
     return dict(sorted(stats.items())), dict(sorted(bands.items()))
 
 
+def direct_stock_summary(data, names):
+    """Aggregate full, nonconflicting stock intersection; no individual offers."""
+    if len(names) < 3 or len(set(names)) != len(names) or set(names) - set(data):
+        raise ValueError("invalid declared stock-source subset")
+    common = set.intersection(*(set(data[n]) for n in names))
+    common = {
+        k for k in common if all(data[n][k]["stock_unambiguous"] for n in names)
+    }
+    pair_titles = {
+        f"{a}__{b}": sum(data[a][k]["title"] == data[b][k]["title"] for k in common)
+        for a, b in combinations(sorted(names), 2)
+    }
+    stats, bands = overlaps(
+        {n: {k: data[n][k] for k in common} for n in names}, names
+    )
+    return {
+        "labels": sorted(names),
+        "fully_intersecting_stock_label_gtins": len(common),
+        "counts": stats,
+        "upper_median_eur_bands": bands,
+        "pair_exact_normalized_title_counts": pair_titles,
+        "missing_brand_counts": {
+            n: sum(not data[n][k]["brand"] for k in common) for n in sorted(names)
+        },
+        "brand_counts_by_source": {
+            n: dict(sorted(Counter(data[n][k]["brand"] or "unknown" for k in common).items()))
+            for n in sorted(names)
+        },
+    }
+
+
 def audit(root, spec):
     data = {}
     reports = {}
@@ -190,7 +228,7 @@ def audit(root, spec):
     all_stats, bands = overlaps(data, sorted(data))
     # KomKom operates a marketplace; export has no seller attribution.
     restricted_stats, restricted_bands = overlaps(data, sorted(set(data) - {"komkom"}))
-    return {
+    result = {
         "stage": "development_only_online_posted_price_screen",
         "date": spec["collection_plan"]["date"],
         "per_source": reports,
@@ -199,6 +237,11 @@ def audit(root, spec):
         "excluding_unattributed_marketplace": restricted_stats,
         "excluding_unattributed_marketplace_upper_median_eur_bands": restricted_bands,
     }
+    if "direct_stock_source_subset" in spec:
+        result["direct_stock_source_subset"] = direct_stock_summary(
+            data, spec["direct_stock_source_subset"]
+        )
+    return result
 
 
 def main():

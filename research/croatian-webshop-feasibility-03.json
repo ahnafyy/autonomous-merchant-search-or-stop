@@ -1,0 +1,256 @@
+{
+  "all_source_labels": {
+    "available_label_2_plus": 3491,
+    "available_label_3_plus": 753,
+    "available_label_4_plus": 107,
+    "brand_corroborated_2_plus": 10489,
+    "brand_corroborated_3_plus": 2445,
+    "brand_corroborated_4_plus": 629,
+    "exact_title_2_plus": 6046,
+    "exact_title_3_plus": 413,
+    "exact_title_4_plus": 48,
+    "nonconflicting_stock_label_2_plus": 3233,
+    "nonconflicting_stock_label_3_plus": 610,
+    "nonconflicting_stock_label_4_plus": 94,
+    "posted_2_plus": 13588,
+    "posted_3_plus": 3522,
+    "posted_4_plus": 1090
+  },
+  "all_source_labels_upper_median_eur_bands": {
+    "100_to_under_500": 1147,
+    "25_to_under_100": 1143,
+    "500_or_more": 349,
+    "under_25": 883
+  },
+  "date": "2026-12-23",
+  "direct_stock_source_subset": {
+    "brand_counts_by_source": {
+      "adm": {
+        "anker": 1,
+        "apple": 1,
+        "epson": 8,
+        "jbl": 19,
+        "lexip": 3,
+        "logitech": 3,
+        "mercusys": 4,
+        "samsung": 5,
+        "sbox": 48,
+        "white shark": 37,
+        "xiaomi": 1
+      },
+      "bukal": {
+        "unknown": 130
+      },
+      "centar": {
+        "apple": 1,
+        "epson": 8,
+        "jbl": 19,
+        "logitech": 3,
+        "mercusys": 4,
+        "samsung": 5,
+        "sbox": 48,
+        "soundcore by anker": 1,
+        "steelplay": 3,
+        "white shark": 37,
+        "xiaomi": 1
+      }
+    },
+    "counts": {
+      "available_label_2_plus": 130,
+      "available_label_3_plus": 130,
+      "available_label_4_plus": 0,
+      "brand_corroborated_2_plus": 126,
+      "brand_corroborated_3_plus": 0,
+      "brand_corroborated_4_plus": 0,
+      "exact_title_2_plus": 94,
+      "exact_title_3_plus": 7,
+      "exact_title_4_plus": 0,
+      "nonconflicting_stock_label_2_plus": 130,
+      "nonconflicting_stock_label_3_plus": 130,
+      "nonconflicting_stock_label_4_plus": 0,
+      "posted_2_plus": 130,
+      "posted_3_plus": 130,
+      "posted_4_plus": 0
+    },
+    "fully_intersecting_stock_label_gtins": 130,
+    "labels": [
+      "adm",
+      "bukal",
+      "centar"
+    ],
+    "missing_brand_counts": {
+      "adm": 0,
+      "bukal": 130,
+      "centar": 0
+    },
+    "pair_exact_normalized_title_counts": {
+      "adm__bukal": 7,
+      "adm__centar": 7,
+      "bukal__centar": 94
+    },
+    "upper_median_eur_bands": {
+      "100_to_under_500": 20,
+      "25_to_under_100": 48,
+      "500_or_more": 1,
+      "under_25": 61
+    }
+  },
+  "excluding_unattributed_marketplace": {
+    "available_label_2_plus": 1443,
+    "available_label_3_plus": 161,
+    "available_label_4_plus": 3,
+    "brand_corroborated_2_plus": 8598,
+    "brand_corroborated_3_plus": 1344,
+    "brand_corroborated_4_plus": 173,
+    "exact_title_2_plus": 4552,
+    "exact_title_3_plus": 62,
+    "exact_title_4_plus": 9,
+    "nonconflicting_stock_label_2_plus": 1183,
+    "nonconflicting_stock_label_3_plus": 130,
+    "nonconflicting_stock_label_4_plus": 0,
+    "posted_2_plus": 11297,
+    "posted_3_plus": 2203,
+    "posted_4_plus": 468
+  },
+  "excluding_unattributed_marketplace_upper_median_eur_bands": {
+    "100_to_under_500": 650,
+    "25_to_under_100": 732,
+    "500_or_more": 167,
+    "under_25": 654
+  },
+  "per_source": {
+    "adm": {
+      "availability_field_values": {
+        "dostupno": 6640
+      },
+      "counts": {
+        "available_label": 6640,
+        "candidate_gtins": 6640,
+        "duplicate_gtin_keys": 9,
+        "duplicate_gtin_rows": 18,
+        "no_unambiguous_valid_gtin": 882,
+        "parsed_records": 7679,
+        "promotional_or_ambiguous": 139,
+        "valid_gtin_records": 6797
+      }
+    },
+    "bukal": {
+      "availability_field_values": {
+        "dostupno": 2854,
+        "nedostupno": 788
+      },
+      "counts": {
+        "available_label": 2854,
+        "candidate_gtins": 2854,
+        "explicit_unavailable": 788,
+        "no_unambiguous_valid_gtin": 1434,
+        "parsed_records": 5267,
+        "promotional_or_ambiguous": 191,
+        "valid_gtin_records": 3833
+      }
+    },
+    "centar": {
+      "availability_field_values": {
+        "dostupno": 8617,
+        "nedostupno": 4491
+      },
+      "counts": {
+        "available_label": 8617,
+        "candidate_gtins": 8617,
+        "duplicate_gtin_keys": 67,
+        "duplicate_gtin_rows": 136,
+        "explicit_unavailable": 4491,
+        "no_unambiguous_valid_gtin": 3109,
+        "parsed_records": 16353,
+        "valid_gtin_records": 13244
+      }
+    },
+    "cyber": {
+      "availability_field_values": {
+        "dostupno": 2720,
+        "nedostupno": 597
+      },
+      "counts": {
+        "available_label": 2720,
+        "available_label_but_on_request": 2720,
+        "candidate_gtins": 2720,
+        "duplicate_gtin_keys": 50,
+        "duplicate_gtin_rows": 101,
+        "explicit_unavailable": 597,
+        "missing_title_or_local_id": 3,
+        "no_unambiguous_valid_gtin": 1087,
+        "parsed_records": 4508,
+        "valid_gtin_records": 3421
+      }
+    },
+    "fibar": {
+      "availability_field_values": {
+        "unknown": 15651
+      },
+      "counts": {
+        "availability_unknown": 15651,
+        "candidate_gtins": 15651,
+        "duplicate_gtin_keys": 43,
+        "duplicate_gtin_rows": 86,
+        "no_unambiguous_valid_gtin": 16424,
+        "parsed_records": 33742,
+        "promotional_or_ambiguous": 1581,
+        "valid_gtin_records": 17318
+      }
+    },
+    "futura": {
+      "availability_field_values": {
+        "unknown": 2679
+      },
+      "counts": {
+        "availability_unknown": 2679,
+        "candidate_gtins": 2679,
+        "duplicate_gtin_keys": 33,
+        "duplicate_gtin_rows": 67,
+        "no_unambiguous_valid_gtin": 13622,
+        "parsed_records": 16368,
+        "valid_gtin_records": 2746
+      }
+    },
+    "komkom": {
+      "availability_field_values": {
+        "dostupno": 9099,
+        "nedostupno": 4402
+      },
+      "counts": {
+        "available_label": 9099,
+        "candidate_gtins": 9099,
+        "explicit_unavailable": 4402,
+        "no_unambiguous_valid_gtin": 3355,
+        "parsed_records": 17698,
+        "promotional_or_ambiguous": 842,
+        "valid_gtin_records": 14343
+      }
+    },
+    "mp": {
+      "availability_field_values": {},
+      "counts": {
+        "candidate_gtins": 0,
+        "no_unambiguous_valid_gtin": 2651,
+        "parsed_records": 2651
+      }
+    },
+    "racunala": {
+      "availability_field_values": {
+        "unknown": 29569
+      },
+      "counts": {
+        "availability_unknown": 29569,
+        "candidate_gtins": 29569,
+        "duplicate_gtin_keys": 2071,
+        "duplicate_gtin_rows": 4649,
+        "missing_title_or_local_id": 17,
+        "no_unambiguous_valid_gtin": 26280,
+        "parsed_records": 61257,
+        "promotional_or_ambiguous": 742,
+        "valid_gtin_records": 34977
+      }
+    }
+  },
+  "stage": "development_only_online_posted_price_screen"
+}

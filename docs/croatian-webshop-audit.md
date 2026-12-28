@@ -1,5 +1,9 @@
 # Croatian online price-list feasibility · December 27, 2026
 
+**Update:** the supplementary three-source read below establishes 130
+three-operator stock-label candidate GTINs. The initial six-source counts
+remain preserved as the first-stage audit, not the current coverage result.
+
 **Development only; no policy evaluation, no new confirmatory observations.**
 This follows the [supermarket archive audit](cijene-public-price-audit.md).
 Unlike the supermarket files, several exports are explicitly labeled as
@@ -156,7 +160,8 @@ only, no archive requests made to them. A targeted public search for
 Protis returned an explicit non-retryable robots.txt block; no direct
 request was attempted. The domain and www alias are permanently added
 to the denylist; do not seek another route. [Excetra](https://excetrashop.hr/content/8-cjenik)
-has an explicit stock and barcode schema and broader appliance assortment;
+had a stock field in an indexed older description, but its current
+publisher specification omits availability; deprioritize that source;
 [Zentro](https://zentro.hr/pages/cjenik) has a stock-bearing public
 price-list page but its storefront is Shopify and the Catalog restriction
 remains. Do not call the Shopify Catalog or use a generic catalog
@@ -171,3 +176,116 @@ market and estimand from the original USD online study, requiring
 explicit scope and frozen costs and inclusion rules before any scoring.
 Preserve all previous exploratory/pilot exclusions. A single date has
 not met the 30-day observation or precision requirements.
+
+## Supplementary direct reads · December 27 evening
+
+The original six-file screen above lacked three nonconflicting stock
+labels. Rather than request the same sample again, we accessed three more
+explicitly designated electronics webshop archives for the same fixed
+development date. The [supplementary receipt ledger](../research/croatian-webshop-read-03.json)
+records two bounded plans for ADM and then Računala.hr/Centar Tehnike,
+their publication and exact linked archive URLs, six successful HTTP 200
+GETs, timestamps, hashes and transfer durations. These three CSV files
+total 9,762,472 bytes (3.50–5.36 seconds per CSV GET), not checkout or
+per-offer timing. No refusal, retries, redirects, private credentials,
+or additional request to the six already downloaded archives.
+
+| New source | Parsed | Retained price candidates | Positive availability label | Owner evidence |
+| --- | ---: | ---: | ---: | --- |
+| [ADM](https://www.adm.hr/Cjenik/) | 7,679 | 6,640 | 6,640 | [Acquisitum Magnum, FINA](https://infobiz.fina.hr/tvrtka/acquisitum-magnum-d-o-o/OIB-89836623071) |
+| [Centar Tehnike](https://www.centar-tehnike.hr/cjenik-proizvoda/) | 16,353 | 8,617 | 8,617 | [Contact/legal entity](https://www.centar-tehnike.hr/kontakt/), [FINA registry](https://infobiz.fina.hr/tvrtka/centar-tehnike-d-o-o/OIB-95735819993) |
+| [Računala.hr](https://www.racunala.hr/Cjenik/) | 61,257 | 29,569 | unknown | [Bits And Bytes, FINA](https://infobiz.fina.hr/tvrtka/bits-and-bytes-d-o-o/OIB-17235438781) |
+
+ADM has an availability field, every exported row marked available.
+Centar has both available and unavailable rows; 4,491 unavailable rows
+are excluded after previous filters. The Računala.hr archive has no
+availability column. All units in the three new archives are listed as
+pieces. This still does not establish single-pack manufacturer contents,
+condition, destination, immediate fulfillment or purchase eligibility.
+Publication pages advertise time-limited access (ADM 30 days,
+Računala.hr 15 days after replacement); anonymous durable preservation
+is still unresolved.
+
+Across all nine labels, the aggregate [expanded screen](../research/croatian-webshop-feasibility-03.json)
+contains 165,523 parsed rows and 77,829 retained source-label candidates.
+It finds 3,522 GTINs with posted prices at three or more labels and 1,090
+at four or more. Excluding KomKom, the respective counts are 2,203 and
+468. More importantly, **130 distinct, checksum-valid GTINs now have
+positive, nonconflicting availability labels and posted prices in
+all three of Bukal, ADM and Centar Tehnike's webshop-designated files**.
+Without KomKom, there is still no four-label intersection with
+nonconflicting stock. Three source labels with availability, including
+some flagged on request, would overstate the size of usable coverage.
+
+Reviewed the public company-member and representative sections of the
+[FINA Bukal](https://infobiz.fina.hr/tvrtka/bukal-elektronika-d-o-o/OIB-42520462368),
+[ADM](https://infobiz.fina.hr/tvrtka/acquisitum-magnum-d-o-o/OIB-89836623071)
+and [Centar](https://infobiz.fina.hr/tvrtka/centar-tehnike-d-o-o/OIB-95735819993)
+records. The named members and representatives do not overlap between
+these three business entities. We do not publish individual names.
+This is stronger evidence of distinct operating/ownership groups than
+domain names alone, not a full beneficial-ownership or supply-chain
+audit. Distinct owners do not imply independent price or stock processes.
+
+All 390 titles across the 130 triple-label candidates were inspected
+locally for model and variant cues. They include TV and monitor mounts,
+gaming furniture, audio/headphones, computer peripherals, bags, printer
+ink, chargers and network switches. The shared GTIN and model cues are
+substantive evidence of overlap, rather than merely similar category
+names. Exact normalized titles agree across all three for only seven
+GTINs, but Bukal and Centar's titles agree exactly for 94. Bukal leaves
+the separate brand field empty for all 130, which explains the zero
+three-field brand corroboration statistic. ADM and Centar agree on the
+nonempty brand field for 126; the four naming differences include a
+brand/sub-brand distinction and three branded collaboration products.
+SBOX (48) and White Shark (37) represent 85 of 130 candidates; a
+[distributor's catalog page](https://smit-electronic.hr/en/downloads)
+lists both brands. Shared text and brand concentration motivate a
+supplier-source dependence analysis, not an assumption of independent
+price processes or proof that these retailers share actual stock.
+
+Upper-median EUR price bands within the 130 are 61 under 25, 48 at
+25–under 100, 20 at 100–under 500, and one at 500+.
+The manual title review found important caveats, notably:
+[JBL Tune 530C](https://www.jbl.com/TUNE530C-USB-C.html) is wired USB-C
+according to the manufacturer; two Bukal color variants are described
+as Bluetooth. [Mercusys MS108](https://www.mercusys.com/en/product/switch/ms108/v3/)
+and [MS108G](https://www.mercusys.com/en/product/switch/ms108g/v1/) have
+different speed capabilities; a source title includes the gigabit
+suffix alongside 10/100 wording. The SBOX PLB-4269T-2 support range
+differs between titles ([manufacturer reference](https://sbox.biz/en/wall-stand-sbox-plb-4269t-2)).
+The JBL Flip 7 red title has inconsistent IP67/IP68 wording.
+These are specific cases for exclusion/review, not evidence that the
+entire intersection is mismatched. On the positive side,
+[Epson C13T03V14A](https://www.epson.eu/en_EU/products/ink-and-paper/ink-consumables/101-ecotank-black-ink-bottle/p/22054)
+matches the black 127 ml ink model/volume cues, and
+[Logitech 960-001592](https://www.logitech.com/en-ch/products/webcams/brio-105-business-webcam.960-001592.html)
+corroborates the Brio 105 model. Neither is a verification of condition,
+inventory or final delivered cost. This manual exercise is not a blinded
+independent full-variant validation; no candidate is admitted to a
+confirmatory sample.
+
+The offline script now also supports the three new schemas and an
+explicit, declared three-source stock intersection diagnostic. All nine
+exact CSVs can be placed together under source-label filenames and
+processed using the same reproduction command above with
+`croatian-webshop-read-03.json`. Two offline runs matched byte for byte
+(SHA-256 `6e8460b5a7589d64460e6fc0fda9073f5d45e8a60e8b9ef25824a786a8f38a48`);
+running the first-stage ledger still produces its original digest. Eleven
+synthetic tests and Ruff pass. No CSV, per-row titles or price arrays
+are released. No policy score was generated.
+
+**Next:** use the 130 development candidates only for defining error
+taxonomy, stock and owner checks and prospective clustered precision.
+All are excluded from the eventual holdout. Seek at least one further
+stock-bearing separately owned webshop, using only a bounded new
+declared source; Links' page points to a designated external
+price-list publisher and HGSPOT's search-indexed page describes store
+lists, but the latter's page was not accessible in the web research
+tool. Do not try to bypass any refusal or substitute physical store
+files. Excetra's live description lists barcode/EAN but not availability
+despite older indexed text. Deprioritize. Expand to less concentrated
+brands and groups; use fresh unrelated GTINs once the permission and
+anonymous replication route is established, then freeze prospective
+inclusion, actual observation dates, costs, comparison and sample size.
+The nine same-date files remain development, not a longitudinal cohort.

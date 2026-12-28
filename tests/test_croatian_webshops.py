@@ -4,7 +4,14 @@ from decimal import Decimal
 
 import pytest
 
-from scripts.audit_croatian_webshops import canon, decimal_price, overlaps, row_gtin, scan
+from scripts.audit_croatian_webshops import (
+    canon,
+    decimal_price,
+    direct_stock_summary,
+    overlaps,
+    row_gtin,
+    scan,
+)
 
 
 def test_gtins_are_canonical_and_checksum_checked():
@@ -72,3 +79,27 @@ def test_posted_price_not_equivalent_to_available_stock():
     assert narrowed["posted_3_plus"] == 1
     assert narrowed["available_label_3_plus"] == 0
     assert narrowed["nonconflicting_stock_label_2_plus"] == 0
+
+
+def test_direct_stock_intersection_and_exact_title_dependence():
+    row = {
+        "title": "brand model red", "brand": "brand", "price": Decimal("50"),
+        "available_label": True, "stock_unambiguous": True,
+    }
+    data = {
+        "a": {"one": row, "two": row},
+        "b": {"one": row | {"brand": ""}, "two": row},
+        "c": {
+            "one": row | {"title": "model red"},
+            "two": row | {"stock_unambiguous": False},
+        },
+    }
+    summary = direct_stock_summary(data, ["a", "b", "c"])
+    assert summary["fully_intersecting_stock_label_gtins"] == 1
+    assert summary["missing_brand_counts"] == {"a": 0, "b": 1, "c": 0}
+    assert summary["pair_exact_normalized_title_counts"] == {
+        "a__b": 1, "a__c": 0, "b__c": 0,
+    }
+    assert summary["counts"]["posted_3_plus"] == 1
+    with pytest.raises(ValueError, match="invalid declared stock-source"):
+        direct_stock_summary(data, ["a", "b", "b"])

@@ -1007,3 +1007,36 @@ coverage and durable anonymous reviewer availability before collecting
 a new prospectively locked product/time sample. A Croatia EUR listed
 price experiment would require its own market/estimand and pre-score
 lock, not silently replace the USD online study. Maintain PR #21 in draft.
+
+#### Same-evening follow-up · three separately registered webshop operators
+
+Additional bounded reads of ADM, Centar Tehnike and Računala.hr's
+preselected December 23 webshop archives all returned 200 (six new
+metadata/CSV GETs, 9,762,472 CSV bytes). No repeat of the prior six CSVs.
+The expanded nine-label audit contains 165,523 parsed rows, 77,829
+retained source-label price candidates, 3,522 distinct GTINs at three+
+labels and 1,090 at four+ (2,203 and 468 without KomKom).
+**130 GTINs have positive nonconflicting availability labels and posted
+prices in all three of Bukal, ADM and Centar Tehnike's online files.**
+FINA registry member and representative entries do not overlap between
+those distinct legal entities; no beneficial ownership or shared-supply
+independence is inferred. There are no four-label nonconflicting
+stock intersections after excluding KomKom.
+
+Inspected all 390 titles in those 130 decks. Titles often specify
+equivalent manufacturer models despite differing language/wording; a
+blank Bukal brand field explains failed three-way brand agreement.
+Seven have identical normalized titles at all three, 94 at Bukal and
+Centar. SBOX/White Shark account for 85 of the 130 products and are
+listed together by a distributor. Several precise title/spec disputes
+(JBL wired vs Bluetooth, IP rating, Mercusys model suffix and mount
+range) require exclusion or resolution. This is an actual positive
+stock-label coverage result, not checkout proof or a validated
+confirmatory cohort. Price ranges and category examples, source
+references, exact receipts, and remaining uncertainty are in the
+[expanded webshop audit](croatian-webshop-audit.md#supplementary-direct-reads--december-27-evening).
+Eleven focused synthetic tests, Ruff and same-byte reproduction pass;
+the prior six-source output is unchanged. No raw data in public changes.
+Next: fourth stock-bearing operator, diverse unrelated fresh GTINs,
+anonymous durable access and prospective lock; do not repeat the
+development cohort or score it. Scope/currency must not change silently.
