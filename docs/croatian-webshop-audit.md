@@ -289,3 +289,152 @@ brands and groups; use fresh unrelated GTINs once the permission and
 anonymous replication route is established, then freeze prospective
 inclusion, actual observation dates, costs, comparison and sample size.
 The nine same-date files remain development, not a longitudinal cohort.
+
+## December 28 · fresh publisher day, a barcode-field diagnosis
+
+Two bounded preselected plans advanced the fourth-operator search on a
+new publisher date, December 28. The [receipt ledger](../research/croatian-webshop-read-04.json)
+records all eight metadata reads and four exact date-pinned online CSV
+reads, including timestamps, status, byte counts, and SHA-256 digests.
+No December 23 archive was fetched again. Ten GETs succeeded (six
+metadata and four archive GETs), one returned 503 (Mikronis; stop, no
+retry), and Harvey Norman's designated price-list host returned **403**.
+That host and its storefront aliases are permanently excluded; do not
+seek another route. No redirects or retries occurred. The Links
+[designated archive index](https://app.store-explorer.com/cjenici/links)
+returned 200 but did not expose a literal dated archive link in its
+HTML; no undocumented API was called. The Futura publisher now lists
+dated all-outlet CSVs only; the previous schema lacks availability, so
+no further Futura CSV was requested. The Zentro file is a literal
+date-pinned regulatory price-list download designated by its own public
+page, **not** a Shopify Catalog API request. The Catalog hold stays in
+force.
+
+| Source | Parsed records | Strict price candidates | Positive stock labels |
+| --- | ---: | ---: | ---: |
+| [Elipso](https://www.elipso.hr/cjenici/) | 10,933 | 10,727 | unknown |
+| [Chipoteka](https://www.chipoteka.hr/cjenici/) | 9,515 | 298 | unknown |
+| [Zentro](https://zentro.hr/pages/cjenik) | 559 | 487 | 487 |
+| [Printmedia](https://printmedia.hr/cjenik/) | 8 | 0 | 0 qualifying GTINs |
+
+The four archive transfers contain 2,340,597 bytes and take
+3.61–8.82 seconds each. These are actual full-file transfers; they are
+not individual merchant-query latency or charges. The strict
+[aggregate](../research/croatian-webshop-feasibility-04.json) covers
+21,015 parsed records and 11,512 retained source-label candidates.
+All 47 strict two-label overlaps are between Elipso and Chipoteka;
+39 have matching nonempty normalized brand fields. No exact normalized
+titles agree. There is no three-label overlap or two-label
+nonconflicting stock intersection in these four files. This is not a
+zero-stock finding in the market. These two largest CSVs have no stock
+column. Zentro's 559 lines span household, garden, toys, sports and
+small appliances, with 487 retained positive-label GTINs concentrated in
+different brands from the earlier electronics triple. Printmedia's eight
+rows have positive raw availability labels but lack usable canonical
+GTINs. Neither shares retained keys with the other two sources.
+Do not read the known three electronics archives again for this
+disjoint set.
+
+Legal entity evidence: [E PLUS d.o.o.](https://infobiz.fina.hr/tvrtka/e-plus-d-o-o/OIB-93923226222)
+(Elipso) and [Z - EL d.o.o.](https://infobiz.fina.hr/tvrtka/z-el-d-o-o/OIB-11374156664)
+(Chipoteka) have distinct registration numbers and no overlapping
+named company members/representatives in the reviewed public records.
+[Zentro Trade d.o.o.](https://zentro.hr/pages/contact) and
+[Printmedia d.o.o.](https://printmedia.hr/kontakt/) identify their
+operators. This does not establish ultimate beneficial ownership,
+shared supplier independence, or fulfillment.
+
+### Why the titles matter: mislabeled secondary identifiers
+
+Inspection of the actual Chipoteka header and rows exposes a specific
+retrieval problem, not a lack of common products. Of 9,515 records,
+7,848 have a checksum-valid first barcode and a noncanonical second
+field labeled EAN; 6,492 of those second values are not ASCII digit-only.
+Many are manufacturer-model strings rather than GTINs. Separately, 31
+rows have two valid but different canonical IDs; they must remain
+excluded. The strict screen deliberately requires agreement between
+supplied fields, retaining only 298 Chipoteka candidates.
+
+A separately named **nonadmitting diagnostic** accepts a valid first
+barcode when the secondary field looks like a model string rather than
+a GTIN or GTIN-shaped token. It rejects two conflicting valid IDs, and
+still applies duplicate, positive price and indicated-sale exclusions.
+This broadens Chipoteka's retrieval leads to 7,141 and Elipso/Chipoteka
+common leads to **798 distinct keys (751 more than strict)**, of which
+709 have matching nonempty normalized brands. Other pairs have zero.
+None has two positive availability labels. This does not modify the
+strict screening counts, the canonical matching rule used for policy
+evaluation, or admission to confirmation. Blank sale markers are
+treated as no indicated special sale, not as verified checkout prices.
+
+Inspected both titles of all 47 strict pairs and a 30-key seeded sample
+from the 751 additional pairs (Python random.Random(20261228), sample
+of sorted canonical keys, without looking at their prices to select).
+This brings the title inspection to 154 titles. Numerous examples have
+matching model and variant cues despite no identical normalized title:
+Nintendo Switch OLED neon red/blue, Xiaomi TV Stick 4K second generation,
+Logitech K250, Ariete four-litre fryer, JBL Flip Essential 2, Logitech
+M171 white, and several videogames and accessories. Manufacturer
+references corroborate the [Xiaomi generation](https://www.mi.com/global/product/xiaomi-tv-stick-4k-2nd-gen/specs/),
+[Logitech model](https://www.logitech.com/en-us/shop/p/k250),
+and [Ariete 4L/1400W specifications](https://www.ariete.net/en/script/product-sheet/id/ariete-air-fryer-4633-03#page=2).
+These spot checks support compatible product lines, not exact barcode
+binding for every regional SKU, pack or condition.
+
+Actual discrepancies matter: a strict Redragon K530 PRO pair names red
+versus brown switches ([manufacturer distinguishes them](https://redragonshop.com/products/draconic-k530));
+one additional TP-Link pair describes powerline versus a
+[TL-WA860RE range extender](https://www.tp-link.com/us/home-networking/range-extender/tl-wa860re/);
+a USB audio adapter pair differs in stated cable length. Ambiguous game
+media (download code vs cartridge), color and pack counts must also be
+resolved, not guessed. This is a contextual title inspection rather
+than an independent blinded estimate of matching accuracy. It supports
+Ahnaf's observation that many apparently mismatched titles are genuine
+common-product leads. Neither the 47 nor 798 is an admitted deck count.
+
+### Access and exclusion implications
+
+The [November 16 Croatian rule, Article 3(2), (6) and Article 5](https://narodne-novine.nn.hr/clanci/sluzbeni/2026_11_132_1584.html)
+requires accessible machine-readable retail price lists, with an
+archive minimum of 15 days after replacement. Availability is not a
+required field in that updated schema. Thus the observed stock-less
+exports and short retention are not collection-code failures.
+The regulation enables automated price reads but does not by itself
+establish indefinite anonymous archival access or redistribution rights.
+[Price.download's documentation](https://price.download/en/api)
+describes key-based access, even for the free tier, and
+[history](https://price.download/en/api/history) describes changes and
+carried-forward prices, not independent daily stock observations.
+No key was requested, no account was created and no API call made.
+Do not substitute that history for verified daily seller inventories.
+
+The four source bytes are temporary local inputs; the prior December 23
+raw sources were not present in this run's scratch workspace. Do not
+claim that receipt hashes alone reconstruct data. A **private
+exclusion-only checkpoint** named `Track-A webshops exclusion witness
+2026-12-28.json` was saved in the owner's Library (18,529 distinct
+canonical barcode digests covering all valid barcode fields from these
+four files, including discarded rows and disagreements; SHA-256
+`ca1105dd8a57d444f204f890c94c9881120549b7b729bbfac4fd83f6e446116f`).
+It contains no prices, titles, offers or raw identifiers. It is
+not a public artifact, a complete historical exclusion register, a
+reviewer access route, or permission to deposit the exports.
+For a future lock, recover prior immutable cohorts' exclusions or
+prove disjoint product families; test each proposed canonical key
+against the private witness using the documented transform. Do not
+expose the witness or author-linked storage identifiers in anonymous
+materials.
+
+Reproduce the fourth screen with the same command as above, substituting
+`croatian-webshop-read-04.json` and its four exact CSV files.
+Two offline runs are byte-identical (aggregate SHA-256
+`67aaa4119c8eab191cec9b3c56956b4f1ab31c57f2be09d9384ee7c0009a7bbb`).
+Thirteen targeted synthetic tests and Ruff pass. Previous schemas and
+strict matching semantics remain intact (the prior raw inputs were
+not available locally to rerun). No policy scores calculated. Before
+additional collection, narrow to a new seller demonstrably publishing
+both online availability and overlapping model families, or a new
+immutable licensed longitudinal source. A different market or posted-
+price-only design cannot silently substitute for the prospective
+online-availability estimand. Preserve the original historic evidence
+and do not repeat unchanged sample files.

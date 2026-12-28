@@ -1040,3 +1040,57 @@ the prior six-source output is unchanged. No raw data in public changes.
 Next: fourth stock-bearing operator, diverse unrelated fresh GTINs,
 anonymous durable access and prospective lock; do not repeat the
 development cohort or score it. Scope/currency must not change silently.
+
+### December 28 · fresh publisher date and a specific matching improvement
+
+Verified prior head `5bd3356`: push 52208702985 and PR 52208708833
+passed (238 Python tests; checked previous jobs and four push artifacts).
+No pilot collection was repeated. PR #21 remains the sole cumulative draft.
+
+The [new read ledger](../research/croatian-webshop-read-04.json) and
+[expanded audit](croatian-webshop-audit.md#december-28--fresh-publisher-day-a-barcode-field-diagnosis)
+record eight bounded metadata GETs and four dated December 28 webshop
+CSV GETs; ten HTTP 200s, one 503, one 403. Permanently excluded Harvey
+Norman Croatia's refused price-list host and storefront aliases. No
+Shopify Catalog calls, redirects or retries. No December 23 files
+re-downloaded. The four online files have 21,015 parsed records and
+11,512 strictly retained source-label price candidates. 47 shared
+canonical GTINs, all Elipso/Chipoteka, have paired posted prices; both
+exports omit stock. Zentro contributes 487 positive stock-label
+candidate GTINs but no overlap with the other new sources. Neither
+Futura's all-outlet list nor Links' HTML index justified another read.
+
+Chipoteka's mislabeled EAN field contains apparent manufacturer-model
+strings: a diagnostic that relaxes only non-GTIN-shaped secondary
+fields yields **798 paired leads versus 47 strictly**, not verified
+decks. A second plausible GTIN is never ignored. Inspected all 94
+strict-pair titles and 60 seeded additional-pair titles, finding many
+compatible models and concrete option/spec discrepancies. No new
+three-owner stock deck or policy estimate was obtained. The earlier
+130 triple-stock leads remain developmental; no dilution with repeated
+dates or a stock-less file.
+
+The updated [Croatian rule](https://narodne-novine.nn.hr/clanci/sluzbeni/2026_11_132_1584.html)
+does not require availability and requires archive availability for
+15 days after replacement; this explains structural missingness and
+why successful reads alone do not guarantee anonymous durable inputs.
+Price.download's keyed API and price-change history do not establish
+anonymous timed seller-stock evidence. No account or query made.
+The Dec 23 raw source files were not in this run's scratch workspace;
+do not claim that digests suffice to recreate them. A private
+exclusion-only witness of 18,529 canonical identifier digests from the
+four Dec 28 sources is retained in the owner's Library (exact file name
+and digest in audit). No price or title data retained in that witness or
+public PR. Before locking, verify all prior exclusions, not only this
+checkpoint. Thirteen focused synthetic tests, Ruff and same-byte
+aggregate reproduction passed.
+
+**Next concrete decision gate:** seek a verifiably stock-bearing
+independent fourth operator with a comparable product family or a new
+immutable, reusable, genuinely longitudinal offer archive. Do not
+accumulate further non-stock price-only files or repeat unchanged
+sources just to increase counts. Establish sustained anonymous
+access/release rights and complete disjoint exclusions before the
+prospective sample lock. No silent currency/market or estimand change;
+the rolling Track A route is preferable to an unsupported January
+submission. No claim of final readiness.

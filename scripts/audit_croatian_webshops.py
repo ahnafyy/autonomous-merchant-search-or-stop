@@ -1,4 +1,4 @@
-"""Offline coverage screening of receipt-pinned 2026-12-23 webshop archives.
+"""Offline coverage screening of receipt-pinned webshop archives.
 
 This produces aggregates, not verified variant decks or a policy score.
 Run only on the exact receipt-pinned CSVs; never export individual offers.
@@ -34,6 +34,14 @@ SCHEMAS = {
     "fibar": (",", "NAZIV PROIZVODA", "ŠIFRA PROIZVODA", "MARKA PROIZVODA",
               "MALOPRODAJNA CIJENA", ("BARKOD",),
               "MPC ZA VRIJEME POSEBNOG OBLIKA PRODAJE", "", "KATEGORIJA PROIZVODA"),
+    "elipso": (";", "Naziv", "Šifra", "Marka", "Cijena",
+               ("Barkod", "EAN barkod"), "Prilika", "", ""),
+    "chipoteka": (";", "Naziv proizvoda", "Šifra proizvoda", "Marka", "Maloprodajna cijena",
+                  ("Barkod", "EAN barkod"), "Posebni oblik prodaje", "", ""),
+    "zentro": (";", "Naziv proizvoda", "Šifra proizvoda", "Marka proizvoda",
+               "Maloprodajna cijena", ("Barkod",), "Posebni oblik prodaje", "Dostupnost", ""),
+    "printmedia": (";", "naziv", "sifra", "marka", "maloprodajna_cijena",
+                   ("barkod",), "posebni_oblik_prodaje", "dostupnost", ""),
     "mp": (";", "Naziv robe", "Šifra robe", "Marka robe", "Maloprodajna cijena EUR",
            ("Barkod", "EAN barkod"), "Posebni oblik prodaje", "", ""),
 }
@@ -73,7 +81,24 @@ def row_gtin(row, fields):
     return keys.pop() if len(keys) == 1 and None not in keys else None
 
 
-def scan(path, source):
+def chipoteka_model_field_candidate(row):
+    """Diagnostic only: barcode plus apparently non-GTIN secondary field.
+
+    Do not override a second plausible GTIN, even with a bad checksum.
+    A model-like value is not proof that the first barcode is authoritative.
+    """
+    second = row["EAN barkod"].strip()
+    gtin_shaped = r"(?<![0-9])(?:[0-9]{14}|[0-9]{13}|[0-9]{12}|[0-9]{8})(?![0-9])"
+    if not second or re.search(gtin_shaped, second):
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9 ._+/()-]+", second):
+        return None
+    return canon(row["Barkod"])
+
+
+def scan(path, source, *, model_field_diagnostic=False):
+    if model_field_diagnostic and source != "chipoteka":
+        raise ValueError("secondary-field diagnostic is source-specific")
     delimiter, title, local_id, brand, price, codes, promo, stock, category = SCHEMAS[source]
     counts = Counter()
     availability = Counter()
@@ -92,6 +117,10 @@ def scan(path, source):
                 counts["malformed_records"] += 1
                 continue
             k = row_gtin(row, codes)
+            if not k and model_field_diagnostic:
+                k = chipoteka_model_field_candidate(row)
+                if k:
+                    counts["model_like_secondary_candidates_before_other_filters"] += 1
             if not k:
                 counts["no_unambiguous_valid_gtin"] += 1
                 continue
@@ -111,9 +140,13 @@ def scan(path, source):
         if amount is None:
             counts["invalid_price"] += 1
             continue
-        # Use non-promotional quotes only. Fibar's separate discounted
-        # price field is blank for nonpromotional rows.
-        if row[promo].strip().casefold() != {"fibar": "", "cyber": "no"}.get(source, "ne"):
+        # Exclude indicated promotions. The blank convention in these
+        # source schemas means no special sale is marked, not proof of
+        # final checkout price or promotion eligibility.
+        no_special_sale = {
+            "fibar": "", "cyber": "no", "elipso": "", "chipoteka": "", "zentro": "",
+        }.get(source, "ne")
+        if row[promo].strip().casefold() != no_special_sale:
             counts["promotional_or_ambiguous"] += 1
             continue
         if source == "cyber" and (
@@ -123,7 +156,7 @@ def scan(path, source):
             continue
         status = row[stock].strip().casefold() if stock else ""
         availability[status or "unknown"] += 1
-        if status == "nedostupno":
+        if status == "nedostupno" or (source == "zentro" and status == "nije dostupno"):
             counts["explicit_unavailable"] += 1
             continue
         available = status == "dostupno"
@@ -237,6 +270,20 @@ def audit(root, spec):
         "excluding_unattributed_marketplace": restricted_stats,
         "excluding_unattributed_marketplace_upper_median_eur_bands": restricted_bands,
     }
+    if spec.get("chipoteka_model_field_diagnostic"):
+        if "chipoteka" not in data:
+            raise ValueError("missing Chipoteka receipt-pinned archive")
+        alternate, counts, _ = scan(
+            root / "chipoteka.csv", "chipoteka", model_field_diagnostic=True
+        )
+        alternate_data = data | {"chipoteka": alternate}
+        diagnostic, _ = overlaps(alternate_data, sorted(alternate_data))
+        result["nonadmitting_chipoteka_secondary_field_diagnostic"] = {
+            "counts": counts,
+            "all_source_labels": diagnostic,
+            "warning": ("Candidate retrieval only; model-like secondary field "
+                        "is not proof of GTIN identity."),
+        }
     if "direct_stock_source_subset" in spec:
         result["direct_stock_source_subset"] = direct_stock_summary(
             data, spec["direct_stock_source_subset"]

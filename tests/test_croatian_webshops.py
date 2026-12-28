@@ -103,3 +103,47 @@ def test_direct_stock_intersection_and_exact_title_dependence():
     assert summary["counts"]["posted_3_plus"] == 1
     with pytest.raises(ValueError, match="invalid declared stock-source"):
         direct_stock_summary(data, ["a", "b", "b"])
+
+
+def test_chipoteka_secondary_field_diagnostic_does_not_admit_stock(tmp_path):
+    path = tmp_path / "chipoteka.csv"
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f, delimiter=";")
+        writer.writerow([
+            "Naziv proizvoda", "Šifra proizvoda", "Marka", "Maloprodajna cijena",
+            "Barkod", "EAN barkod", "Posebni oblik prodaje",
+        ])
+        writer.writerows([
+            ["model A", "one", "Brand", "10", "4006381333931", "A-47", ""],
+            ["model B", "two", "Brand", "20", "5012345678900", "4006381333931", ""],
+            ["model C", "three", "Brand", "30", "012345678905", "4006381333932", ""],
+            ["model D", "four", "Brand", "40", "01200130019296", "", ""],
+        ])
+    strict, _, _ = scan(path, "chipoteka")
+    assert set(strict) == {"01200130019296"}
+    alternate, counts, labels = scan(path, "chipoteka", model_field_diagnostic=True)
+    assert set(alternate) == {"01200130019296", "04006381333931"}
+    assert counts["model_like_secondary_candidates_before_other_filters"] == 1
+    assert labels == {"unknown": 2}
+    assert not any(r["stock_unambiguous"] for r in alternate.values())
+    with pytest.raises(ValueError, match="source-specific"):
+        scan(path, "elipso", model_field_diagnostic=True)
+
+
+def test_zentro_explicit_unavailable_and_indicated_promotion(tmp_path):
+    path = tmp_path / "zentro.csv"
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f, delimiter=";")
+        writer.writerow([
+            "Naziv proizvoda", "Šifra proizvoda", "Marka proizvoda",
+            "Maloprodajna cijena", "Barkod", "Posebni oblik prodaje", "Dostupnost",
+        ])
+        writer.writerows([
+            ["model A", "one", "Brand", "10", "4006381333931", "", "dostupno"],
+            ["model B", "two", "Brand", "20", "5012345678900", "", "nije dostupno"],
+            ["model C", "three", "Brand", "30", "012345678905", "akcija", "dostupno"],
+        ])
+    rows, counts, _ = scan(path, "zentro")
+    assert set(rows) == {"04006381333931"}
+    assert counts["explicit_unavailable"] == counts["promotional_or_ambiguous"] == 1
+    assert rows["04006381333931"]["stock_unambiguous"]

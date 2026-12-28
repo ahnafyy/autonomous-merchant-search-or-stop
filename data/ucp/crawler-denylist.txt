@@ -709,3 +709,6 @@ www.shop.rmg.co.uk  # Royal Museums Greenwich alias
 royal-museums-greenwich.myshopify.com  # Royal Museums Greenwich pinned transport
 protis.hr  # 2026-12-27 web research tool explicitly blocked by robots.txt, non-retryable; no direct attempt
 www.protis.hr  # Protis alias; permanent exclusion
+static.harveynorman.hr  # 2026-12-28 designated price-list metadata GET returned HTTP 403; permanent exclusion
+harveynorman.hr  # Harvey Norman Croatia storefront alias; do not use another route
+www.harveynorman.hr  # Harvey Norman Croatia storefront alias; do not use another route
