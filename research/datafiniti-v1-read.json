@@ -1,0 +1,102 @@
+{
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "metadata_fields": {
+    "currentVersionNumber": 1,
+    "isPrivate": false,
+    "lastUpdated": "2018-07-31T18:34:22.907Z",
+    "licenseName": "CC BY-NC-SA 4.0",
+    "ref": "datafiniti/electronic-products-prices",
+    "totalBytes": 192370777
+  },
+  "page": "https://www.kaggle.com/datasets/datafiniti/electronic-products-prices",
+  "phases": [
+    {
+      "decision": "Public metadata confirms version and license. Mutable counters can change the metadata hash.",
+      "plan": {
+        "limits": {
+          "max_bytes": 4194304,
+          "max_requests": 1,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true
+        },
+        "purpose": "Test anonymous access and licensing of a distinct US historical development source, Datafiniti Electronic Products and Pricing Data. Require explicit source license and a usable retail availability field before historical coverage analysis. No scoring, no holdout, no user credentials. Stop on refusal or access challenge.",
+        "requests": {
+          "datafiniti": "https://www.kaggle.com/api/v1/datasets/view/datafiniti/electronic-products-prices"
+        }
+      },
+      "receipts": [
+        {
+          "end": "2026-12-29T14:06:15.512141+00:00",
+          "error": "",
+          "receipt": "200 7435 4.292236",
+          "returncode": 0,
+          "sha256": "aa030613c79222e22e3d7c4f70d7be696e4ca9fe93afd2bb869b9df432749676",
+          "source": "datafiniti",
+          "start": "2026-12-29T14:06:11.132534+00:00",
+          "url": "https://www.kaggle.com/api/v1/datasets/view/datafiniti/electronic-products-prices"
+        }
+      ]
+    },
+    {
+      "decision": "Unversioned web request returned 302 with no bytes. Stopped without following it.",
+      "plan": {
+        "max_gets": 2,
+        "max_uncompressed_bytes": 230686720,
+        "min_gap_seconds": 2.1,
+        "no_retries": true,
+        "per_get_max_bytes": 33554432,
+        "redirect_policy": "At most one direct HTTPS response location on storage.googleapis.com for this download, otherwise stop. Do not persist signed URLs.",
+        "scope": "Datafiniti historical feasibility only. Public Electronic Products and Pricing Data v1, CC BY-NC-SA 4.0. Check explicit in-stock, new condition, unique positive non-sale prices, common USD calendar day by dateSeen, single canonical UPC, merchant aliases and multi-seller coverage. Zero policy scoring. Keep rows private.",
+        "timeout_seconds": 75,
+        "url": "https://www.kaggle.com/api/v1/datasets/download/datafiniti/electronic-products-prices"
+      },
+      "receipts": [
+        {
+          "end": "2026-12-29T14:06:43.834898+00:00",
+          "host": "www.kaggle.com",
+          "receipt": "302 0 4.470104",
+          "returncode": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "start": "2026-12-29T14:06:39.309612+00:00"
+        }
+      ]
+    },
+    {
+      "decision": "Version-specific public API request. One HTTPS redirect to Google storage. Archive SHA-256 pins the exact input. No authentication, no repeated data transfer.",
+      "plan": {
+        "max_gets": 2,
+        "max_uncompressed_bytes": 230686720,
+        "min_gap_seconds": 2.1,
+        "no_retries": true,
+        "per_get_max_bytes": 33554432,
+        "redirect_policy": "At most one direct HTTPS response location on storage.googleapis.com for this download, otherwise stop. Do not persist signed URLs.",
+        "scope": "Version-specific anonymous API retrieval after web route returned only a 302 with no data. Same limits and development-only checks. Stop if access requires login or any challenge.",
+        "timeout_seconds": 75,
+        "url": "https://api.kaggle.com/v1/datasets/download/datafiniti/electronic-products-prices?datasetVersionNumber=1"
+      },
+      "receipts": [
+        {
+          "end": "2026-12-29T14:07:11.929942+00:00",
+          "host": "api.kaggle.com",
+          "receipt": "302 0 4.260577",
+          "returncode": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "start": "2026-12-29T14:07:07.647764+00:00"
+        },
+        {
+          "end": "2026-12-29T14:07:19.413367+00:00",
+          "host": "storage.googleapis.com",
+          "receipt": "200 9616988 5.358386",
+          "returncode": 0,
+          "sha256": "25f2aa4aa83af4a382a858fdc5a3d828e1bb5d7d21f3accff5d271a3ac430e0e",
+          "start": "2026-12-29T14:07:14.033391+00:00"
+        }
+      ]
+    }
+  ],
+  "receipt_format": "HTTP status, bytes, elapsed seconds from curl. Archive request latency only. No signed URLs retained.",
+  "refusals": [],
+  "source": "Datafiniti, Electronic Products and Pricing Data, version 1 (2018-07-31)"
+}

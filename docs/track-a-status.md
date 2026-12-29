@@ -1159,3 +1159,28 @@ suppliers and archives with sustained anonymous access. [Track A](https://online
 requires future agents to have access to the data. The Alpha M page
 promises only a minimum of 15 days after replacement. The holdout,
 policy scores, manuscript claims and prospective design remain unchanged.
+
+### December 29 · anonymous historical US electronics evidence
+
+The [Datafiniti audit](datafiniti-access-audit.md) verifies a public,
+versioned download without credentials and an isolated offline replay.
+A 2018 archive yields 54 barcode candidates with at least three normalized
+merchant labels on a day, including 18 with four or more. Among the
+100 qualifying triple-or-larger product-days, 59 share one host, 39
+use two and two use three. The last two both fall on June 19, 2018.
+Checked the Onkyo and ASUS models against independent sources and traced
+a JBL color collision to distinct listing URLs. Corporate independence,
+dated stock at every listed time and variant equivalence remain unresolved.
+No policy scoring. Exclude this entire historical source from confirmation.
+
+The source is CC BY-NC-SA 4.0. Anonymous retrieval succeeded once.
+License compatibility and future access still need separate verification.
+Archive reads had no refusals. The previous six pilot push logs and ten
+artifact entries were checked again. Prior push 52430291428 and PR
+52430296731 passed. See PR #21 for current verification.
+
+Do not redownload version 1 or repeat the prior fourth-seller checks.
+Prioritize new, dated online sources with explicit variant stock and
+separate seller and hosting identities. Preserve the marketplace channel
+as a dependence variable. The holdout, prospective design and manuscript
+claims remain unchanged.
