@@ -1,0 +1,127 @@
+{
+  "scope": "Development only. Fixed Croatian publisher day 2026-12-28. Transfers December 29 UTC. No merchant-level prices or product rows included.",
+  "phases": [
+    {
+      "stage": "metadata",
+      "plan": {
+        "date": "2026-12-28",
+        "scope": "Development only. One Wiz index and at most one dated online CSV for December 28 Croatia. Inspect explicit availability before any intersection. Require same publisher date, valid unique GTIN, explicit stock, positive non-sale variant quote, corroborated exact model/color for GH-2444 black EAN 3858894507436 or SBOX PLB-4269T-2. No page stock imputation. If no eligible Wiz, screen Alpha M only for an explicit online stock export. No Digishop. No scoring.",
+        "requests": {
+          "wiz": "https://www.wiz.hr/index.php?route=extension%2Ffeed%2Fwiz_prices"
+        },
+        "limits": {
+          "max_metadata_bytes": 4194304,
+          "max_csv_bytes": 25165824,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true,
+          "stop_per_source_on_non200": true
+        }
+      },
+      "receipt": {
+        "source": "wiz",
+        "url": "https://www.wiz.hr/index.php?route=extension%2Ffeed%2Fwiz_prices",
+        "start": "2026-12-29T02:02:04.178945+00:00",
+        "end": "2026-12-29T02:02:12.309324+00:00",
+        "returncode": 0,
+        "receipt": "503 98 8.106887",
+        "error": "",
+        "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+      }
+    },
+    {
+      "stage": "metadata",
+      "plan": {
+        "date": "2026-12-28",
+        "scope": "Backup after Wiz index HTTP 503. One declared price index, one dated online CSV for schema only if present. Same day, stock and variant requirements as Wiz. No inference from product pages.",
+        "requests": {
+          "alpha": "https://alpha-m.hr/ecijene/"
+        },
+        "limits": {
+          "max_metadata_bytes": 4194304,
+          "max_csv_bytes": 25165824,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true,
+          "stop_per_source_on_non200": true
+        }
+      },
+      "receipt": {
+        "source": "alpha",
+        "url": "https://alpha-m.hr/ecijene/",
+        "start": "2026-12-29T02:02:20.502065+00:00",
+        "end": "2026-12-29T02:02:25.215148+00:00",
+        "returncode": 0,
+        "receipt": "200 10810 4.703676",
+        "error": "",
+        "sha256": "4c1b1129db4a98a8ac74de334d5ae2bc8840a9c79c16a20710f9559bbe843fef"
+      }
+    },
+    {
+      "stage": "collection",
+      "plan": {
+        "date": "2026-12-28",
+        "scope": "One exact dated Internet-trgovina archive. Stop at schema if no explicit online stock. No web-page substitution.",
+        "requests": {
+          "alpha": "https://alpha-m.hr/wp-content/uploads/ecijene/cjenik/65930132685_Internet-trgovina_Krizaniceva-25-Varazdin_P01_ROBA_43_20261228_2109.csv"
+        },
+        "limits": {
+          "max_metadata_bytes": 4194304,
+          "max_csv_bytes": 25165824,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true,
+          "stop_per_source_on_non200": true
+        }
+      },
+      "receipt": {
+        "source": "alpha",
+        "url": "https://alpha-m.hr/wp-content/uploads/ecijene/cjenik/65930132685_Internet-trgovina_Krizaniceva-25-Varazdin_P01_ROBA_43_20261228_2109.csv",
+        "start": "2026-12-29T02:02:35.499620+00:00",
+        "end": "2026-12-29T02:02:40.035237+00:00",
+        "returncode": 0,
+        "receipt": "200 144102 4.524077",
+        "error": "",
+        "sha256": "6c9fd3c33c7274212d5a5ec322a22b5a0f0db06357f7c114473b09effa112074"
+      }
+    }
+  ],
+  "receipt_format": "HTTP code, response bytes, curl total seconds. Durations measure transfer requests only.",
+  "wiz": {
+    "operator_oib": "20584673149",
+    "index_result": "Upstream connection failure before headers. No retry. No dated file retrieved.",
+    "dated_stock_field": null,
+    "file_inspected": false
+  },
+  "alpha": {
+    "operator_oib": "65930132685",
+    "publication": "P01 Internet-trgovina ROBA 43",
+    "csv_header": [
+      "naziv",
+      "sifra",
+      "marka",
+      "neto_kolicina",
+      "jedinica_mjere",
+      "maloprodajna_cijena",
+      "posebni_oblik_prodaje",
+      "cijena_za_jedinicu_mjere",
+      "barkod",
+      "ean_barkod",
+      "bazna_cijena",
+      "datum_bazne_cijene",
+      "najniza_cijena_30_dana"
+    ],
+    "dated_stock_field": false,
+    "rows_evaluated": 0
+  },
+  "comparison": {
+    "status": "unobserved",
+    "reason": "Neither candidate supplied dated online stock evidence. No requests to the three reference archives.",
+    "four_owner_count": null,
+    "scored": false
+  },
+  "refusals": []
+}

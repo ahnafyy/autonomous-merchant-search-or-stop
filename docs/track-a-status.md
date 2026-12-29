@@ -1094,3 +1094,68 @@ access/release rights and complete disjoint exclusions before the
 prospective sample lock. No silent currency/market or estimand change;
 the rolling Track A route is preferable to an unsupported January
 submission. No claim of final readiness.
+
+### December 28 evening · Wiz and Alpha M fourth-seller check
+
+**Four-seller coverage remains unobserved.** The [three request receipts
+and exact Alpha M header](../research/croatian-webshop-read-05.json)
+record a December 28 Croatian publication date and December 29 UTC
+retrieval. The [Wiz price index](https://www.wiz.hr/index.php?route=extension%2Ffeed%2Fwiz_prices)
+declares online EUR prices including VAT. Its GET returned HTTP 503
+after 8.11 seconds with an upstream connection failure before headers.
+No dated Wiz file was obtained. Leave its stock schema unknown.
+This transport failure supplied no evidence of a merchant refusal.
+
+The [Alpha M index](https://alpha-m.hr/ecijene/) returned 200 and
+identified OIB 65930132685 and an Internet-trgovina file for P01.
+The December 28 21:09 CSV (sequence 43) returned 200, 144,102 bytes
+in 4.52 seconds. Its 13 fields include retail price, discount status,
+barcode and EAN but no availability. The last field is a prior 30-day
+minimum price. It cannot supply daily stock. Stopped at the header.
+No redirect, retry, Digishop read or comparison-archive download.
+These durations measure file requests. Per-seller query latency and
+billing remain unknown. Do not repeat these unchanged sources.
+
+**What the identity check resolved.** [Wiz's black GH-2444](https://www.wiz.hr/white-shark-peacock-2-gh-2444-crne-gaming-slusalice-rgb)
+and [Šmit's black PEACOCK-2](https://smit-electronic.hr/en/white-shark-peacock-2-gaming-headset?c%5B194%5D=14367)
+agree on EAN 3858894507436. The [white version](https://smit-electronic.hr/en/white-shark-peacock-2-gaming-headset?c%5B194%5D=14373)
+has the same model with EAN 3858894507443. Bukal lists both
+[black](https://bukal.hr/p/white-shark-headset-gh-2444-peacock-2-black/)
+and [white](https://bukal.hr/p/white-shark-headset-gh-2444-peacock-2-white/).
+Preserve color and the exact barcode in matching. A product page alone
+cannot supply an archive-day stock observation.
+
+For PLB-4269T-2, [SBOX](https://sbox.biz/en/wall-stand-sbox-plb-4269t-2)
+specifies 43–100 inches, consistent with [Wiz](https://www.wiz.hr/za-tv-od-32-do-60/zidni-nosac-za-tv-od-43-do-100-sbox-plb-4269),
+[ADM](https://www.adm.hr/sbox-zidni-nosac-nagibni-43-100-do-75kg-plb-4269t-2/87413/product/)
+and [Centar](https://www.centar-tehnike.hr/zidni-stalak-sbox-plb-4269t-2-08-plb-4269t-2-proizvod-46424/).
+ADM gives EAN 3858894507412. [Bukal's listing](https://bukal.hr/p/stalak-sbox-plb-4269t-2-50-100-75kg-900x600/)
+itself gives a 50-inch minimum in the title and specification and 43
+in the description. The contradiction is internal to a listing.
+Keep the mount unresolved until the exact offer and revision are bound.
+Both models and the color control remain exploratory.
+
+The [Wiz register entry](https://infobiz.fina.hr/tvrtka/wiz-store-d-o-o/OIB-20584673149)
+has a distinct OIB and no named founder/director overlap with the
+three [previously screened operators](croatian-webshop-audit.md#supplementary-direct-reads--december-27-evening)
+in the public records inspected. Registry timing varies. Ultimate
+control remains unverified. [Wiz's terms](https://www.wiz.hr/uvjeti-kupovine)
+give Zagreb or Kutina as dispatch origins. [Šmit](https://smit-electronic.hr/en/about-us)
+has ties to Kutina and [lists both brands](https://smit-electronic.hr/en/downloads).
+This motivates treating both brands as a single potential supply
+cluster in sensitivity analysis. A common city cannot establish a
+shared warehouse. Excluding the two brands would leave at most 45 of
+the earlier 130 triple candidates before further validation.
+
+Rechecked the six catalog pilot push jobs and ten artifact entries.
+Their logs show empty refusal lists. Previous head cfa26aa passed
+push 52312291486 and PR 52312303475. Local checks verified the new
+receipt hashes, date, pacing and header, all three identifier checksums,
+13 focused tests and Ruff. See PR #21 for this revision's CI runs.
+
+Next require a newly documented dated stock export and same-day
+variant evidence before reopening the intersection. Prioritize other
+suppliers and archives with sustained anonymous access. [Track A](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
+requires future agents to have access to the data. The Alpha M page
+promises only a minimum of 15 days after replacement. The holdout,
+policy scores, manuscript claims and prospective design remain unchanged.
