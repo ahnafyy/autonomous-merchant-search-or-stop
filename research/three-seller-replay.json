@@ -1,0 +1,2375 @@
+{
+  "by_brand": {
+    "0": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -9.717949,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "cerave": {
+          "adaptive_minus_two_cents": -4.96875,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 32,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -16.173611,
+          "cap": 3,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "la roche posay": {
+          "adaptive_minus_two_cents": -2.951515,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 55,
+          "ranked_adaptive_minus_fixed_cents": 2.563636,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "vichy": {
+          "adaptive_minus_two_cents": -3.233333,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 90,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 2.992032,
+          "cents": 2673.37583,
+          "unseen": 0.007304
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2673.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2703.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 3.0,
+          "cents": 2673.370518,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 2.992032,
+          "cents": 2673.37583,
+          "unseen": 0.007304
+        },
+        "ranked_adaptive": {
+          "calls": 2.7251,
+          "cents": 2673.932271,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2683.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 3.0,
+          "cents": 2673.370518,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2681.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 2.998672,
+          "cents": 2673.37583,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 3.0,
+          "cents": 2673.370518,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2679.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "1": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -8.717949,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": -0.692308,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "cerave": {
+          "adaptive_minus_two_cents": -3.96875,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 32,
+          "ranked_adaptive_minus_fixed_cents": 5.34375,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -15.208333,
+          "cap": 3,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.1875,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "la roche posay": {
+          "adaptive_minus_two_cents": -1.951515,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 55,
+          "ranked_adaptive_minus_fixed_cents": 1.745455,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "vichy": {
+          "adaptive_minus_two_cents": -2.237037,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 90,
+          "ranked_adaptive_minus_fixed_cents": -0.455556,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 2.992032,
+          "cents": 2676.367862,
+          "unseen": 0.007304
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2676.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2704.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 3.0,
+          "cents": 2676.370518,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 2.992032,
+          "cents": 2676.367862,
+          "unseen": 0.007304
+        },
+        "ranked_adaptive": {
+          "calls": 2.219124,
+          "cents": 2677.23506,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2684.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 3.0,
+          "cents": 2676.370518,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2683.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 2.996016,
+          "cents": 2676.371846,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 3.0,
+          "cents": 2676.370518,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2681.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "5": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -2.974359,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": -4.923077,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        },
+        "cerave": {
+          "adaptive_minus_two_cents": -0.5,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 32,
+          "ranked_adaptive_minus_fixed_cents": -5.0,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -10.663194,
+          "cap": 2,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": -15.0625,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "la roche posay": {
+          "adaptive_minus_two_cents": 0.29697,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 55,
+          "ranked_adaptive_minus_fixed_cents": -2.872727,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        },
+        "vichy": {
+          "adaptive_minus_two_cents": -0.098148,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 90,
+          "ranked_adaptive_minus_fixed_cents": -1.544444,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 2.553121,
+          "cents": 2687.533865,
+          "unseen": 0.007968
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2688.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2708.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 2.808765,
+          "cents": 2690.507304,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 2.636122,
+          "cents": 2687.885126,
+          "unseen": 0.007968
+        },
+        "ranked_adaptive": {
+          "calls": 1.294821,
+          "cents": 2685.027888,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2688.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.808765,
+          "cents": 2690.239044,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2691.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 2.804781,
+          "cents": 2690.492696,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 1.808765,
+          "cents": 2690.239044,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2689.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "10": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": 0.0,
+          "cap": 2,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "cerave": {
+          "adaptive_minus_two_cents": 0.0,
+          "cap": 2,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 32,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -3.604167,
+          "cap": 2,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "la roche posay": {
+          "adaptive_minus_two_cents": 0.087879,
+          "cap": 2,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 55,
+          "ranked_adaptive_minus_fixed_cents": -7.145455,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        },
+        "vichy": {
+          "adaptive_minus_two_cents": 1.392593,
+          "cap": 2,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 90,
+          "ranked_adaptive_minus_fixed_cents": -1.544444,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 2.160027,
+          "cents": 2699.744356,
+          "unseen": 0.007968
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2703.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2713.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 2.0,
+          "cents": 2699.915007,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 2.160027,
+          "cents": 2699.744356,
+          "unseen": 0.007968
+        },
+        "ranked_adaptive": {
+          "calls": 1.119522,
+          "cents": 2693.12749,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2693.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.219124,
+          "cents": 2695.247012,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2701.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 2.0,
+          "cents": 2699.915007,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 1.219124,
+          "cents": 2695.247012,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2699.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "25": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": 7.269231,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "cerave": {
+          "adaptive_minus_two_cents": -7.8125,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 32,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": 30.4375,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "la roche posay": {
+          "adaptive_minus_two_cents": -6.948485,
+          "cap": 2,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 55,
+          "ranked_adaptive_minus_fixed_cents": 3.636364,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "vichy": {
+          "adaptive_minus_two_cents": -6.666667,
+          "cap": 2,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 90,
+          "ranked_adaptive_minus_fixed_cents": 2.122222,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.223108,
+          "cents": 2731.579681,
+          "unseen": 0.007968
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2748.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2728.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.577689,
+          "cents": 2735.398406,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.260292,
+          "cents": 2731.734396,
+          "unseen": 0.007968
+        },
+        "ranked_adaptive": {
+          "calls": 1.119522,
+          "cents": 2709.920319,
+          "unseen": 0.007968
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2708.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 2708.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2731.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.577689,
+          "cents": 2735.398406,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 2708.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2729.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "50": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -17.730769,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "cerave": {
+          "adaptive_minus_two_cents": -32.8125,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 32,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": 4.944444,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "la roche posay": {
+          "adaptive_minus_two_cents": -31.248485,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 55,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "vichy": {
+          "adaptive_minus_two_cents": -27.622222,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 90,
+          "ranked_adaptive_minus_fixed_cents": 8.233333,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.12085,
+          "cents": 2758.088977,
+          "unseen": 0.0
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2823.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2753.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.0,
+          "cents": 2753.855246,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.12085,
+          "cents": 2758.088977,
+          "unseen": 0.0
+        },
+        "ranked_adaptive": {
+          "calls": 1.087649,
+          "cents": 2736.314741,
+          "unseen": 0.007968
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2733.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 2733.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2781.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.0,
+          "cents": 2753.855246,
+          "unseen": 0.0
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 2733.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2779.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "100": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -67.730769,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "cerave": {
+          "adaptive_minus_two_cents": -82.8125,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 32,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -45.055556,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "la roche posay": {
+          "adaptive_minus_two_cents": -86.363636,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 55,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "vichy": {
+          "adaptive_minus_two_cents": -86.303704,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 90,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.0,
+          "cents": 2803.855246,
+          "unseen": 0.0
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2973.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2803.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.0,
+          "cents": 2803.855246,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.0,
+          "cents": 2803.855246,
+          "unseen": 0.0
+        },
+        "ranked_adaptive": {
+          "calls": 1.0,
+          "cents": 2783.36255,
+          "unseen": 0.007968
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2783.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 2783.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2881.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.0,
+          "cents": 2803.855246,
+          "unseen": 0.0
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 2783.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2879.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "200": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -167.730769,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "cerave": {
+          "adaptive_minus_two_cents": -182.8125,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 32,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -145.055556,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "la roche posay": {
+          "adaptive_minus_two_cents": -186.363636,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 55,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "vichy": {
+          "adaptive_minus_two_cents": -186.303704,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 90,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 3273.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "ranked_adaptive": {
+          "calls": 1.0,
+          "cents": 2883.36255,
+          "unseen": 0.007968
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2883.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 2883.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 3081.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 2883.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 3079.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "500": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -467.730769,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "cerave": {
+          "adaptive_minus_two_cents": -482.8125,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 32,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -445.055556,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "la roche posay": {
+          "adaptive_minus_two_cents": -486.363636,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 55,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "vichy": {
+          "adaptive_minus_two_cents": -486.303704,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 90,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.002656
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 4173.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.002656
+        },
+        "ranked_adaptive": {
+          "calls": 1.0,
+          "cents": 3183.36255,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 3183.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 3183.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 3681.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.0
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 3183.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 3679.915007,
+          "unseen": 0.0
+        }
+      }
+    }
+  },
+  "by_family": {
+    "0": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -9.717949,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -16.173611,
+          "cap": 3,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "loreal": {
+          "adaptive_minus_two_cents": -3.45951,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 177,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 2.990704,
+          "cents": 2673.37583,
+          "unseen": 0.007304
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2673.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2703.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 3.0,
+          "cents": 2673.370518,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 2.990704,
+          "cents": 2673.37583,
+          "unseen": 0.007304
+        },
+        "ranked_adaptive": {
+          "calls": 1.956175,
+          "cents": 2675.199203,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2683.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 2.294821,
+          "cents": 2675.199203,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2681.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 2.997344,
+          "cents": 2673.37583,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 2.294821,
+          "cents": 2675.199203,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2679.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "1": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -8.717949,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": -0.692308,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -15.208333,
+          "cap": 3,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.1875,
+          "ranked_cap": 3,
+          "subset": [
+            "mandis",
+            "prima",
+            "salus"
+          ]
+        },
+        "loreal": {
+          "adaptive_minus_two_cents": -2.463277,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 177,
+          "ranked_adaptive_minus_fixed_cents": -0.372881,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 2.990704,
+          "cents": 2676.366534,
+          "unseen": 0.007304
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2676.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2704.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 3.0,
+          "cents": 2676.370518,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 2.990704,
+          "cents": 2676.366534,
+          "unseen": 0.007304
+        },
+        "ranked_adaptive": {
+          "calls": 1.820717,
+          "cents": 2677.195219,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2684.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 2.294821,
+          "cents": 2677.494024,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2683.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 2.996016,
+          "cents": 2676.371846,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 2.294821,
+          "cents": 2677.494024,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2681.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "5": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -2.974359,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": -4.923077,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -10.663194,
+          "cap": 2,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": -15.0625,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "loreal": {
+          "adaptive_minus_two_cents": 0.451977,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 177,
+          "ranked_adaptive_minus_fixed_cents": -3.118644,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 2.644754,
+          "cents": 2687.886454,
+          "unseen": 0.007968
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2688.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2708.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 2.808765,
+          "cents": 2690.507304,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 2.644754,
+          "cents": 2687.886454,
+          "unseen": 0.007968
+        },
+        "ranked_adaptive": {
+          "calls": 1.219124,
+          "cents": 2684.649402,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2688.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.808765,
+          "cents": 2690.239044,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2691.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 2.804781,
+          "cents": 2690.492696,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 1.808765,
+          "cents": 2690.239044,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2689.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "10": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": 0.0,
+          "cap": 2,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -3.604167,
+          "cap": 2,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "loreal": {
+          "adaptive_minus_two_cents": 3.04049,
+          "cap": 3,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 177,
+          "ranked_adaptive_minus_fixed_cents": -7.271186,
+          "ranked_cap": 2,
+          "subset": [
+            "prima",
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 2.437583,
+          "cents": 2701.369854,
+          "unseen": 0.007968
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2703.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2713.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 2.705179,
+          "cents": 2704.521912,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 2.529216,
+          "cents": 2702.180611,
+          "unseen": 0.007968
+        },
+        "ranked_adaptive": {
+          "calls": 1.119522,
+          "cents": 2693.12749,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2693.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.705179,
+          "cents": 2698.25498,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2701.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 2.702523,
+          "cents": 2704.500664,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 1.705179,
+          "cents": 2698.25498,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2699.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "25": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": 7.269231,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": 30.4375,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "loreal": {
+          "adaptive_minus_two_cents": 0.187382,
+          "cap": 2,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 177,
+          "ranked_adaptive_minus_fixed_cents": 2.20904,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.576361,
+          "cents": 2736.62085,
+          "unseen": 0.008632
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2748.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2728.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.705179,
+          "cents": 2736.394422,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.576361,
+          "cents": 2736.62085,
+          "unseen": 0.008632
+        },
+        "ranked_adaptive": {
+          "calls": 1.119522,
+          "cents": 2709.920319,
+          "unseen": 0.007968
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2708.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 2708.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2731.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.705179,
+          "cents": 2736.394422,
+          "unseen": 0.000664
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 2708.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2729.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "50": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -17.730769,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": 4.944444,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "loreal": {
+          "adaptive_minus_two_cents": -26.723164,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 177,
+          "ranked_adaptive_minus_fixed_cents": 6.446328,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.171315,
+          "cents": 2760.179283,
+          "unseen": 0.0
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2823.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2753.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.0,
+          "cents": 2753.855246,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.171315,
+          "cents": 2760.179283,
+          "unseen": 0.0
+        },
+        "ranked_adaptive": {
+          "calls": 1.119522,
+          "cents": 2737.908367,
+          "unseen": 0.007968
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2733.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 2733.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2781.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.0,
+          "cents": 2753.855246,
+          "unseen": 0.0
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 2733.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2779.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "100": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -67.730769,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -45.055556,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "loreal": {
+          "adaptive_minus_two_cents": -71.118644,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 177,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.12085,
+          "cents": 2814.131474,
+          "unseen": 0.0
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 2973.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2803.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.0,
+          "cents": 2803.855246,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.12085,
+          "cents": 2814.131474,
+          "unseen": 0.0
+        },
+        "ranked_adaptive": {
+          "calls": 1.0,
+          "cents": 2783.36255,
+          "unseen": 0.007968
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2783.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 2783.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 2881.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.0,
+          "cents": 2803.855246,
+          "unseen": 0.0
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 2783.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 2879.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "200": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -167.730769,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -145.055556,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "loreal": {
+          "adaptive_minus_two_cents": -185.691149,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 177,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 3273.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "ranked_adaptive": {
+          "calls": 1.0,
+          "cents": 2883.36255,
+          "unseen": 0.007968
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 2883.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 2883.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 3081.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.0,
+          "cents": 2903.855246,
+          "unseen": 0.0
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 2883.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 3079.915007,
+          "unseen": 0.0
+        }
+      }
+    },
+    "500": {
+      "folds": {
+        "bioderma": {
+          "adaptive_minus_two_cents": -467.730769,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 26,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "eucerin": {
+          "adaptive_minus_two_cents": -445.055556,
+          "cap": 1,
+          "order": [
+            "salus",
+            "mandis",
+            "prima"
+          ],
+          "products": 48,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        },
+        "loreal": {
+          "adaptive_minus_two_cents": -485.691149,
+          "cap": 1,
+          "order": [
+            "salus",
+            "prima",
+            "mandis"
+          ],
+          "products": 177,
+          "ranked_adaptive_minus_fixed_cents": 0.0,
+          "ranked_cap": 1,
+          "subset": [
+            "salus"
+          ]
+        }
+      },
+      "means": {
+        "adaptive": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.002656
+        },
+        "all": {
+          "calls": 3.0,
+          "cents": 4173.370518,
+          "unseen": 0.0
+        },
+        "first": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.0
+        },
+        "fixed": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.0
+        },
+        "normalized_adaptive": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.002656
+        },
+        "ranked_adaptive": {
+          "calls": 1.0,
+          "cents": 3183.36255,
+          "unseen": 0.0
+        },
+        "ranked_first": {
+          "calls": 1.0,
+          "cents": 3183.36255,
+          "unseen": 0.0
+        },
+        "ranked_fixed": {
+          "calls": 1.0,
+          "cents": 3183.36255,
+          "unseen": 0.0
+        },
+        "ranked_two": {
+          "calls": 2.0,
+          "cents": 3681.195219,
+          "unseen": 0.0
+        },
+        "ratio": {
+          "calls": 1.0,
+          "cents": 3203.855246,
+          "unseen": 0.0
+        },
+        "seller_subset": {
+          "calls": 1.0,
+          "cents": 3183.36255,
+          "unseen": 0.0
+        },
+        "two": {
+          "calls": 2.0,
+          "cents": 3679.915007,
+          "unseen": 0.0
+        }
+      }
+    }
+  },
+  "orders_per_product": 6,
+  "products": 251,
+  "ranked_fixed_minus_adaptive": {
+    "5": {
+      "draws": 1000,
+      "mean_gain_cents": 5.211155,
+      "percentiles_2_5_and_97_5_cents": [
+        -0.731474,
+        8.438944
+      ],
+      "products_equal_cost": 45,
+      "products_higher_cost": 30,
+      "products_lower_cost": 176
+    },
+    "10": {
+      "draws": 1000,
+      "mean_gain_cents": 2.119522,
+      "percentiles_2_5_and_97_5_cents": [
+        -1.35488,
+        11.123904
+      ],
+      "products_equal_cost": 182,
+      "products_higher_cost": 21,
+      "products_lower_cost": 48
+    },
+    "25": {
+      "draws": 1000,
+      "mean_gain_cents": -1.557769,
+      "percentiles_2_5_and_97_5_cents": [
+        -3.187251,
+        5.578386
+      ],
+      "products_equal_cost": 221,
+      "products_higher_cost": 28,
+      "products_lower_cost": 2
+    }
+  },
+  "scope": "Exploratory Croatian EUR posted prices, 2026-12-30 only",
+  "third_break_even_cents": 6.544489,
+  "third_strictly_better_orders": 262,
+  "ties": {
+    "mandis+prima": {
+      "mean_gross_gain_cents": 12.0,
+      "third_equal": 5,
+      "third_higher": 0,
+      "third_lower": 1,
+      "ties": 6
+    },
+    "mandis+salus": {
+      "mean_gross_gain_cents": 0.0,
+      "third_equal": 5,
+      "third_higher": 1,
+      "third_lower": 0,
+      "ties": 6
+    },
+    "prima+salus": {
+      "mean_gross_gain_cents": 2.209677,
+      "third_equal": 5,
+      "third_higher": 114,
+      "third_lower": 5,
+      "ties": 124
+    }
+  }
+}
