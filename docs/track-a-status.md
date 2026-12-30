@@ -1184,3 +1184,34 @@ Prioritize new, dated online sources with explicit variant stock and
 separate seller and hosting identities. Preserve the marketplace channel
 as a dependence variable. The holdout, prospective design and manuscript
 claims remain unchanged.
+
+### December 29 evening · four and five online sellers
+
+**First four-label online stock intersection in this screen.** The
+[dated audit](croatian-webshop-audit.md#december-29--four-and-five-online-sellers)
+finds 88 GTINs at exactly three positive labels, seven at four and
+one at five. The eight with at least four are all Epson ink. Checked
+all 33 titles against model and color references. All eight already
+occur in the December 28 exclusion checkpoint. No new holdout products.
+The 96 and earlier 130 come from different panels and must not be added.
+
+One manual sensitivity groups Bukal and Centar as a single potential
+feed. This leaves 24 candidates at three or more clusters, one at four.
+The five operators have distinct registry entries and no overlapping
+listed members or representatives in the records checked. Neither that
+screen nor the sensitivity resolves upstream dependence.
+
+The ADM index returned an upstream 503 timeout. No retry or explicit
+refusal. Do not repeat these reads. Preserve the price-free private
+exclusion checkpoint and continue to exclude the full development frame.
+Next seek a reusable, independently accessible dated source outside
+these two ink families and validate unrelated supplier groups before
+planning precision. Current archives do not guarantee long-term access.
+No score, change to the protocol, or change to the manuscript claims.
+Rolling Track A remains appropriate.
+
+Rechecked six pilot push logs and ten artifact entries with empty
+refusal lists. Previous push 52538482082 and PR 52538489720 passed.
+The focused suite passed 18 tests and Ruff. Both the December 28 and
+December 29 offline outputs reproduced byte for byte. See PR #21 for
+current CI run IDs.

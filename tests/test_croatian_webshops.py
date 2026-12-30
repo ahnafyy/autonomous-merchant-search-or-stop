@@ -11,6 +11,7 @@ from scripts.audit_croatian_webshops import (
     overlaps,
     row_gtin,
     scan,
+    stock_dependence,
 )
 
 
@@ -147,3 +148,59 @@ def test_zentro_explicit_unavailable_and_indicated_promotion(tmp_path):
     assert set(rows) == {"04006381333931"}
     assert counts["explicit_unavailable"] == counts["promotional_or_ambiguous"] == 1
     assert rows["04006381333931"]["stock_unambiguous"]
+
+
+@pytest.mark.parametrize(
+    "source,extra,reject",
+    [("zola", {"je_usluga": "NE"}, {"je_usluga": "DA"}),
+     ("sokoli", {"Valuta": "EUR"}, {"Valuta": "USD"}),
+     ("tehno", {}, {"poseban_oblik_prodaje": "da"})],
+)
+def test_dated_webshop_variants(tmp_path, source, extra, reject):
+    from scripts.audit_croatian_webshops import SCHEMAS
+
+    _, title, sku, brand, price, codes, sale, stock, _ = SCHEMAS[source]
+    row = {title: "Example", sku: "123", brand: "X", price: "9,12",
+           **dict.fromkeys(codes, ""), sale: "NE", stock: "Dostupno", **extra}
+    path = tmp_path / "example.csv"
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, delimiter=";", fieldnames=list(row))
+        writer.writeheader()
+        writer.writerow(row | {codes[-1]: "4006381333931"})
+        writer.writerow(row | {codes[-1]: "5012345678900", stock: "nedostupno"})
+        writer.writerow(row | {codes[-1]: "012345678905"} | reject)
+        if source == "sokoli":
+            writer.writerow(row | {"Barkod robe": "4006381333931",
+                                   "EAN barkod robe": "5012345678900"})
+    kept, counts, _ = scan(path, source)
+    assert list(kept) == ["04006381333931"]
+    assert kept["04006381333931"]["stock_unambiguous"]
+    assert kept["04006381333931"]["price"] == Decimal("9.12")
+    assert counts["explicit_unavailable"] == 1
+
+
+def test_shared_feed_sensitivity_counts_products_once():
+    row = {"title": "same", "stock_unambiguous": True}
+    data = {name: {"x": row, "y": row} for name in "abcde"}
+    data["d"]["y"] = data["e"]["y"] = row | {"stock_unambiguous": False}
+    data["a"]["x"] = row | {"title": "other"}
+    result = stock_dependence(data, ["a", "b"])
+    assert result["stock_labels_per_gtin"] == {3: 1, 5: 1}
+    assert result["clusters_if_pair_collapsed"] == {2: 1, 4: 1}
+    assert result["pair_same_normalized_title"] == 1
+    with pytest.raises(ValueError):
+        stock_dependence(data, ["a", "a"])
+
+
+def test_ink_review_does_not_fill_missing_evidence():
+    from scripts.audit_croatian_webshops import ink_review
+
+    data = {n: {"04006381333931": {"title": "epson ab1 crna " + v, "stock_unambiguous": True}}
+            for n, v in enumerate(["65 ml", "65ml", "", "70ml"])}
+    refs = {"4006381333931": ["AB1", ["black", "crna"], 65]}
+    out = ink_review(data, refs)
+    assert out["expected_color_present"] == out["model_and_brand_in_title"] == 4
+    assert out["expected_volume"] == 2
+    assert out["no_volume"] == out["volume_conflict"] == 1
+    data[0]["04006381333931"]["stock_unambiguous"] = False
+    assert ink_review(data, refs) == {}

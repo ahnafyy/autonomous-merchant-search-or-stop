@@ -1,0 +1,227 @@
+{
+  "all_source_labels": {
+    "available_label_2_plus": 1532,
+    "available_label_3_plus": 96,
+    "available_label_4_plus": 8,
+    "brand_corroborated_2_plus": 396,
+    "brand_corroborated_3_plus": 13,
+    "brand_corroborated_4_plus": 1,
+    "exact_title_2_plus": 672,
+    "exact_title_3_plus": 9,
+    "exact_title_4_plus": 0,
+    "nonconflicting_stock_label_2_plus": 1532,
+    "nonconflicting_stock_label_3_plus": 96,
+    "nonconflicting_stock_label_4_plus": 8,
+    "posted_2_plus": 1532,
+    "posted_3_plus": 96,
+    "posted_4_plus": 8
+  },
+  "all_source_labels_upper_median_eur_bands": {
+    "100_to_under_500": 12,
+    "25_to_under_100": 42,
+    "500_or_more": 1,
+    "under_25": 41
+  },
+  "date": "2026-12-29",
+  "direct_stock_source_subset": {
+    "brand_counts_by_source": {
+      "bukal": {
+        "unknown": 8
+      },
+      "centar": {
+        "epson": 8
+      },
+      "sokoli": {
+        "epson": 8
+      },
+      "tehno": {
+        "epson": 8
+      }
+    },
+    "counts": {
+      "available_label_2_plus": 8,
+      "available_label_3_plus": 8,
+      "available_label_4_plus": 8,
+      "brand_corroborated_2_plus": 8,
+      "brand_corroborated_3_plus": 8,
+      "brand_corroborated_4_plus": 0,
+      "exact_title_2_plus": 8,
+      "exact_title_3_plus": 0,
+      "exact_title_4_plus": 0,
+      "nonconflicting_stock_label_2_plus": 8,
+      "nonconflicting_stock_label_3_plus": 8,
+      "nonconflicting_stock_label_4_plus": 8,
+      "posted_2_plus": 8,
+      "posted_3_plus": 8,
+      "posted_4_plus": 8
+    },
+    "fully_intersecting_stock_label_gtins": 8,
+    "labels": [
+      "bukal",
+      "centar",
+      "sokoli",
+      "tehno"
+    ],
+    "missing_brand_counts": {
+      "bukal": 8,
+      "centar": 0,
+      "sokoli": 0,
+      "tehno": 0
+    },
+    "pair_exact_normalized_title_counts": {
+      "bukal__centar": 8,
+      "bukal__sokoli": 0,
+      "bukal__tehno": 0,
+      "centar__sokoli": 0,
+      "centar__tehno": 0,
+      "sokoli__tehno": 0
+    },
+    "upper_median_eur_bands": {
+      "under_25": 8
+    }
+  },
+  "excluding_unattributed_marketplace": {
+    "available_label_2_plus": 1532,
+    "available_label_3_plus": 96,
+    "available_label_4_plus": 8,
+    "brand_corroborated_2_plus": 396,
+    "brand_corroborated_3_plus": 13,
+    "brand_corroborated_4_plus": 1,
+    "exact_title_2_plus": 672,
+    "exact_title_3_plus": 9,
+    "exact_title_4_plus": 0,
+    "nonconflicting_stock_label_2_plus": 1532,
+    "nonconflicting_stock_label_3_plus": 96,
+    "nonconflicting_stock_label_4_plus": 8,
+    "posted_2_plus": 1532,
+    "posted_3_plus": 96,
+    "posted_4_plus": 8
+  },
+  "excluding_unattributed_marketplace_upper_median_eur_bands": {
+    "100_to_under_500": 12,
+    "25_to_under_100": 42,
+    "500_or_more": 1,
+    "under_25": 41
+  },
+  "exploratory_ink_title_cues": {
+    "expected_color_present": 33,
+    "expected_volume": 25,
+    "four_plus_keys": 8,
+    "model_and_brand_in_title": 33,
+    "no_volume": 8,
+    "offers": 33
+  },
+  "per_source": {
+    "bukal": {
+      "availability_field_values": {
+        "dostupno": 2783,
+        "nedostupno": 891
+      },
+      "counts": {
+        "available_label": 2783,
+        "candidate_gtins": 2783,
+        "explicit_unavailable": 891,
+        "no_unambiguous_valid_gtin": 1434,
+        "parsed_records": 5299,
+        "promotional_or_ambiguous": 191,
+        "valid_gtin_records": 3865
+      }
+    },
+    "centar": {
+      "availability_field_values": {
+        "dostupno": 8595,
+        "nedostupno": 4535
+      },
+      "counts": {
+        "available_label": 8595,
+        "candidate_gtins": 8595,
+        "duplicate_gtin_keys": 68,
+        "duplicate_gtin_rows": 138,
+        "explicit_unavailable": 4535,
+        "no_unambiguous_valid_gtin": 3081,
+        "parsed_records": 16349,
+        "valid_gtin_records": 13268
+      }
+    },
+    "sokoli": {
+      "availability_field_values": {
+        "dostupno": 7372,
+        "nedostupno": 7851
+      },
+      "counts": {
+        "available_label": 7372,
+        "candidate_gtins": 7372,
+        "duplicate_gtin_keys": 763,
+        "duplicate_gtin_rows": 1712,
+        "explicit_unavailable": 7851,
+        "no_unambiguous_valid_gtin": 3867,
+        "parsed_records": 20802,
+        "valid_gtin_records": 16935
+      }
+    },
+    "tehno": {
+      "availability_field_values": {
+        "dostupno": 1636
+      },
+      "counts": {
+        "available_label": 1636,
+        "candidate_gtins": 1636,
+        "duplicate_gtin_keys": 19,
+        "duplicate_gtin_rows": 38,
+        "no_unambiguous_valid_gtin": 107,
+        "parsed_records": 5031,
+        "promotional_or_ambiguous": 3250,
+        "valid_gtin_records": 4924
+      }
+    },
+    "zola": {
+      "availability_field_values": {
+        "dostupno": 603,
+        "nedostupno": 2790
+      },
+      "counts": {
+        "available_label": 603,
+        "candidate_gtins": 603,
+        "explicit_unavailable": 2790,
+        "no_unambiguous_valid_gtin": 526,
+        "parsed_records": 4007,
+        "promotional_or_ambiguous": 88,
+        "valid_gtin_records": 3481
+      }
+    }
+  },
+  "stage": "development_only_online_posted_price_screen",
+  "stock_dependence_among_three_plus": {
+    "clusters_if_pair_collapsed": {
+      "2": 72,
+      "3": 23,
+      "4": 1
+    },
+    "distinct_normalized_titles": {
+      "1": 9,
+      "2": 46,
+      "3": 40,
+      "4": 1
+    },
+    "observed_source_combinations": {
+      "bukal+centar+sokoli": 21,
+      "bukal+centar+sokoli+tehno": 7,
+      "bukal+centar+sokoli+tehno+zola": 1,
+      "bukal+centar+tehno": 51,
+      "bukal+sokoli+tehno": 5,
+      "bukal+tehno+zola": 2,
+      "centar+sokoli+tehno": 9
+    },
+    "pair": [
+      "bukal",
+      "centar"
+    ],
+    "pair_present": 80,
+    "pair_same_normalized_title": 44,
+    "stock_labels_per_gtin": {
+      "3": 88,
+      "4": 7,
+      "5": 1
+    }
+  }
+}

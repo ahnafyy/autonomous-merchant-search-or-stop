@@ -17,6 +17,12 @@ from pathlib import Path
 
 # title, local ID, brand, price, barcode fields, promotion, availability, category
 SCHEMAS = {
+    "tehno": (";", "naziv", "sifra", "marka", "maloprodajna_cijena",
+              ("barkod",), "poseban_oblik_prodaje", "dostupnost", ""),
+    "sokoli": (";", "Naziv robe", "Šifra robe / SKU", "Marka robe", "Maloprodajna cijena",
+               ("Barkod robe", "EAN barkod robe"), "Posebni oblik prodaje", "Dostupnost", ""),
+    "zola": (";", "naziv", "sifra", "marka", "trenutna_cijena",
+             ("barkod",), "poseban_oblik_prodaje", "status", ""),
     "adm": (";", "Naziv", "Sifra", "Marka", "MaloprodajnaCijena",
             ("Barkod",), "PosebniOblikProdaje", "Dostupnost", ""),
     "racunala": (";", "Naziv", "Sifra", "Marka", "MaloprodajnaCijena",
@@ -109,6 +115,10 @@ def scan(path, source, *, model_field_diagnostic=False):
         expected.update(x for x in (stock, category) if x)
         if source == "cyber":
             expected.update(("currency", "current_price", "availability_code", "stock_status"))
+        if source == "sokoli":
+            expected.add("Valuta")
+        if source == "zola":
+            expected.add("je_usluga")
         if not expected.issubset(reader.fieldnames or []):
             raise ValueError(f"{source}: missing expected header fields")
         for row in reader:
@@ -135,6 +145,12 @@ def scan(path, source, *, model_field_diagnostic=False):
         row = rows[0]
         if not norm(row[title]) or not row[local_id].strip():
             counts["missing_title_or_local_id"] += 1
+            continue
+        if source == "sokoli" and row["Valuta"].strip() != "EUR":
+            counts["inconsistent_currency"] += 1
+            continue
+        if source == "zola" and row["je_usluga"].strip().casefold() != "ne":
+            counts["service_or_unknown"] += 1
             continue
         amount = decimal_price(row[price])
         if amount is None:
@@ -246,6 +262,63 @@ def direct_stock_summary(data, names):
     }
 
 
+def stock_dependence(data, pair):
+    """Descriptive sensitivity to shared feeds, without inferring common ownership."""
+    if len(pair) != 2 or len(set(pair)) != 2 or not set(pair) <= data.keys():
+        raise ValueError("expected two distinct observed sources")
+    decks = defaultdict(dict)
+    for name, rows in data.items():
+        for key, row in rows.items():
+            if row["stock_unambiguous"]:
+                decks[key][name] = row["title"]
+    covered = [d for d in decks.values() if len(d) >= 3]
+    both = [d for d in covered if set(pair) <= d.keys()]
+    return {
+        "observed_source_combinations": dict(sorted(Counter(
+            "+".join(sorted(d)) for d in covered
+        ).items())),
+        "stock_labels_per_gtin": dict(sorted(Counter(len(d) for d in covered).items())),
+        "pair": sorted(pair),
+        "pair_present": len(both),
+        "pair_same_normalized_title": sum(d[pair[0]] == d[pair[1]] for d in both),
+        "clusters_if_pair_collapsed": dict(sorted(Counter(
+            len(d) - int(set(pair) <= d.keys()) for d in covered
+        ).items())),
+        "distinct_normalized_titles": dict(sorted(Counter(
+            len(set(d.values())) for d in covered
+        ).items())),
+    }
+
+
+def ink_review(data, references):
+    """Post hoc title checks only. Reference codes cannot add a missing offer."""
+    result = Counter()
+    for gtin, (model, colors, ml) in references.items():
+        key = canon(gtin)
+        if not key:
+            raise ValueError("invalid diagnostic reference")
+        rows = [d[key] for d in data.values() if key in d and d[key]["stock_unambiguous"]]
+        if len(rows) < 4:
+            continue
+        result["four_plus_keys"] += 1
+        result["offers"] += len(rows)
+        for row in rows:
+            title = row["title"]
+            tokens = set(title.split())
+            result["model_and_brand_in_title"] += int(
+                model.lower() in tokens and "epson" in tokens
+            )
+            result["expected_color_present"] += int(bool(tokens.intersection(colors)))
+            volumes = re.findall(r"\b([0-9]+) *ml\b", title)
+            if not volumes:
+                result["no_volume"] += 1
+            elif set(volumes) == {str(ml)}:
+                result["expected_volume"] += 1
+            else:
+                result["volume_conflict"] += 1
+    return dict(result)
+
+
 def audit(root, spec):
     data = {}
     reports = {}
@@ -284,6 +357,12 @@ def audit(root, spec):
             "warning": ("Candidate retrieval only; model-like secondary field "
                         "is not proof of GTIN identity."),
         }
+    if "exploratory_ink_references" in spec:
+        result["exploratory_ink_title_cues"] = ink_review(data, spec["exploratory_ink_references"])
+    if "feed_sensitivity_pair" in spec:
+        result["stock_dependence_among_three_plus"] = stock_dependence(
+            data, spec["feed_sensitivity_pair"]
+        )
     if "direct_stock_source_subset" in spec:
         result["direct_stock_source_subset"] = direct_stock_summary(
             data, spec["direct_stock_source_subset"]

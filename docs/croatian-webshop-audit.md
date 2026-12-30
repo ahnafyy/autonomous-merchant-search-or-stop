@@ -438,3 +438,115 @@ immutable licensed longitudinal source. A different market or posted-
 price-only design cannot silently substitute for the prospective
 online-availability estimand. Preserve the original historic evidence
 and do not repeat unchanged sample files.
+
+## December 29 · four and five online sellers
+
+**Development only.** The [receipts](../research/croatian-webshop-read-06.json)
+pin five newly accessed December 29 webshop CSVs and the sequence of
+decisions. The [aggregate](../research/croatian-webshop-feasibility-06.json)
+contains no listing text or offer prices. Eleven paced GETs on December 30
+UTC yielded ten HTTP 200 responses and one upstream 503 connection timeout
+before headers at ADM's index. No retry, redirects or explicit refusals.
+The five CSVs total 7,420,151 bytes. Transfer times ranged from 3.01 to
+3.53 seconds per CSV. These are archive reads, with no estimate of
+individual seller response time or billing.
+
+| Online archive | Displayed local time on Dec 29 | Registered operator | Positive candidates |
+| --- | ---: | --- | ---: |
+| [Centar](https://www.centar-tehnike.hr/cjenik-proizvoda/) | 01:22 | [Centar Tehnike](https://infobiz.fina.hr/tvrtka/centar-tehnike-d-o-o/OIB-95735819993) | 8,595 |
+| [Tehno-mag](https://tehno-mag.hr/cjenik-proizvoda/) | 04:24 | [Tehno-Mag](https://infobiz.fina.hr/tvrtka/tehno-mag-d-o-o/OIB-74887997071) | 1,636 |
+| [Bukal](https://bukal.hr/cjenik/) | 06:01 | [Bukal Elektronika](https://infobiz.fina.hr/tvrtka/bukal-elektronika-d-o-o/OIB-42520462368) | 2,783 |
+| [Sokoli](https://shop.sokoli.hr/cjenici/) | 09:30 | [Sokol Info](https://infobiz.fina.hr/tvrtka/sokol-info-d-o-o/OIB-93439603835) | 7,372 |
+| [Zola](https://zola.hr/cjenik) | 17:16 | [Zola](https://infobiz.fina.hr/tvrtka/zola-d-o-o/OIB-18687961705) | 603 |
+
+These are separate publication times on a common local date. Simultaneous
+purchasability, checkout costs and physical inventory remain unknown.
+The Tehno-mag index identifies the operator, as do the [Sokoli contact
+page](https://shop.sokoli.hr/kontakt/) and [Zola terms](https://zola.hr/uvjeti-kupnje).
+All five OIBs differ. No member or representative overlaps in the FINA
+records inspected. Ultimate control, warehouses and upstream suppliers
+remain unverified.
+
+### Selection sequence
+
+Tehno-mag's export had an explicit availability column. In the targeted
+check it and Bukal reported the black GH-2444 PEACOCK-2, EAN 3858894507436.
+Bukal also carried the separate white code. Centar's similar black and
+white PEACOCK titles omit the revision suffix, lack barcodes and indicate
+unavailability. Do not infer a PEACOCK-2 match. PLB-4269T-2 did not yield
+the targeted Tehno-mag match. The related PLB-5948T-2 illustrates a
+second problem. Even with the [same barcode](https://smit-electronic.hr/en/sbox-plb-5948t-2-tv-wall-mount),
+Tehno-mag's title specifies 90 inches and 70 kg while Bukal and Centar
+give 100 inches and 75 kg, consistent with the [brand specification](https://sbox.biz/hr/zidni-stalak-sbox-plb-5948t-2).
+Exclude the unresolved revision. No ADM observation was carried forward.
+
+A separate **post hoc** check used one previously studied product outside
+the two Šmit brands. The black Epson 101 C13T03V14A had the same barcode
+and positive availability in the three files. Two further stores with
+declared dated online archives and a matching model were screened for
+this product only. Sokoli was positive. Zola explicitly marked it
+unavailable. Only after this four-way result did we run a separate
+exploratory overlap analysis offline on the five existing files. The
+source selection favors this product family. Do not estimate population
+match rates or policy effects from it.
+
+### What survived the screen
+
+Among 51,488 rows, 20,989 seller–GTIN candidates had a unique valid
+barcode within source, a title and local identifier, positive price,
+no indicated promotion and affirmative availability. Sokoli requires
+agreement among populated barcode fields and EUR. Zola requires a goods
+row and uses its status field. The respective counts at exactly three,
+four and five sellers were 88, seven and one. Upper-median price bands
+among these 96 were 41 below EUR 25, 42 from 25 to below 100, 12 from
+100 to below 500 and one at least 500. Every four-plus case fell below 25.
+
+Each manufacturer link gives model, color and nominal bottle size. EAN
+agreement is from the dated files. The references do not independently
+verify every barcode, pack or listing.
+
+| Epson bottle | Black | Cyan | Magenta | Yellow |
+| --- | --- | --- | --- | --- |
+| 101, 127 ml black and 70 ml colors | [C13T03V14A](https://www.epson.hr/hr_HR/proizvodi/ink-and-paper/potro%C5%A1ni-materijal-tinte/101-ecotank-black-ink-bottle/p/22054) | [C13T03V24A](https://www.epson.hr/hr_HR/proizvodi/ink-and-paper/potro%C5%A1ni-materijal-tinte/101-ecotank-cyan-ink-bottle/p/22055) | [C13T03V34A](https://www.epson.hr/hr_HR/proizvodi/ink-and-paper/potro%C5%A1ni-materijal-tinte/101-ecotank-magenta-ink-bottle/p/22056) | [C13T03V44A](https://www.epson.hr/hr_HR/proizvodi/ink-and-paper/potro%C5%A1ni-materijal-tinte/101-ecotank-yellow-ink-bottle/p/22057) |
+| 103, 65 ml each | [C13T00S14A](https://www.epson.hr/hr_HR/proizvodi/ink-and-paper/potro%C5%A1ni-materijal-tinte/103-ecotank-black-ink-bottle/p/22804) | [C13T00S24A](https://www.epson.hr/hr_HR/proizvodi/ink-and-paper/potro%C5%A1ni-materijal-tinte/103-ecotank-cyan-ink-bottle/p/22805) | [C13T00S34A](https://www.epson.hr/hr_HR/proizvodi/ink-and-paper/potro%C5%A1ni-materijal-tinte/103-ecotank-magenta-ink-bottle/p/22806) | [C13T00S44A](https://www.epson.hr/hr_HR/proizvodi/ink-and-paper/potro%C5%A1ni-materijal-tinte/103-ecotank-yellow-ink-bottle/p/22807) |
+
+Bukal, Centar, Sokoli and Tehno-mag cover all eight. Zola adds only
+103 black. The 33 retained titles all identify Epson, the model and
+the expected color. Twenty-five give the expected volume. Tehno-mag
+omits it in all eight titles. None have a title repeated verbatim after
+normalization across all four stores. Bukal's brand column is blank on
+all eight, yet its titles agree exactly with Centar's on each.
+
+Across 96 products, 80 include both Bukal and Centar and 44 of these
+share their normalized title. Counting the pair as a single possible
+feed on **every** product reduces coverage at three or more clusters to
+24, including only one with four. This stress test does not establish
+common sourcing. The eight color variants span two families of one
+brand and provide little independent variation for estimating effects.
+
+### Reproduction and exclusions
+
+With the five private CSVs named by receipt source, run from the root.
+
+```sh
+python -I -S scripts/audit_croatian_webshops.py --receipts research/croatian-webshop-read-06.json --input "$PRIVATE_DIR" --output "$PRIVATE_DIR/check.json"
+cmp "$PRIVATE_DIR/check.json" research/croatian-webshop-feasibility-06.json
+```
+
+An independent implementation using positional columns and a separate
+check-digit calculation reproduced the seller multiplicities and checked
+the 33 model/color cues on the same bytes. This is an internal check.
+The [Croatian rule](https://narodne-novine.nn.hr/clanci/sluzbeni/2026_11_132_1584.html)
+allows automated collection and provides for 15 days of archive access
+after replacement. It does not establish enduring access or the right
+to redistribute the exact inputs for [Track A](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions).
+
+The private `Track-A webshops exclusion witness 2026-12-29.json` contains
+36,991 canonical digests using the December 28 convention, including
+discarded rows. Its SHA-256 is
+`de8989bd368f346fcef6b90ff56fe6e0732f60d82f2f9e135f35a3306869c3e7`.
+The December 28 checkpoint already includes 6,081 of those identifiers,
+48 of the 96 three-plus cases and all eight four-plus cases.
+Exclude the union and review products without usable barcodes separately.
+This private exclusion aid cannot reproduce the offers. No new empirical
+claim, policy evaluation, prospective enrollment or currency change.
