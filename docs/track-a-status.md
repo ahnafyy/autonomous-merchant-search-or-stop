@@ -1215,3 +1215,28 @@ refusal lists. Previous push 52538482082 and PR 52538489720 passed.
 The focused suite passed 18 tests and Ruff. Both the December 28 and
 December 29 offline outputs reproduced byte for byte. See PR #21 for
 current CI run IDs.
+
+### December 30 · personal care outside the electronics panel
+
+The [webshop audit](croatian-webshop-audit.md#december-30--personal-care-and-price-dependence)
+adds 251 three-label candidates across five personal care brands with
+matching GTIN and stated volume. None matched either of the December
+28–29 webshop exclusion checkpoints. All are now development exclusions.
+Three direct volume conflicts were kept out, including a shared price
+with different package sizes. Only two sources show the same price
+on nearly half the candidates. The other pairs tie on six each.
+Common web development, unclear supply links and a discrepancy in one
+operator's terms prevent treating the three labels as independent draws.
+
+Nine successful anonymous GETs, no refusals. Do not repeat these files,
+the stock-less Galešić schema, the older Kos listing or the prior failed
+checks. Next prioritize a separately sourced stock archive with durable
+reuse terms and coverage beyond a single seller trio. Do not extend
+this panel by date alone. No change to the prospective plan or scoring.
+
+Verified six pilot push logs and ten artifacts with no recorded refusals.
+The previously pending push 52660250302 and PR 52660255285 both succeeded,
+including both manuscript builds. Current runs are recorded on PR #21.
+Rechecked the [Track A call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions).
+Rolling submissions remain possible. Anonymous review and stable public
+deposit still require a shareable input set.

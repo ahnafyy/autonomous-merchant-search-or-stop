@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-30",
+  "plans": {
+    "first-meta": {
+      "date": "2026-12-30",
+      "purpose": "New developmental screen of online non-drug personal care items outside electronics. Inspect stock and GTIN schema, then narrow check for Curaprox 5460 and Cicaplast Baume B5+ including pack and size distinctions. If stock-bearing match, compare only non-drug skin care, toothpaste/brush brands in existing files. At most two additional declared webshop sources with overlapping products. Latest Dec 30 local online file per operator. No repeat, no prices published, no scoring.",
+      "requests": {
+        "prima": "https://ljekarne-prima-farmacia.hr/cjenik-proizvoda/",
+        "salus": "https://ljekarnaonline.hr/cjenik-proizvoda/",
+        "mandis": "https://mandispharmljekarne.hr/cjenik-proizvoda/"
+      },
+      "limits": {
+        "max_metadata_bytes": 4194304,
+        "max_csv_bytes": 25165824,
+        "min_gap_seconds": 2.1,
+        "no_redirects": true,
+        "no_retries": true,
+        "max_requests": 10,
+        "max_seconds": 60,
+        "stop_per_source_on_non200": true
+      }
+    },
+    "first-data": {
+      "requests": {
+        "mandis": "https://mandispharmljekarne.hr/upload_data/digital_pricelists/web1/4d017f48640be9b3f0cacf074d31f846f26a3b019f2352149d3969f6575ef9c3/proizvodi-webshop-mandispharmljekarne-hr-web1-98-20261230T020848.csv",
+        "prima": "https://ljekarne-prima-farmacia.hr/upload_data/digital_pricelists/public/web/945d69b192fd978683e8dba26a2b0d3cb2c3b8f3a1927e32c79296fdf3be404c/proizvodi-webshop-hrvatskih-velikana-19-21276-vrgorac-web-128-20261230T011617.csv",
+        "salus": "https://ljekarnaonline.hr/upload_data/digital_pricelists/web/07cad1bc69e201b44095a9bc4ab5cf8dcb19cb32714ba02f3a9793eee1ec9e8b/proizvodi-web-ulica-hrvatskih-branitelja-11-42000-varazdin-web-154-20261230T011632.csv"
+      }
+    },
+    "extra-meta": {
+      "requests": {
+        "galesic": "https://ljekarne.hr/cjenik-i-arhiva/"
+      },
+      "reason": "Three initial online files each show positive stock for the two sizes of Cicaplast Baume B5+ and SPF50 control. Look for a fourth operator with distinct archive software. Require explicit availability and size-specific barcode, no product-page imputation."
+    },
+    "extra-data": {
+      "requests": {
+        "galesic": "https://ljekarne.hr/arhiva-cjenika/73235937606_INTERNET-TRGOVINA_LJEKARNE-HR_1_ROBA_194_20261230_1358.csv?download=1"
+      }
+    },
+    "last-meta": {
+      "requests": {
+        "kos": "https://apotekos.com/cijene/"
+      },
+      "reason": "Last backup. Archive only if explicitly online and dated December 30. Require a stock field. Gale\u0161i\u0107 header has no availability."
+    }
+  },
+  "csv_receipts": [
+    {
+      "source": "mandis",
+      "url": "https://mandispharmljekarne.hr/upload_data/digital_pricelists/web1/4d017f48640be9b3f0cacf074d31f846f26a3b019f2352149d3969f6575ef9c3/proizvodi-webshop-mandispharmljekarne-hr-web1-98-20261230T020848.csv",
+      "start": "2026-12-30T14:07:24.085162+00:00",
+      "end": "2026-12-30T14:07:43.490862+00:00",
+      "returncode": 0,
+      "receipt": "200 1062240 19.391897",
+      "error": "",
+      "sha256": "02c11ef51bd5e0015fe3046fc143f69c5e58260ede7fea2d394170610253ad12"
+    },
+    {
+      "source": "prima",
+      "url": "https://ljekarne-prima-farmacia.hr/upload_data/digital_pricelists/public/web/945d69b192fd978683e8dba26a2b0d3cb2c3b8f3a1927e32c79296fdf3be404c/proizvodi-webshop-hrvatskih-velikana-19-21276-vrgorac-web-128-20261230T011617.csv",
+      "start": "2026-12-30T14:07:45.601214+00:00",
+      "end": "2026-12-30T14:07:57.055911+00:00",
+      "returncode": 0,
+      "receipt": "200 784687 11.439165",
+      "error": "",
+      "sha256": "3fbd9fefee75b69712277c2875db13406f19eb4d8ce4df507ee111b52922884f"
+    },
+    {
+      "source": "salus",
+      "url": "https://ljekarnaonline.hr/upload_data/digital_pricelists/web/07cad1bc69e201b44095a9bc4ab5cf8dcb19cb32714ba02f3a9793eee1ec9e8b/proizvodi-web-ulica-hrvatskih-branitelja-11-42000-varazdin-web-154-20261230T011632.csv",
+      "start": "2026-12-30T14:07:59.158796+00:00",
+      "end": "2026-12-30T14:08:04.900700+00:00",
+      "returncode": 0,
+      "receipt": "200 742869 5.728145",
+      "error": "",
+      "sha256": "513623cb7b6e060fcab91d30fa8adc9582884b7dea82962c9fa2df083d77a881"
+    },
+    {
+      "source": "galesic",
+      "url": "https://ljekarne.hr/arhiva-cjenika/73235937606_INTERNET-TRGOVINA_LJEKARNE-HR_1_ROBA_194_20261230_1358.csv?download=1",
+      "start": "2026-12-30T14:08:40.297186+00:00",
+      "end": "2026-12-30T14:08:50.111194+00:00",
+      "returncode": 0,
+      "receipt": "200 470440 9.796601",
+      "error": "",
+      "sha256": "877305643e6d2e054f4dc7e9a2248d4816924342e239f6968e75ae432ad0a15f",
+      "header": "naziv;sifra;marka;neto_kolicina;jedinica_mjere;maloprodajna_cijena;posebni_oblik_prodaje;cijena_za_jedinicu_mjere;barkod;ean_barkod;bazna_cijena"
+    }
+  ],
+  "metadata_receipts": [
+    {
+      "source": "prima",
+      "url": "https://ljekarne-prima-farmacia.hr/cjenik-proizvoda/",
+      "start": "2026-12-30T14:05:51.787536+00:00",
+      "end": "2026-12-30T14:06:26.082368+00:00",
+      "returncode": 0,
+      "receipt": "200 409812 34.265623",
+      "error": "",
+      "sha256": "6fb392e639f0dd259d2e6e67f88340486fc6cc9fbf38752e68be44383866431a"
+    },
+    {
+      "source": "salus",
+      "url": "https://ljekarnaonline.hr/cjenik-proizvoda/",
+      "start": "2026-12-30T14:06:28.184277+00:00",
+      "end": "2026-12-30T14:07:00.472569+00:00",
+      "returncode": 0,
+      "receipt": "200 107320 32.274504",
+      "error": "",
+      "sha256": "1c70aa4f1160e9c4ebf5e332a6923ed0aede7784d5d22f1b9b499e79136e97ca"
+    },
+    {
+      "source": "mandis",
+      "url": "https://mandispharmljekarne.hr/cjenik-proizvoda/",
+      "start": "2026-12-30T14:07:02.573884+00:00",
+      "end": "2026-12-30T14:07:18.458945+00:00",
+      "returncode": 0,
+      "receipt": "200 93985 15.840369",
+      "error": "",
+      "sha256": "67528dd8dea59fd4a302cb3ec08278667009ddd2af09721a29526c2eba839980"
+    },
+    {
+      "source": "galesic",
+      "url": "https://ljekarne.hr/cjenik-i-arhiva/",
+      "start": "2026-12-30T14:08:18.628806+00:00",
+      "end": "2026-12-30T14:08:33.522204+00:00",
+      "returncode": 0,
+      "receipt": "200 393809 14.878270",
+      "error": "",
+      "sha256": "dbc5e34af10849d4724aae602ef34250da885807660368955ca30acb3f17eb39"
+    },
+    {
+      "source": "kos",
+      "url": "https://apotekos.com/cijene/",
+      "start": "2026-12-30T14:09:14.011495+00:00",
+      "end": "2026-12-30T14:09:18.403879+00:00",
+      "returncode": 0,
+      "receipt": "200 16759 4.381814",
+      "error": "",
+      "sha256": "52040a69938c544b3abc8aa2c5a5a1cbdd11b4124d8658cb988a0ba0b3dc1f66"
+    }
+  ],
+  "refusals": [],
+  "notes": "UTC receipt times. HTTP status, bytes, curl seconds. Gale\u0161i\u0107 header only, no stock. Kos latest linked CSV dated Dec 23, not retrieved. No further reads."
+}

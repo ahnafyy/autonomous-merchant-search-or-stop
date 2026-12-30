@@ -550,3 +550,122 @@ The December 28 checkpoint already includes 6,081 of those identifiers,
 Exclude the union and review products without usable barcodes separately.
 This private exclusion aid cannot reproduce the offers. No new empirical
 claim, policy evaluation, prospective enrollment or currency change.
+
+## December 30 · personal care and price dependence
+
+**Development only.** Three new online sources have 251 candidate GTINs
+with positive availability, the same brand and the same stated volume.
+None occurs in the December 28 or 29 webshop exclusion checkpoints.
+All now belong to development. No seller or product has been admitted to
+confirmation. Earlier pilots and archives are outside this comparison.
+
+### Retrieval and selection
+
+The [plans and receipts](../research/croatian-webshop-read-07.json) cover
+nine anonymous HTTP 200 responses, without redirects, retries or refusals.
+One online file per participating operator was selected for December 30,
+2026 in Zagreb. The three stock-bearing CSV transfers took 5.73 to 19.39
+seconds each, including download. These are archive latencies. There is
+no observed per-offer latency or billing. Publication times differ and
+do not establish simultaneous orderability.
+
+| Index | Time | Rows | Retained within brand screen | Operator evidence |
+| --- | ---: | ---: | ---: | --- |
+| [Mandis](https://mandispharmljekarne.hr/cjenik-proizvoda/) | 02:08 | 9,196 | 495 | [Terms](https://mandispharmljekarne.hr/upload/cms/webshop_terms/uvjeti-kupnje-280325-111206.pdf#page=1) and [FINA](https://infobiz.fina.hr/subjekt/mandis-pharm-ljekarna-zagreb/OIB-07406857929) |
+| [Prima](https://ljekarne-prima-farmacia.hr/cjenik-proizvoda/) | 01:16 | 6,746 | 440 | [Contact](https://ljekarne-prima-farmacia.hr/kontakt/) and [FINA](https://infobiz.fina.hr/subjekt/ljekarne-prima-farmacia/OIB-55199637900) |
+| [Salus](https://ljekarnaonline.hr/cjenik-proizvoda/) | 01:16 | 7,252 | 483 | [Contact](https://ljekarnaonline.hr/kontakt/) and [FINA](https://infobiz.fina.hr/tvrtka/ljekarna-salus/OIB-04020846922) |
+
+The three operator names and registry identifiers differ. Prima's
+[terms](https://ljekarne-prima-farmacia.hr/upload/cms/webshop_terms/uvjeti-kupnje-261120-140946.pdf#page=1)
+print 55199637990. Its contact page and FINA agree on 55199637900
+at the same named operator. Count only one Prima. Salus lists its
+[founding history](https://ljekarnaonline.hr/en/about-us/), but the
+public FINA member section checked was blank. Do not treat distinct
+operators as independently verified ultimate owners.
+
+The initial check separated Curaprox CS 5460 single, triple and Ortho
+packs. Several Salus rows with similar names lacked a barcode. No code
+was filled from another store. All three files had explicit stock for
+the following separate Cicaplast variants. External references corroborate
+product identity only. The availability flags come from the dated files.
+
+| EAN | Reference | Title check |
+| --- | --- | --- |
+| 3337875816809 | [B5+ 40 ml](https://www.dm.hr/p/d/1906849/la-roche-posay-umirujuci-cicaplast-baume-b5-balzam) | No SPF number in the three titles |
+| 3337875816847 | [B5+ 100 ml](https://www.dm.hr/p/d/2275017/la-roche-posay-cicaplast-baume-b5-balzam) | Different volume and code |
+| 3337875876940 | [SPF 50, 40 ml](https://www.vidal.fr/parapharmacie/cicaplast-la-roche-posay-baume-b5-spf-50-ultra-reparateur-apaisant-165116.html) | All three titles specify SPF 50. The plus sign is inconsistent. Preserve the formulation question. |
+
+Two additional operators were checked for a fourth online source.
+[Galešić](https://ljekarne.hr/cjenik-i-arhiva/) published a dated 13:58
+CSV without an availability field. Stopped at its header. The latest
+online file linked by [Kos](https://apotekos.com/cijene/) was dated
+December 23. No CSV was requested there. Neither observation means
+out of stock.
+
+### Matching and dependence checks
+
+The broader brand screen was chosen after the initial inspection. It is
+a diagnostic with purposive selection, unsuitable for population rates.
+The [offline audit](../scripts/audit_personal_care.py) uses the existing
+GTIN check and discards duplicate keys before filtering by brand. It
+requires item units, a local identifier, a positive retail price at
+cent precision, no promotion flag or promotion name, and explicit
+availability. Its ten named personal care brand labels yield 304
+three-way candidates. Fifty have missing or ambiguous volume or possible
+bundle cues. Three have contradictory volumes, including Hydraphase
+HA UV Light (40 versus 50 ml), Hyalu B5 SPF 30 (40 versus 50 ml) and
+CeraVe Vitamin C cleanser (236 versus 237 ml). The
+[manufacturer catalog](https://nl.lorealdermatologicalbeautypartnershop.com/default/nav-brand-la-roche-posay-brand-page-facecare-hydraphase)
+supports 40 ml for Hydraphase 3337875846110. The two conflicting rows
+at Prima and Salus have the same retail price, but their unit prices
+imply different volumes. Keep the conflict excluded.
+
+Of the [remaining 251](../research/croatian-webshop-feasibility-07.json),
+224 have three different normalized titles and 27 have two. None has
+one identical normalized title across all sellers. Median posted prices
+fall below EUR 25 for 136 and from EUR 25 to below EUR 100 for 115.
+Agreement on brand, code and volume does not establish formulation,
+shade, bundle, fulfillment or delivered cost.
+
+[L’Oréal](https://www.loreal.com/en/usa/news/group/loreal-groupe-appoints-christina-fair-as-president/)
+accounts for 177 candidates through Vichy, La Roche-Posay and CeraVe.
+Dropping these leaves 48 Eucerin and 26 Bioderma. Checked the lowest
+and highest canonical identifiers of each remaining brand against
+[Eucerin Acute Lip 10 ml](https://www.eucerin.it/meta-pages/~/media/b998a7b052334cdcb5bf436e9cce49e9.ashx#page=6),
+[pH5 250 ml](https://www.lilly.rs/eucerin-ph5-losion-za-telo-250ml-520599),
+[Hydrabio Perfecteur 40 ml](https://www.vidal.fr/parapharmacie/bioderma-hydrabio-perfecteur-spf-30-emuls-soin-hydratant-lissant-booster-d-eclat-169274.html)
+and [Hydrabio Hyalu+ 30 ml](https://www.vidal.fr/parapharmacie/bioderma-hydrabio-hyalu-serum-251001.html).
+Only Prima explicitly calls pH5 Light. Keep its revision unresolved.
+
+Prima and Salus have identical posted prices on 124 of 251 candidates,
+including 34 of the 74 outside L’Oréal. Each pair involving Mandis
+matches on six. Only five have three identical prices. All three
+publication pages credit Marker.hr for site development. Common software
+and price ties do not establish common inventory or coordinated pricing.
+Collapsing even one pair as a dependence sensitivity eliminates all
+three-group coverage in this panel. A fourth source with a distinct
+supply path matters more than further dates from this same panel.
+
+### Reproduction and access
+
+Name the three private files mandis.csv, prima.csv and salus.csv.
+The offline check requires their recorded hashes and never queries a shop.
+
+```sh
+python -S -m scripts.audit_personal_care "$PRIVATE_DIR" research/croatian-webshop-read-07.json > "$PRIVATE_DIR/check.json"
+cmp "$PRIVATE_DIR/check.json" research/croatian-webshop-feasibility-07.json
+```
+
+A separate positional CSV parser with SQLite grouping reproduced the
+251 candidates, price multiplicities and pair counts on the same bytes.
+This is an internal cross-check. The private exclusion checkpoint
+`Track-A webshops exclusion witness 2026-12-30.json` includes 10,736
+distinct digests from the three stock-bearing sources, including
+discarded rows, using the December 28 convention. Its SHA-256 is
+`720c20925efa1d01d3fc52dc96ce30af5c270a62080b1461b69ca6f4b043df5e`.
+It cannot resolve items without codes or reproduce offers.
+
+[Article 3(6) and Article 5](https://narodne-novine.nn.hr/clanci/sluzbeni/2026_11_132_1584.html)
+provide for archive access for 15 days after replacement and automated
+price retrieval. No permanent anonymous access or redistribution grant
+was established. Keep the files outside the public PR and claims.
