@@ -1,0 +1,30 @@
+{
+  "bytes": 293903,
+  "credit": "Pricify (https://pricify.ai), CC BY 4.0. Filtered, aggregated and transformed.",
+  "distinct_valid_codes": 91,
+  "generated": "2026-12-28T06:53:34Z",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "products": 100,
+  "retailer_counts": {
+    "1": 21,
+    "2": 16,
+    "3": 17,
+    "4": 20,
+    "5": 15,
+    "6": 11
+  },
+  "scope": "Exclude entire release file from confirmation. No seller-level decks.",
+  "screened_counts": {
+    "3": 7,
+    "4": 4,
+    "5": 1
+  },
+  "sha256": "c98dd3eaadc8668d11eeedb40f14875b9e7a3452cf03bb85426b0b7154641e52",
+  "source": "https://github.com/pricify-ai/pc-hardware-prices/blob/9da85f23a3f9847f5141842992456ae1d9aedae0/data/2026/W52/json/cpu.live.json",
+  "three_gap_sum_usd": "1269.33",
+  "three_largest_gap_usd": "1054.00",
+  "three_leave_largest_out_mean_usd_if_complete": 11.962778,
+  "three_mean_last_reveal_usd_if_complete": 60.444286,
+  "three_median_last_reveal_usd_if_complete": 3.333333,
+  "three_ties": 3
+}

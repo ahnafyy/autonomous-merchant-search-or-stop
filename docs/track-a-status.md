@@ -1240,3 +1240,100 @@ including both manuscript builds. Current runs are recorded on PR #21.
 Rechecked the [Track A call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions).
 Rolling submissions remain possible. Anonymous review and stable public
 deposit still require a shareable input set.
+
+### December 30 · precision and US source gate
+
+At `4dcbe81` push 52812174669 and PR 52812184211 passed, including
+the 17-page anonymous build. Rechecked the six pilot push logs and ten
+artifact entries. Refusal arrays were empty. No catalog runs restarted.
+The original December 30 exploratory output reproduced byte for byte
+from the private checkpoint. [Paired order and stopping analysis](three-seller-replay.md#which-decision-contributed-to-the-difference)
+keeps the decision to rank separate from the decision to stop. The
+independent-product approximation materially understates the spread
+seen on refitting at the five-cent scenario. Do not transfer euro
+amounts or sample sizes to the US study.
+
+**One bounded public US archive screen.** Credit [Pricify (pricify.ai)](https://pricify.ai),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We filtered,
+aggregated and transformed its [2026-W52 processor release](https://github.com/pricify-ai/pc-hardware-prices/blob/9da85f23a3f9847f5141842992456ae1d9aedae0/data/2026/W52/json/cpu.live.json).
+One static JSON file via GitHub, 293,903 bytes. No retries, refusal,
+live shop calls or commercial feed. [Digest and results](../research/pricify-cpu-screen.json).
+The repository and documentation are public. The connector verified
+the Git blob, not a separate unauthenticated byte download or long-term
+deposit. The aggregate license does not establish rights to a detailed feed.
+
+The [method](https://github.com/pricify-ai/pc-hardware-prices/blob/9da85f23a3f9847f5141842992456ae1d9aedae0/METHODOLOGY.md)
+counts first-party new stock, allows observations up to 72 hours old
+and mixes online and physical offers. The [schema](https://github.com/pricify-ai/pc-hardware-prices/blob/9da85f23a3f9847f5141842992456ae1d9aedae0/SCHEMA.md)
+supplies a daily minimum and store, counts and a Sunday median. It
+omits the complete list of sellers and individual prices. On December
+27 (Eastern), 63 of 100 products had at least three reported retailers.
+Require a unique valid barcode, unique maker and part number, zero
+physical shops, a named non-store minimum and consistent positive
+summary prices. Twelve pass, seven at three, four at four and one at
+five. No independently adjudicated seller decks result. These counts
+are a source diagnostic, with popularity and publisher screening.
+
+For exactly three complete retailer minima, the average saving from
+the last uniform reveal equals (median − minimum)/3. Conditional on
+completeness, the seven imply a mean of $60.44, median of $3.33
+and three ties. One $1,054 gap accounts for 83% of the combined $1,269.33
+gap. Removing it reduces the mean to $11.96. A missing retailer price
+can invalidate this identity even when the count equals three. Do not
+interpret these as observed agent savings, a fee recommendation or a
+test of stopping. No reconstruction for larger counts. The manuscript
+gives the general identity without using the pilot estimates.
+
+Reuse the exact cached file for verification. A new replicator can
+obtain it from the linked commit. All 100 products, including aliases,
+are developmental exclusions. Reconcile UPC changes and merged IDs
+against the publisher's correction ledger before any future sampling.
+Do not expand to more weeks or categories with this summary schema.
+[HappyEndpoint](https://huggingface.co/datasets/happyendpoint/us-retail-price-history-8-categories)
+also reports daily winners only. [LjekoSignal](https://ljekosignal.hr/ai)
+documents comparisons but did not establish durable deposit of a
+versioned input panel. No repeat of its previous GTIN or pharmacy reads.
+
+```sh
+python -m scripts.pricify_screen "$CACHED_CPU_JSON" > /tmp/cpu-screen.json
+cmp /tmp/cpu-screen.json research/pricify-cpu-screen.json
+```
+
+**Proposed gate for January 3, 2027. No freeze issued.** Preserve
+the US item-price question. Require a versioned offer-level source
+with documented collection, retention, anonymous review and future
+access. Test a clean unauthenticated retrieval with pinned hashes and
+an author-free package, including source attribution. Resolve owner
+links separately from common upstream suppliers. A publisher's count
+or a changing product page cannot satisfy this gate.
+
+Before seeing evaluation prices, reconcile historical, pilot and
+development IDs and aliases, quarantine ambiguous families, then split
+the remaining frame by canonical product family into earlier calibration
+and later evaluation. Within predeclared category and price strata use
+a frozen seeded shuffle and assign distinct products to days, without
+replacing failures. Verify exact variant, condition, pack, stock, positive
+USD price and at least three distinct owners within the collection window.
+Keep the four-plus stratum separate. Record all attempted slots and
+exclusions. If the source cannot separate identity review from prices,
+use a masked export before assignment.
+
+Proposed primary contrast is equal-product mean USD cost, scale-aware
+minus calibrated fixed, on the same seeded random orders. Separately
+compare ranked versus random at one and two, then stopping within a
+common order. Freeze the training-only ranker as a separate secondary
+analysis before use. Include original adaptive, first, two, all,
+normalized refits and parallel schedules. Charge every launch, model
+waiting separately, and label scenarios when fees or latency are unknown.
+Rerun planning with independent calibration and test waves on eligible US
+development data, allowing joint owner and date shocks and missingness.
+Specify the minimum relevant difference, target precision, costs, seeds,
+refits, group and time splits, minimum dates and counts in the v3 lock
+before scoring. Keep the signed comparison even if the ordering reverses.
+
+Only a prior lock and adequate access permit January 4 through February 2
+inclusive (UTC end February 3 exclusive), with February 9 a conditional
+review target. Otherwise move the window forward intact. The [Track A call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
+allows rolling submission and formal or simulation studies. A change to
+an open agent experiment as the primary study requires author approval.
+No confidential calibration inputs can be assumed shareable.

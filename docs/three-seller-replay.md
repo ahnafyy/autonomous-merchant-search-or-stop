@@ -123,3 +123,71 @@ The [full output](../research/three-seller-replay.json) includes all fees,
 fold choices, the ratio baseline, normalized fit, best training subset of
 sellers and unseen-state frequencies. Metrics named cents include fees.
 The historical US claims, confirmatory runner and study lock are unchanged.
+
+## Which decision contributed to the difference?
+
+A follow-up using the same private checkpoint separates three comparisons.
+For ordering, keep the depth constant. For stopping, give both policies
+the same order. For the combined change from random first to ranked
+adaptive, add the ordering gain at one to the stopping gain against
+ranked first. At a five-cent fee that is 20.49 + 3.33 = 23.82 cents.
+Adding the 5.21-cent saving against a tuned cap instead would mix baselines.
+
+All numbers below are **euro cents saved per product**, comparator minus
+alternative. The locked US runner reports the opposite sign. Brackets give
+pointwise 2.5th and 97.5th percentiles from 1,000 within-brand paired
+product draws. Every comparison uses the same draws and refits, with all
+six permutations averaged within each product for random order. Fees
+cancel at equal depths. The last column repeats the point calculation
+holding out families rather than brands.
+
+| Change | Fee | Mean [refit range] | Family |
+|---|---:|---:|---:|
+| Random to ranked, one quote | any | 20.49 [18.04, 23.01] | 20.49 |
+| Random to ranked, two quotes | any | −1.28 [−4.25, 6.48] | −1.28 |
+| Random order, tuned cap to adaptive | 5 | 2.97 [−1.92, 3.77] | 2.62 |
+| Same | 10 | 0.17 [−8.03, 2.69] | 3.15 |
+| Same | 25 | 3.82 [0.97, 6.29] | −0.23 |
+| Ranked order, first to adaptive | 5 | 3.33 [−1.40, 7.21] | 3.71 |
+| Same | 10 | 0.24 [−1.69, 6.29] | 0.24 |
+| Same | 25 | −1.56 [−3.19, 5.58] | −1.56 |
+
+The ranked tuned-cap comparisons above use the same resampling stream.
+The 25-cent random-order result changes sign under family holdout even
+though its within-brand range excludes zero. These selected scenarios
+follow data inspection. No interval covers the search over specifications.
+The [complete sensitivity output](../research/three-seller-precision.json)
+retains all nine fee points. The suffix is the fee in cents. `uniform_cap`
+uses random order, `stop_cap` and `stop_one` use ranked order.
+
+### How much precision could a new cohort support?
+
+Consider a **hypothetical** fixed-policy study with paired product SD
+s and an independent common shift in the paired contrast with SD t.
+Its nominal 95% normal half-width is 1.96 × √(s²/n + t²). For a target h
+strictly above 1.96t, round s² / ((h/1.96)² − t²) up to whole products.
+A null count indicates a target at or below the common-shock floor.
+The table uses the observed across-product SD of brand-held-out gains
+as a scale proxy. The shock values and target widths are stress inputs.
+
+| Contrast at 5 cents | s | Refit SD of mean at 251 | n for h=2, t=0 | t=0.5 | t=1 |
+|---|---:|---:|---:|---:|---:|
+| Random cap to adaptive | 10.88 | 1.41 | 114 | 150 | 2,869 |
+| Ranked cap to adaptive | 23.92 | 2.36 | 550 | 723 | 13,874 |
+| Ranked first to adaptive | 27.59 | 2.57 | 731 | 962 | 18,457 |
+
+Even the random-order comparison has an independence-only standard
+error of 10.88/√251 ≈ 0.69 cents, versus 1.41 across paired refits.
+Fold training sets overlap. The counts omit fitting variability and
+selection, and one trio on one day cannot estimate t. Neither the
+independent approximation nor rescaling a single bootstrap distribution
+justifies a required sample. Extra dates on the same products cannot
+supply the independent n in this expression. Use the [prospective
+decision gates](track-a-status.md#december-30--precision-and-us-source-gate)
+before selecting a market-specific tolerance or issuing a lock.
+
+```sh
+python -m scripts.three_seller_precision "$PRIVATE_DIR" > /tmp/precision.json
+cmp /tmp/precision.json research/three-seller-precision.json
+python -m pytest tests/test_three_seller_precision.py
+```
