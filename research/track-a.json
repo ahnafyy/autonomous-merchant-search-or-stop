@@ -36,7 +36,7 @@
     ],
     "endpoint": "mean price gap divided by mean additional inspections, USD per reveal",
     "inference": "post hoc paired SKU percentile intervals, conditional on screening and shared merchants",
-    "tolerance_usd": 1e-06
+    "tolerance_usd": 0.000001
   },
   "pilot": {
     "inputs": [
@@ -150,7 +150,20 @@
     "outcome": "Equal-product cents saved versus always two and always three, mean squared probability error, signal calibration, full delete-one-product refit range",
     "costs": "Use position three from us-wait-replay.json, excluding the legacy workload.",
     "extension": "Test order-invariant forecasts, distinct products and price bands on a new cohort.",
-    "command": "python -m scripts.live_replay"
+    "command": "python -m scripts.live_replay",
+    "forecast_benchmark": {
+      "status": "exploratory, not a frozen comparison",
+      "method": "For each held-out product predict the equal-product mean improvement frequency from all other products; compare Brier scores with paired product means.",
+      "command": "python -m scripts.live_forecast_audit",
+      "aggregate": "research/live-forecast-audit.json",
+      "uncertainty": "2,000 pointwise paired product bootstrap replicates conditional on cross-fitted forecasts and decisions; no protection from shared merchants, dates or post-selection.",
+      "economic_comparator": "At the paid2 scenario fee, choose two or three on the other products by equal-product mean dollar cost. Report calibrated three share and paired net benefit relative to selected cap (positive favors live)."
+    },
+    "cost_sensitivity": {
+      "command": "python -m scripts.model_cost_replay",
+      "aggregate": "research/model-cost-replay.csv",
+      "scope": "485 declared API/tokens/time/tool/compute cost scenarios; no provider calls or model quality comparison. Select cap on other products; compare parallel all with one equal-duration wait."
+    }
   },
   "historical_replication": {
     "derived_check": {
@@ -181,10 +194,10 @@
     "tolerances": {
       "group_counts": "exact",
       "order_counts": "exact",
-      "primary_mean_absolute_error": 1e-06,
+      "primary_mean_absolute_error": 0.000001,
       "table_values": "agree after rounding to displayed precision using the same implementation and seeds",
       "intervals": "diagnose seed ordering and percentile convention if rounded endpoints differ",
-      "policy_check_absolute_error": 1e-08
+      "policy_check_absolute_error": 1e-8
     },
     "reversal": "Use every unordered pair in a group-day and average its excess minimum over exhaustion. Subtract the exact fee times avoided calls, then average over dates. Sort whole-code margins in the direction of the original total and remove the smallest prefix that strictly reverses the sign. Repeat allowing removal only of codes with a disjoint-title flag. Retain at least one group and report null if reversal is impossible."
   },

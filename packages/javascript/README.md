@@ -17,7 +17,7 @@ const history = [[10000, 10000, 7000], ...Array(99).fill([10000, 10000, 10000])]
 const decision = liveDecision({
   quotes: [10000, 10000], history, costMinor: 10, canInspect: true, minSamples: 20
 });
-console.log(decision.action, decision.net_minor); // SEARCH 20
+console.log(decision.action, decision.net_minor, decision.incremental_cost_minor); // SEARCH 20 10
 ```
 
 Append each new comparable quote and call again. Use positive integer

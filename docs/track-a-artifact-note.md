@@ -1,16 +1,14 @@
 # Artifact Note
 
-The study examines when an automated buyer should acquire one more quote.
-The artifact reconstructs a historical catalog replay, tests sensitivity
-to linkage and documents six live feasibility runs. Collection checks progressively added barcode arrays and nested descriptions.
-Run six retains flags and timings without prices or listing text. The live searches inform retrieval and latency only.
+The artifact examines when an automated buyer should acquire another quote.
+It reconstructs a historical replay, tests linkage sensitivity and documents
+six feasibility runs. Run six retains only flags and timings. Live searches
+inform retrieval and latency, not policy scores.
 
 The configuration specifies observations, actions, seeds, dates and workloads.
-The agent retains the lowest quote and
-cannot see unopened prices. A full group median enters only the retrospective
-loss and training targets. All dates of a merchant code stay on the same side
-of the calibration split. The comparison weights codes equally after averaging
-over dates and seller orders.
+The agent retains the lowest quote and cannot see unopened prices or the
+full-group scoring median. All dates of a code stay within one split.
+The comparison weights codes equally after averaging dates and orders.
 
 The original matching rule can join unrelated items, and the old collection
 process can substitute a parent listing minimum for the price of an individual
@@ -48,6 +46,9 @@ Redistribution remains under review.
 The live rule uses the first eligible day per reference-checked code.
 It withholds all orders of the target product and compares the final
 inspection with stopping and exhaustion. The live result file reports forecasts, support and deletion sensitivity.
+`python -m scripts.live_forecast_audit` compares probability forecasts with a
+product-held-out constant baseline and checks the calibrated cap at the
+headline fee. It requires the same historical inputs.
 A 485-scenario cost replay varies API rates, workload and exposed delay against
 a calibrated cap and parallel exhaustion. It requires screened inputs. Run `python -I verify_live.py` to check calibration and cost comparisons
 from private decision summaries. Forecast refits and deletions require screened inputs. Keep price gaps private.

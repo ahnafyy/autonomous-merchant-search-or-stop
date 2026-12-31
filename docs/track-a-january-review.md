@@ -84,3 +84,15 @@ decision. Keep the original US protocol available for follow-up. Before
 delivery, reconcile manuscript claims, machine-readable configuration,
 anonymous inputs and executable checks, rebuild from clean inputs, check
 the artifact note, disclosures and cover letter, and report any gaps.
+
+## December 31 referee check
+
+The 30-product exploratory analysis now includes a held-out constant forecast
+(Brier 0.063469 vs 0.074927 for the live estimator) and the headline calibrated
+cap (all three in every fold; live gain 0.065036 cents per product). The live
+mean predicted gross saving is 505.52 cents versus 84.34 observed. Conditional
+paired intervals do not remove shared merchant/date dependence or design
+selection. No new products or prospectively scored observations were added.
+See [referee assessment](track-a-referee-review.md) and the aggregate
+[forecast audit](../research/live-forecast-audit.json). The critical path
+remains independent fresh US data and durable anonymous access.

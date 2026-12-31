@@ -1,0 +1,22 @@
+{
+  "brier_difference_conditional_product_bootstrap": [
+    0.000811,
+    0.024706
+  ],
+  "calibrated_cap_three_share": 1.0,
+  "cap_difference_conditional_product_bootstrap_cents": [
+    0.0,
+    0.151752
+  ],
+  "fee_cents": 1.951092,
+  "live_brier": 0.074927,
+  "live_minus_calibrated_cap_net_benefit_cents": 0.065036,
+  "live_minus_unconditional_brier": 0.011458,
+  "observed_gross_cents": 84.344444,
+  "observed_win_rate": 0.066667,
+  "paths": 180,
+  "predicted_gross_cents": 505.517924,
+  "products": 30,
+  "scope": "exploratory historical reference-screened products; no new offers",
+  "unconditional_brier": 0.063469
+}

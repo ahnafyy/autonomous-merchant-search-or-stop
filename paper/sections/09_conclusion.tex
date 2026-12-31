@@ -4,7 +4,10 @@
 A discount can be rare enough to miss on most searches and large enough
 to justify checking every seller. In our reference-screened sample the
 live agent captured much of that value by almost always continuing.
-The evidence for identifying which searches to skip is much weaker.
+The evidence for identifying which searches to skip is much weaker:
+the history-conditioned probability forecast has higher Brier error than
+an unconditional forecast fitted on other products, and a tuned cap
+chooses exhaustive search at the headline fee.
 A useful deployment test must therefore measure the incremental benefit
 over checking everyone, alongside any benefit over an early fixed stop.
 

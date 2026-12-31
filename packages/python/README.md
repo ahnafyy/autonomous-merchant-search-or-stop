@@ -18,6 +18,7 @@ decision = live_decision(quotes=[10000, 10000], history=history,
                          cost_minor=10, can_inspect=True, min_samples=20)
 assert decision["action"] == "SEARCH"
 assert decision["net_minor"] == 20
+assert decision["incremental_cost_minor"] == 10
 ```
 
 Append each new comparable quote and call again. Use positive integer

@@ -14,7 +14,9 @@ Cluster 1, of the Decision Sciences special issue on decisions in the agentic er
 The central puzzle is why a buyer might rationally pay for a search that
 usually fails to improve the price. We test a sequential rule that updates
 both the chance and size of a discount. Its advantage over routine exhaustive
-search changes sign across plausible costs and product deletions.
+search changes sign across plausible costs and product deletions. At the
+headline fee the calibrated cap chooses exhaustive search; the live forecast
+performs worse than a simple product-held-out probability benchmark.
 
 A platform can save money by limiting search. It faces a different decision
 when investing in an agent that changes its search depth after seeing quotes.

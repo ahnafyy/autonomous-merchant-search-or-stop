@@ -26,6 +26,11 @@ inspection, and whether to make later calls contingent on earlier prices.
 For a given set of offers we derive a break-even fee for a fixed cap and
 show how the boundary changes with the objective and execution schedule.
 For one remaining seller we isolate the value of conditioning on history.
+The contribution is a decision architecture for delegated search: price
+improvement, the accuracy of its prediction, resource charges, and delay
+that remains exposed to the buyer can be evaluated separately. A learned
+stopping rule must earn its additional cost relative to a calibrated cap,
+not merely outperform an arbitrarily short or exhaustive search.
 
 We use the original catalog replay as a diagnostic of how these choices
 affect a benchmark. An audit found cross-product collisions and prices taken

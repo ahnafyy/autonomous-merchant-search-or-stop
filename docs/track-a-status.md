@@ -1385,3 +1385,17 @@ scoring and the prospective sample. The aggregate lead record is
 [research/us-public-offer-leads.json](../research/us-public-offer-leads.json).
 No API calls, paid services, retries or repeated prior-product reads were
 used.
+
+### December 31 · referee review and forecast comparator
+
+Added an executable product-held-out constant probability comparison and
+headline calibrated-cap audit (30 existing reference-screened codes; no
+new catalog calls). The live Brier score is 0.074927 compared with 0.063469
+for the unconditional forecast; gross predictions average 505.52 cents
+against 84.34 cents observed. At the two-second fee the cap selects three
+in every fold and live gains 0.065036 cents per product. Paired intervals
+condition on cross-fitted decisions; deletion sensitivity remains separate.
+Reconciled the current question, manuscript, Level 1 configuration, public
+readmes, site text and artifact note. The [review assessment](track-a-referee-review.md)
+records the remaining substantive blockers. No prospective freeze, source
+rights determination or change to January 4 review timing.

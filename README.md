@@ -17,7 +17,8 @@ history = [[10000, 10000, 7000]] + [[10000, 10000, 10000]] * 99
 decision = live_decision(quotes=[10000, 10000], history=history,
                          cost_minor=10, can_inspect=True, min_samples=20)
 assert decision["action"] == "SEARCH"
-assert decision["net_minor"] == 20\nassert decision["incremental_cost_minor"] == 10
+assert decision["net_minor"] == 20
+assert decision["incremental_cost_minor"] == 10
 ```
 
 ```js
@@ -38,7 +39,9 @@ guides for input contracts, abstention and cost units.
 In the exploratory 30-code replay the rule searched in 174 of 180 orders.
 At a modeled two-second lookup it saved 82.46 cents per product over
 stopping at two, but only 0.065 cents over always checking three. Deleting
-one product can reverse that last result. The study cannot establish
+one product can reverse that last result. At this fee the calibrated cap always
+selects three, and the live probability forecast has higher Brier error
+than a simple holdout-trained constant forecast. The study cannot establish
 realized buyer savings. See the [experiment, checks and release checklist](docs/live-decision.md)
 and [machine-readable results](research/live-replay.json).
 

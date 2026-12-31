@@ -49,6 +49,16 @@ identical realized outcomes under full permutation. Their forecasts differ
 because the estimator uses the opening price and direction. This suggests
 testing order-invariant conditioning before relying on the estimator.
 
+A deliberately simple benchmark predicts the improvement rate of the
+other 29 products without using the observed prices. The leave-one-product-out
+Brier score is 0.0635 for this constant forecast versus 0.0749 for the live
+rule (lower is better). The paired difference is 0.0115, with a conditional
+product-bootstrap interval of [0.0008, 0.0247]. The live rule predicts an
+average gross saving of 505.52 cents against 84.34 observed. Thus the
+history-conditioned estimator does not improve probability prediction on
+this development cohort. The interval holds cross-fitted forecasts fixed
+and does not address common merchants, dates or post hoc selection.
+
 \paragraph{Pricing a decision.}
 In a modeled two-second visible call we value time at \$25.81 per hour,
 using the US Federal Trade Commission's 2024 online review time valuation
@@ -80,7 +90,10 @@ on average over their orders. Across all products doing so saved 82.39
 cents relative to two. Removing the largest gain reduced this to 17.49
 cents. The median product lost the lookup fee. The live rule requested
 174 of 180 final quotes. Its advantage over searching all was just
-0.065 cents. Deleting one product at a time and re-estimating every
+0.065 cents. At this fee, calibration on the other 29 products selects
+three inspections in every fold, so the same result applies against the
+calibrated cap. A conditional paired product-bootstrap interval against
+the cap is [0.000, 0.152] cents. Deleting one product at a time and re-estimating every
 forecast gave differences from $-2.83$ to $+0.067$ cents. These are
 sensitivity bounds over deletions, not sampling intervals. At eight seconds
 every deletion favored exhaustion over the rule. Removing the largest
