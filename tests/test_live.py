@@ -15,7 +15,8 @@ def decide(quotes=(10000, 10000), cost=10, **kw):
 def test_rare_gain_and_debug():
     d = decide()
     assert d["probability"] == 0.01 and d["expected_saving_minor"] == 30
-    assert d["action"] == "SEARCH" and d["net_minor"] == 20\n    assert d["incremental_cost_minor"] == 10
+    assert d["action"] == "SEARCH" and d["net_minor"] == 20
+    assert d["incremental_cost_minor"] == 10
     assert d["net_without_largest_minor"] == -10
     assert d["variance_minor2"] == pytest.approx(89100)
     assert decide(cost=30)["action"] == "STOP"

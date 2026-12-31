@@ -9,7 +9,8 @@ test("rare improvement, net value, sensitivity and variance",()=>{
   assert.equal(d.action,"SEARCH");
   assert.equal(d.probability,.01);
   assert.equal(d.conditional_saving_minor,3000);
-  assert.equal(d.net_minor,20);\n  assert.equal(d.incremental_cost_minor,10);
+  assert.equal(d.net_minor,20);
+  assert.equal(d.incremental_cost_minor,10);
   assert.equal(d.net_without_largest_minor,-10);
   assert.ok(Math.abs(d.variance_minor2-89100)<1e-6);
   assert.equal(run({costMinor:30}).action,"STOP");
