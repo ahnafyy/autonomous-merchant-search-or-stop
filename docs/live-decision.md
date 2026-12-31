@@ -39,3 +39,11 @@ python -m pytest tests/test_live.py
 npm test --prefix packages/javascript
 python scripts/sync_readmes.py --check
 ```
+
+## Provider and time-value sensitivity
+
+The [model pricing replay](model-pricing-sensitivity.md) varies API token prices,
+workload, tool fees and visible delay on the same 30 development products.
+It includes Astra, Sol, Opus, Fable, a no-model direct lookup, a calibrated
+fixed cap and a parallel-all alternative. Pass the relevant marginal cost to
+both runtimes; do not hard-code a provider or infer its performance from its rate.

@@ -88,5 +88,51 @@ individual training gain from each prediction at two seconds decreased
 the search share from 96.7\% to 88.9\%. Product deletion is the stronger
 check because many orders can encode the same discount.
 
+\paragraph{Sensitivity to the marginal model and time cost.}
+We hold the forecasts and quote outcomes fixed and vary standard uncached
+API prices, billed tokens, tool fees and exposed delay. The illustrative
+per-call workload is 8,000 input and 1,500 output tokens. On December 31,
+2026, the published input/output prices per million tokens were
+\href{https://developers.openai.com/api/docs/pricing}{\$2/\$10 for GPT-6.2 Sol and
+\$8/\$40 for GPT-6.3 Astra},
+\href{https://platform.claude.com/docs/en/models/opus-5-6/overview}{\$4/\$20 for Claude Opus 5.6},
+and
+\href{https://platform.claude.com/docs/en/models/fable-5-2/overview}{\$8/\$40 for Claude Fable 5.2}.
+These rate cards do not establish the tokens or latency consumed by a
+particular model. Assume two seconds of visible delay, \$25.81/hour and
+one 0.50-cent search fee, plus the same application compute charge.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model/workload & Fee & Search share & vs. cap & vs. parallel all \\
+\midrule
+Sol, agentic & 5.03 & 93.3\% & 0.34 & -2.53 \\
+Opus, agentic & 8.13 & 90.6\% & -2.07 & -4.93 \\
+Astra/Fable, agentic & 14.33 & 83.9\% & -0.52 & -3.39 \\
+Astra/Fable, heavy & 81.93 & 40.0\% & 104.41 & 30.35 \\
+\bottomrule
+\end{tabular}
+\caption{Cost-only replay, cents, positive favors the live rule. The heavy
+scenario assumes 50,000 input and 10,000 billed output tokens per seller.}
+\end{table}
+
+The calibrated comparator selects two or three inspections by dollar cost
+on the other 29 products. Parallel exhaustion pays all three resource
+charges but only a single equal-duration wait. At the 14.33-cent fee the
+paired pointwise product bootstrap interval, conditional on fitted
+decisions, is $[-6.35,3.34]$ cents against the calibrated cap. Refitting
+both rules under product deletion produces $[-6.47,69.06]$ cents.
+At the heavy fee, leaving out influential products changes cap selection.
+The nominal advantage is not robust: the refitted deletion range is
+$[-22.49,107.84]$ cents. At \$300/hour and 32 seconds, the agentic
+Astra/Fable fee is \$2.796 and the rule requests 21.1\% of final quotes.
+Over the full 485-scenario grid the token rates, durations and time values
+are exogenous assumptions; no language model was run and no claim about
+relative model quality is made. Actual marginal cost should include
+billed reasoning and cache charges, when applicable, and only exposed
+waiting that the decision can avoid.
+
 The broader comparison below uses a different fitted policy, sample
 and objective. Its performance cannot be attributed to this live estimator.

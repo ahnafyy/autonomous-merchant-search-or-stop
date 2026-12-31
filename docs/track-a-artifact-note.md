@@ -2,11 +2,8 @@
 
 The study examines when an automated buyer should acquire one more quote.
 The artifact reconstructs a historical catalog replay, tests sensitivity
-to linkage and documents six live feasibility runs. The first three
-collectors omitted barcode arrays. The last three checked typed barcodes
-and nested descriptions. The last four link observations by packet
-identifier. Run six retains flags and timings without prices or listing
-text. The live searches inform retrieval and latency only.
+to linkage and documents six live feasibility runs. Collection checks progressively added barcode arrays and nested descriptions.
+Run six retains flags and timings without prices or listing text. The live searches inform retrieval and latency only.
 
 The configuration specifies observations, actions, seeds, dates and workloads.
 The agent retains the lowest quote and
@@ -50,7 +47,7 @@ Redistribution remains under review.
 
 The live rule uses the first eligible day per reference-checked code.
 It withholds all orders of the target product and compares the final
-inspection with stopping and exhaustion. The live result file reports
-forecasts, support and deletion sensitivity. Run `python -I verify_live.py` to check calibration and cost comparisons
-from private decision summaries. Reconstructing forecasts and product
-deletions requires the screened panel. Keep derived price gaps private.
+inspection with stopping and exhaustion. The live result file reports forecasts, support and deletion sensitivity.
+A 485-scenario cost replay varies API rates, workload and exposed delay against
+a calibrated cap and parallel exhaustion. It requires screened inputs. Run `python -I verify_live.py` to check calibration and cost comparisons
+from private decision summaries. Forecast refits and deletions require screened inputs. Keep price gaps private.

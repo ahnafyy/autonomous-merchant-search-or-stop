@@ -1358,3 +1358,16 @@ decision. The expanded comparison and uncertainty for the private
 panel are in the [replay](three-seller-replay.md). Runs 52883714016
 and 52883720118 belong to the preceding analysis commit `9c440be`.
 See PR #21 for final run outcomes.
+
+### December 31 · provider-cost sensitivity (author request)
+
+Reproduced the prior 30-product live USD replay byte for byte after checking
+all eleven historical input Git blob hashes. No merchant source, score cohort,
+policy runtime, or protocol changes. Added [485 model/time cost scenarios](model-pricing-sensitivity.md)
+with current standard API rates, paired product uncertainty, refitted deletion
+sensitivity, fixed two/three cap selection on other products and an idealized
+parallel-all alternative. All workloads, delays and fees are assumptions, not
+model telemetry. The heavy-cost apparent advantage is not robust to deletion.
+The original input rights, product identity, anonymous source-access and
+fresh holdout gaps remain. Next prioritize bounded new eligible US offers
+and the January 4 review package. No new API or paid calls were made.
