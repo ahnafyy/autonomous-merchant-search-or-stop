@@ -6,7 +6,7 @@ import csv
 import random
 import sys
 from collections import defaultdict
-from functools import cache
+from functools import lru_cache
 from itertools import chain, product
 from statistics import fmean
 
@@ -92,7 +92,7 @@ def analyze(panel):
         for omit in sorted(panel)
     ]
 
-    @cache
+    @lru_cache(maxsize=None)
     def replay(fee):
         values = evaluate(full, fee)
         live, all_diff, fixed_diff, searches, cap3, all_net = zip(*values, strict=True)
@@ -148,7 +148,7 @@ def write_report(panel, stream):
     writer = csv.DictWriter(stream, fieldnames=list(first), lineterminator="\n")
     writer.writeheader()
     for row in chain((first,), rows):
-        writer.writerow({k: round(v, 8) if isinstance(v, float) else v for k, v in row.items()})
+        writer.writerow({k: round(v, 6) if isinstance(v, float) else v for k, v in row.items()})
 
 
 if __name__ == "__main__":
