@@ -145,14 +145,14 @@
       "mean_predicted": 0.10050103153551429,
       "n": 29,
       "observed": 0.10344827586206896,
-      "predicted_gain": 89.34320755417886
+      "predicted_gain": 89.3432075541789
     },
     "lower": {
       "mean_gain": 24.482758620689655,
       "mean_predicted": 0.3094606542882405,
       "n": 29,
       "observed": 0.10344827586206896,
-      "predicted_gain": 843.2404735262222
+      "predicted_gain": 843.2404735262223
     },
     "tie": {
       "mean_gain": 112.80327868852459,

@@ -55,7 +55,8 @@ def live_decision(*, quotes, history, cost_minor, can_inspect, min_samples=1):
         delta = price - mean
         mean += delta / count
         m2 += delta * (price - mean)
-        gain = max(0.0, best - price)
+        # Compare integer products so an exact tie cannot round into a discount.
+        gain = max(0, best * path[0] - quotes[0] * path[n]) / path[0]
         wins += gain > 0
         total += gain
         largest = max(largest, gain)

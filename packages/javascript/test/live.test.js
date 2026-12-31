@@ -22,3 +22,11 @@ test("update on reveal, conditional support and hard limits",()=>{
   assert.equal(run({quotes:[10000,11000]}).probability,null);
   for(const quotes of [[],[true],[0],[100,-1],[1.1]]) assert.throws(()=>run({quotes}));
 });
+test("scaled ties stay ties even if the floating point ratio rounds down", () => {
+  for (const scale of [1, 1e9]) {
+    const a = 1029 * scale, b = 963 * scale;
+    const d = run({quotes:[a,b], history:[[a,b,b]], costMinor:0});
+    assert.equal(d.probability, 0);
+    assert.equal(d.expected_saving_minor, 0);
+  }
+});

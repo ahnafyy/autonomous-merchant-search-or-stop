@@ -29,7 +29,12 @@ export function liveDecision({ quotes, history, costMinor, canInspect, minSample
     const delta = price - mean;
     mean += delta / ++samples;
     m2 += delta * (price - mean);
-    const gain = Math.max(0, best - price);
+    // Cross multiply to prevent a rounded ratio from turning a tie into a win.
+    const left = best * path[0], right = quotes[0] * path[n];
+    const diff = Number.isSafeInteger(left) && Number.isSafeInteger(right)
+      ? left - right
+      : Number(BigInt(best) * BigInt(path[0]) - BigInt(quotes[0]) * BigInt(path[n]));
+    const gain = Math.max(0, diff) / path[0];
     if (gain > 0) improvements++;
     total += gain;
     largest = Math.max(largest, gain);

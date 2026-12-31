@@ -45,3 +45,10 @@ def test_equal_variance_different_actions():
     x, y = run(80, 100), run(100, 120)
     assert x["variance_minor2"] == y["variance_minor2"] == 100
     assert (x["action"], y["action"]) == ("SEARCH", "STOP")
+
+
+@pytest.mark.parametrize("scale", [1, 10**9])
+def test_scaled_tie(scale):
+    a, b = 1029 * scale, 963 * scale
+    d = live_decision(quotes=[a, b], history=[[a, b, b]], cost_minor=0, can_inspect=True)
+    assert d["probability"] == 0 and d["expected_saving_minor"] == 0
