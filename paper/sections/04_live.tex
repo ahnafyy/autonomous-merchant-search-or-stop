@@ -1,9 +1,9 @@
 \section{Can the agent predict when a third quote pays?}
 \label{sec:live-results}
 
-We evaluated the one-step rule before interpreting the broader historical
-benchmarks. This is a retrospective analysis. We had already examined
-the data and the comparison between ties and different prices.
+This retrospective analysis uses historical USD catalog prices.
+Earlier inspection of the data, including ties and price differences,
+informed the design. The records do not establish US deliverability.
 
 \paragraph{From product codes to seller groups.}
 Of 1,381 historical evaluation codes, 950 had a same-day pair with no
@@ -22,7 +22,7 @@ Use the earliest qualifying day per code and all six permutations of its
 three sellers. Each target is excluded entirely from its reference set.
 At the second quote, the agent uses only its first two prices and the
 other 29 products. We compare against always stopping after two and
-always inspecting all three. Costs of the first two inspections cancel.
+always inspecting all three. The first two inspection costs cancel within this serial comparison.
 The 180 orders are dependent transformations of 30 products.
 
 \begin{table}[htbp]
@@ -61,7 +61,7 @@ and does not address common merchants, dates or post hoc selection.
 
 \paragraph{Pricing a decision.}
 In a modeled two-second visible call we value time at \$25.81 per hour,
-using the US Federal Trade Commission's 2024 online review time valuation
+using the \href{https://www.ftc.gov/system/files/ftc_gov/pdf/r311003consumerreviewstestimonialsfinalrulefrn.pdf}{US Federal Trade Commission's 2024 online review time valuation (pp.~139--140)}
 as a proxy. It does not measure willingness to pay for agent speed.
 A search charge of 0.50 cents, token cost of 0.01635 cents for 116 input
 and 17 output tokens, and application compute of about 0.00085 cents
@@ -100,6 +100,26 @@ every deletion favored exhaustion over the rule. Removing the largest
 individual training gain from each prediction at two seconds decreased
 the search share from 96.7\% to 88.9\%. Product deletion is the stronger
 check because many orders can encode the same discount.
+
+\paragraph{Where the savings came from.}
+The final quote lowered the price in 12 of 180 orders, spread across
+six product codes. Only ten reductions exceeded the two-second fee.
+The rule skipped six calls, all with zero gross saving, so its entire
+advantage over the calibrated cap was six avoided fees divided by 180.
+A rule allowed to see the last quote before deciding could save at most
+1.832 cents per order over serial exhaustion, the mean of
+$\max\{c-G,0\}$ for realized gross reduction $G$ and fee $c$.
+This hindsight calculation bounds what better prediction alone could earn.
+
+With two seconds per call, full exposure to waiting, and unchanged
+quotes, the first two serial calls cost 3.899 cents together. Launching
+all three in parallel costs 2.978 cents, including one wait and three
+opening-request payloads. The serial rule therefore incurs higher retrieval
+costs before the third decision. Including retained prices, parallel
+exhaustion costs 2.806 cents less on average than the live rule.
+This comparison starts before any request. Once two replies have arrived,
+their costs are sunk and the final decision still compares expected
+saving with the remaining fee.
 
 \paragraph{Sensitivity to the marginal model and time cost.}
 We hold the forecasts and quote outcomes fixed and vary standard uncached

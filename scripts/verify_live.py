@@ -83,7 +83,27 @@ def verify(root):
         check(value, row["vs_stop"])
         check(value - fmean(benefits), row["vs_all"])
     verify_forecast(rows, report, json.loads((root / "live-forecast-audit.json").read_bytes()))
-    print("Verified live calibration, fee comparisons and forecast benchmark")
+    verify_schedule(rows, report, json.loads((root / "schedule.json").read_bytes()))
+    print("Verified live calibration, fee comparisons, forecast and schedule")
+
+
+def verify_schedule(rows, report, schedule):
+    """Each product has six adjacent permutations in the private staging file."""
+    first, second, fee = schedule["serial"]
+    parallel = schedule["parallel"]
+    if fee != report["fees"]["paid2"]["cost"] or len(rows) != 180:
+        raise ValueError("headline scenario differs")
+    gains = [r[-1] for r in rows]
+    skipped = [r[-1] for r in rows if r[2] <= fee]
+    winning_codes = sum(max(gains[i : i + 6]) > 0 for i in range(0, len(rows), 6))
+    counts = (sum(g > 0 for g in gains), winning_codes, sum(g > fee for g in gains))
+    if counts != (12, 6, 10) or skipped != [0] * 6:
+        raise ValueError("rare-win or skipped-call counts differ")
+    ceiling = fmean(max(fee - g, 0) for g in gains)
+    premium = first + second + fmean(fee if r[2] > fee else r[-1] for r in rows) - parallel
+    values = (first + second, parallel, ceiling, premium)
+    if tuple(round(x, 3) for x in values) != (3.899, 2.978, 1.832, 2.806):
+        raise ValueError("schedule comparison differs")
 
 
 if __name__ == "__main__":

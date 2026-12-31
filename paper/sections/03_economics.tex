@@ -144,6 +144,20 @@ difference vanishes. Parallel retrieval pays for every launched request,
 including those whose result goes unused. Prices returned in the same
 batch cannot inform the decision to launch that batch.
 
+\paragraph{When can a platform rule out serial search in advance?}
+Suppose all three requests are feasible, return the same offers under
+either schedule and cost $r$ each in non-time charges. Let $w_t$ be the
+cost of one fully exposed wait of equal duration. A serial policy committed
+to at least two calls spends at least $2(r+w_t)$ on retrieval. Parallel
+exhaustion spends $3r+w_t$ and retains a price at least as good on every
+path. Thus $w_t\ge r$ suffices for parallel exhaustion to weakly dominate
+every such serial policy, even with perfect information about the last
+discount. More generally, compare the full cost of launching all three
+in parallel with the cost of the mandatory serial prefix. This bound
+assumes nonnegative incremental costs. It need not apply if the first
+two requests overlap, a call can end the search after one quote, or
+concurrency changes response times or offers.
+
 Figure~\ref{fig:schedule-boundary} expresses this comparison in units of
 the expected price improvement from the extra calls. Parallel scheduling
 can move a workload downward by reducing time on the critical path. It

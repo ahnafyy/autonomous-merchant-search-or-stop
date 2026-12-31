@@ -2,7 +2,11 @@
 \label{sec:implications}
 
 \paragraph{Decide when to spend on information.}
-A platform can start with the best fixed depth selected on earlier queries.
+Before fitting a stopping rule, compare the cost of the mandatory
+sequential calls with the cost of launching all eligible calls together.
+If parallel retrieval is feasible and already cheaper for the same
+offers, the platform can avoid fitting a predictor for that schedule.
+Otherwise, start with the best fixed depth selected on earlier queries.
 It should log the first quotes, the state used to continue, the elapsed time
 on the critical path, and the price and availability of the retained offer.
 A separate audit sample that completes the search is necessary to learn about

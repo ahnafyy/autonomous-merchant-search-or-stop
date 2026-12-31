@@ -177,7 +177,12 @@ def stage(folder, root=ROOT):
         [d["signal"], d["probability"], d["expected_saving_minor"], gain]
         for _, d, gain in observations(historical()["ucp_reference_checked"])
     ]
+    paid = read(root, "research/us-wait-replay.json")["scenarios"]["paid2"]
     bundle = {
+        "schedule.json": json.dumps({
+            "serial": paid["incremental_cents"][:3],
+            "parallel": paid["parallel_total_cents"][3],
+        }),
         "decisions.json": json.dumps(decisions),
         "live-replay.json": (root / "research/live-replay.json").read_text(),
         "live-forecast-audit.json": (root / "research/live-forecast-audit.json").read_text(),

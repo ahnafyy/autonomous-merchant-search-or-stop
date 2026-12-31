@@ -1399,3 +1399,18 @@ Reconciled the current question, manuscript, Level 1 configuration, public
 readmes, site text and artifact note. The [review assessment](track-a-referee-review.md)
 records the remaining substantive blockers. No prospective freeze, source
 rights determination or change to January 4 review timing.
+
+### December 31 · schedule and rare-win audit
+
+Push 53037341606 and PR 53037347060 passed at 8e681fb. Rechecked the
+FTC time proxy, provider rate cards, Track A access rules and prior shopbot
+work. The rescore of existing decisions found 12 price improvements across
+six codes, ten above the paid2 fee. All six skipped calls had zero gross
+saving. Even with hindsight the final action could save at most 1.832 cents
+on average versus serial exhaustion. Under the compact paid2 schedule,
+parallel exhaustion costs 2.806 cents less than the live policy. The private
+checker now verifies those calculations from the same decisions and the
+staged schedule. Equal-duration calls, unchanged offers and full exposure
+to delay are assumptions. No source calls, cohort changes or new scoring
+of held-out products. Next verify review access to the underlying inputs,
+keep the new sample separate and report remaining gaps on January 4.

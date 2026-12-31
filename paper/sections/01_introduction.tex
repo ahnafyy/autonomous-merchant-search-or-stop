@@ -26,11 +26,17 @@ inspection, and whether to make later calls contingent on earlier prices.
 For a given set of offers we derive a break-even fee for a fixed cap and
 show how the boundary changes with the objective and execution schedule.
 For one remaining seller we isolate the value of conditioning on history.
-The contribution is a decision architecture for delegated search: price
-improvement, the accuracy of its prediction, resource charges, and delay
-that remains exposed to the buyer can be evaluated separately. A learned
-stopping rule must earn its additional cost relative to a calibrated cap,
-not merely outperform an arbitrarily short or exhaustive search.
+In the exploratory replay, 12 of 180 third quotes improved the price.
+At a modeled fee of 1.951 cents, checking every third seller saved
+82.39 cents per product over stopping at two. Using prices to decide
+when to skip that check added only 0.065 cents, and the sign changed
+when we omitted one product and refitted the rule.
+
+A platform must also decide when to launch requests. Under some schedules
+the cost of waiting for two sequential replies already exceeds the cost
+of querying all three sellers together. We give a test for when this
+happens. In that region, even a perfect forecast at the third decision
+cannot justify the initial serial schedule.
 
 We use the original catalog replay as a diagnostic of how these choices
 affect a benchmark. An audit found cross-product collisions and prices taken
