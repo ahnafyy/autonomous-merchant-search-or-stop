@@ -37,7 +37,7 @@ matching path. Twenty in the example illustrates host configuration. Paths
 from one product can be dependent.
 
 The output includes probability, conditional_saving_minor, expected_saving_minor,
-variance_minor2, net_minor, net_without_largest_minor, samples and improvements.
+variance_minor2, incremental_cost_minor, net_minor, net_without_largest_minor, samples and improvements.
 Undefined estimates are null (None in Python). Dispersion alone cannot
 identify a bargain. The deletion check removes one path, not an entire
 product. The rule looks one step ahead and is exact for the empirical

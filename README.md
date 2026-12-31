@@ -17,7 +17,7 @@ history = [[10000, 10000, 7000]] + [[10000, 10000, 10000]] * 99
 decision = live_decision(quotes=[10000, 10000], history=history,
                          cost_minor=10, can_inspect=True, min_samples=20)
 assert decision["action"] == "SEARCH"
-assert decision["net_minor"] == 20
+assert decision["net_minor"] == 20\nassert decision["incremental_cost_minor"] == 10
 ```
 
 ```js
@@ -27,7 +27,7 @@ const history = [[10000, 10000, 7000], ...Array(99).fill([10000, 10000, 10000])]
 const decision = liveDecision({
   quotes: [10000, 10000], history, costMinor: 10, canInspect: true, minSamples: 20
 });
-console.log(decision.action, decision.net_minor); // SEARCH 20
+console.log(decision.action, decision.net_minor, decision.incremental_cost_minor); // SEARCH 20 10
 ```
 
 See the [Python](packages/python/README.md) and [JavaScript](packages/javascript/README.md)

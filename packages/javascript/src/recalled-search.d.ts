@@ -47,6 +47,6 @@ export function liveDecision(input: {
   conditional_saving_minor: number | null;
   variance_minor2: number | null;
   expected_saving_minor: number | null;
-  net_minor: number | null;
+  net_minor: number | null;\n  incremental_cost_minor: number;
   net_without_largest_minor: number | null;
 };
