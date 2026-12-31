@@ -51,7 +51,7 @@ export function liveDecision({ quotes, history, costMinor, canInspect, minSample
     probability: samples ? improvements / samples : null,
     conditional_saving_minor: improvements ? total / improvements : null,
     variance_minor2: samples ? Math.max(0, m2 / samples) : null,
-    expected_saving_minor: expected, net_minor: net,
+    expected_saving_minor: expected, net_minor: net, incremental_cost_minor: costMinor,
     net_without_largest_minor: samples > 1 ? (total - largest) / (samples - 1) - costMinor : null,
   };
 }

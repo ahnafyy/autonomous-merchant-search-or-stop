@@ -1,6 +1,6 @@
 # When is one more seller worth checking?
 
-After each new offer, keep the cheapest executable offer. Search when the chance of beating it times the mean saving given an improvement exceeds the incremental cost. This solves the last inspection under recall. With several sellers left, the rule is myopic. Information from an otherwise unprofitable inspection may make later searches worthwhile.
+After each new offer, keep the cheapest executable offer. The runtime returns the probability of improvement, conditional saving, variance, incremental cost, and net gain together. Search when the chance of beating it times the mean saving given an improvement exceeds the incremental cost. This solves the last inspection under recall. With several sellers left, the rule is myopic. Information from an otherwise unprofitable inspection may make later searches worthwhile.
 
 [Run either example](../README.md) with integer prices in the same currency and minor unit. A one percent chance of saving $30 covers a ten-cent check. A one percent chance of saving $3 does not. Equally large price increases contribute to variance but have zero value to a buyer who can keep the previous offer.
 

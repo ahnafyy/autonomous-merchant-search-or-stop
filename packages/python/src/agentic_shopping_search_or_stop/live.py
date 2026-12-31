@@ -79,6 +79,7 @@ def live_decision(*, quotes, history, cost_minor, can_inspect, min_samples=1):
         variance_minor2=max(0.0, m2 / count) if count else None,
         expected_saving_minor=value,
         net_minor=net,
+        incremental_cost_minor=cost_minor,
         net_without_largest_minor=(total - largest) / (count - 1) - cost_minor
         if count > 1
         else None,
