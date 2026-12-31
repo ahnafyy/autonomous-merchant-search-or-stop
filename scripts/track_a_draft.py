@@ -180,6 +180,8 @@ def stage(folder, root=ROOT):
     bundle = {
         "decisions.json": json.dumps(decisions),
         "live-replay.json": (root / "research/live-replay.json").read_text(),
+        "live-forecast-audit.json": (root / "research/live-forecast-audit.json").read_text(),
+        "model-cost-replay.csv": (root / "research/model-cost-replay.csv").read_text(),
         "verify_live.py": (root / "scripts/verify_live.py").read_text(),
         "live.py": (
             root / "packages/python/src/agentic_shopping_search_or_stop/live.py"

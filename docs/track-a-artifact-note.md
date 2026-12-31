@@ -51,4 +51,4 @@ product-held-out constant baseline and checks the calibrated cap at the
 headline fee. It requires the same historical inputs.
 A 485-scenario cost replay varies API rates, workload and exposed delay against
 a calibrated cap and parallel exhaustion. It requires screened inputs. Run `python -I verify_live.py` to check calibration and cost comparisons
-from private decision summaries. Forecast refits and deletions require screened inputs. Keep price gaps private.
+from private decision summaries. It also reproduces headline benchmarks from grouped private summaries. Forecast refits and deletions require screened inputs. Keep price gaps private.
