@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "collection_date": "2026-12-31",
+  "role": "development_only_source_feasibility",
+  "claim_status": "not_confirmatory",
+  "product": {
+    "brand": "Logitech",
+    "model": "910-006556",
+    "title": "MX Master 3S Performance Wireless Mouse, black",
+    "upc": "097855174819",
+    "pack": "one mouse with Logi Bolt receiver and USB-C cable",
+    "condition": "new where stated"
+  },
+  "offers": [
+    {
+      "seller_domain": "brandsmartusa.com",
+      "price_usd": 119.99,
+      "availability": "in_stock",
+      "delivery_evidence": "page states available for delivery; 2-4 week delayed delivery",
+      "identity_evidence": "model, MFG part number, UPC, black color and package contents",
+      "url": "https://www.brandsmartusa.com/products/electronics-computers-tablets-and-home-office-computer-accessories-910-006556"
+    },
+    {
+      "seller_domain": "aeonfly.com",
+      "price_usd": 131.98,
+      "availability": "in_stock",
+      "delivery_evidence": "page states USA flat-rate shipping and 1-2 business day handling",
+      "identity_evidence": "model 910-006556, Logitech, black, new condition",
+      "url": "https://aeonfly.com/products/910-006556"
+    },
+    {
+      "seller_domain": "gcgo123.com",
+      "price_usd": 134.88,
+      "availability": "in_stock",
+      "delivery_evidence": "not established from the page",
+      "identity_evidence": "model 910-006556, UPC, black, one pack and package contents",
+      "url": "https://www.gcgo123.com/one_prod.php?pid=14729"
+    }
+  ],
+  "screen_result": {
+    "exact_model_matches": 3,
+    "offers_with_explicit_us_delivery": 2,
+    "offers_with_price_and_stock": 3,
+    "independent_corporate_ownership_verified": false,
+    "same_snapshot_observation": false,
+    "admitted_to_policy_scoring": false,
+    "loss_reasons": [
+      "seller corporate independence was not separately verified",
+      "only two pages state US delivery directly",
+      "page observations are a one-time web-indexed screen, not a dated longitudinal feed",
+      "no shipping cost or destination-specific stock was captured for all offers"
+    ]
+  }
+}

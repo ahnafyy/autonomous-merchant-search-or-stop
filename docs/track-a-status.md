@@ -1371,3 +1371,17 @@ model telemetry. The heavy-cost apparent advantage is not robust to deletion.
 The original input rights, product identity, anonymous source-access and
 fresh holdout gaps remain. Next prioritize bounded new eligible US offers
 and the January 4 review package. No new API or paid calls were made.
+
+### December 31 · bounded US public-offer lead
+
+Checked one new exact-model lead across three public merchant pages:
+Logitech MX Master 3S black, model 910-006556, UPC 097855174819. The pages
+showed $119.99, $131.98 and $134.88, each marked in stock. Two pages state
+US delivery evidence; all three expose the exact model, and two expose the
+UPC. This is a development screen only. Corporate independence, a shared
+observation timestamp, destination-specific stock, shipping cost and a
+reusable longitudinal feed were not established. Keep it out of policy
+scoring and the prospective sample. The aggregate lead record is
+[research/us-public-offer-leads.json](../research/us-public-offer-leads.json).
+No API calls, paid services, retries or repeated prior-product reads were
+used.
