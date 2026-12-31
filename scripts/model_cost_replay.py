@@ -6,7 +6,7 @@ import csv
 import random
 import sys
 from collections import defaultdict
-from functools import lru_cache
+from functools import cache
 from itertools import chain, product
 from statistics import fmean
 
@@ -92,7 +92,7 @@ def analyze(panel):
         for omit in sorted(panel)
     ]
 
-    @lru_cache(maxsize=None)
+    @cache
     def replay(fee):
         values = evaluate(full, fee)
         live, all_diff, fixed_diff, searches, cap3, all_net = zip(*values, strict=True)
