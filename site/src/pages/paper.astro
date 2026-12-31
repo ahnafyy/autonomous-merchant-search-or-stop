@@ -51,7 +51,7 @@ const studyRows = shopify.cost_results ?? [];
         </div>
         <h1 id="paper-title">{project.title}</h1>
         <p class="subtitle">{project.subtitle}</p>
-        <p class="hero-result"><span>Historical comparison</span><strong>A two-seller cap left no clear normalized cost advantage for the learned stopping rule.</strong></p>
+        <p class="hero-result"><span>Third-quote decision</span><strong>The live rule searched in 174 of 180 orders. Its advantage over always checking three was less than a tenth of a cent.</strong></p>
         <div class="author-block"><p class="byline">{authorNames}</p></div>
         <div class="abstract-block"><p class="abstract-label">Abstract</p><p class="abstract">{project.abstract}</p></div>
       </div>
@@ -68,6 +68,7 @@ const studyRows = shopify.cost_results ?? [];
     </section>
 
     <section class="section" id="results" aria-labelledby="results-title">
+      <article class="integration"><h2>What happens after two quotes?</h2><p>Across 30 reference-checked product codes, a third quote paid on average for five products at a modeled cost of 1.95 cents. The live rule requested it in 174 of 180 simulated orders. It saved 82.46 cents per product versus stopping at two and just 0.065 cents versus always checking three. At an eight-second delay it lost 2.31 cents against checking three. These are exploratory replays with uncertain variant prices.</p><a href={basePath + "#live"}>Try the decision</a></article>
       <div class="section__heading"><p class="section-number">2</p><div><span class="eyebrow">Held-out results</span><h2 id="results-title">How much does reacting to prices help?</h2></div></div>
       <p class="section-intro">Calibration selected a two-seller cap for each workload. The paired 95% intervals for adaptive minus fixed normalized cost all include zero. That leaves the advantage unresolved. The comparisons were added after the initial replay.</p>
       <div class="exact-table-wrap" tabindex="0" role="region" aria-label="UCP comparison with fixed and exhaustive search">

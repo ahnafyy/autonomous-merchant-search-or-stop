@@ -1,5 +1,49 @@
 # Agentic Shopping: Search or Stop
 
+## Should the agent check another seller?
+
+A buyer can keep the best quote. In this fictional example, only one of 100
+comparable searches found a better third offer. That offer saved $30. The
+expected saving is 30 cents. A ten-cent lookup leaves 20 cents of net value.
+Remove the single discount and the decision reverses.
+
+The live function is available in this source revision. Build locally until
+a registry release includes it.
+
+```python
+from agentic_shopping_search_or_stop import live_decision
+
+history = [[10000, 10000, 7000]] + [[10000, 10000, 10000]] * 99
+decision = live_decision(quotes=[10000, 10000], history=history,
+                         cost_minor=10, can_inspect=True, min_samples=20)
+assert decision["action"] == "SEARCH"
+assert decision["net_minor"] == 20
+```
+
+```js
+import { liveDecision } from "agentic-shopping-search-or-stop";
+
+const history = [[10000, 10000, 7000], ...Array(99).fill([10000, 10000, 10000])];
+const decision = liveDecision({
+  quotes: [10000, 10000], history, costMinor: 10, canInspect: true, minSamples: 20
+});
+console.log(decision.action, decision.net_minor); // SEARCH 20
+```
+
+See the [Python](packages/python/README.md) and [JavaScript](packages/javascript/README.md)
+guides for input contracts, abstention and cost units.
+
+### What the live rule did
+
+In the exploratory 30-code replay the rule searched in 174 of 180 orders.
+At a modeled two-second lookup it saved 82.46 cents per product over
+stopping at two, but only 0.065 cents over always checking three. Deleting
+one product can reverse that last result. The study cannot establish
+realized buyer savings. See the [experiment, checks and release checklist](docs/live-decision.md)
+and [machine-readable results](research/live-replay.json).
+
+## Historical benchmarks and other APIs
+
 **Make "one more seller?" a deterministic, auditable decision.**
 
 `agentic-shopping-search-or-stop` helps shopping agents decide whether another

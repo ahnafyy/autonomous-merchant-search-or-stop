@@ -48,8 +48,9 @@ orders and policy inputs. Neither mode authenticates merchant responses
 or reproduces every comparator. Inverse medians can reveal prices.
 Redistribution remains under review.
 
-A prospective extension would refit all rules on common calibration draws
-and pair their losses on fresh products observed later. Inspect date and
-owner omissions separately. Products sharing sellers or market shocks can
-remain dependent across clusters. Count every launched request and only
-incremental waiting time.
+The live rule uses the first eligible day per reference-checked code.
+It withholds all orders of the target product and compares the final
+inspection with stopping and exhaustion. The live result file reports
+forecasts, support and deletion sensitivity. Run `python -I verify_live.py` to check calibration and cost comparisons
+from private decision summaries. Reconstructing forecasts and product
+deletions requires the screened panel. Keep derived price gaps private.

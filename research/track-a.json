@@ -140,6 +140,18 @@
     "feasibility": "Six archived runs comprise six title queries and 71 edition queries. Run 3 adds paired identity and quote files. Runs 4 through 6 inspect typed barcode arrays and nested descriptions. Joint evidence requires explicit new condition and a single pack on the same variant. Title suffixes and a sale basis of each do not qualify. Reconcile digests and per-query counts before reporting. All pilots are excluded from scoring.",
     "access": "The private draft contains derived inputs for a limited offline check. Source-level replication requires separately permitted inputs. Neither de-identification nor file digests establish rights. External access and licensing remain unresolved."
   },
+  "live_rule": {
+    "status": "exploratory, post-selection",
+    "question": "Can rare savings justify checking the next seller?",
+    "input": "30 reference-screened USD codes, earliest qualifying date, three sellers, all six orders",
+    "training": "Exclude all dates and permutations of the evaluation product. Pool other orders at equal depth and last move relative to the previous minimum.",
+    "predict": "Multiply each matched next quote by current opening price divided by historical opening price. Estimate probability below current best and mean positive-part saving.",
+    "decision": "Stop if infeasible. Abstain without support. Search when expected saving exceeds incremental cost with relative tolerance 1e-12 of the larger of cost, best or one minor unit.",
+    "outcome": "Equal-product cents saved versus always two and always three, mean squared probability error, signal calibration, full delete-one-product refit range",
+    "costs": "Use position three from us-wait-replay.json, excluding the legacy workload.",
+    "extension": "Test order-invariant forecasts, distinct products and price bands on a new cohort.",
+    "command": "python -m scripts.live_replay"
+  },
   "historical_replication": {
     "derived_check": {
       "command": "python -I verify_historical.py study.json",

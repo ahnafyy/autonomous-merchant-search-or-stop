@@ -1,5 +1,50 @@
 # agentic-shopping-search-or-stop
 
+## Should the agent check another seller?
+
+A buyer can keep the best quote. In this fictional example, only one of 100
+comparable searches found a better third offer. That offer saved $30. The
+expected saving is 30 cents. A ten-cent lookup leaves 20 cents of net value.
+Remove the single discount and the decision reverses.
+
+The live function is available in this source revision. Build locally until
+a registry release includes it.
+
+```python
+from agentic_shopping_search_or_stop import live_decision
+
+history = [[10000, 10000, 7000]] + [[10000, 10000, 10000]] * 99
+decision = live_decision(quotes=[10000, 10000], history=history,
+                         cost_minor=10, can_inspect=True, min_samples=20)
+assert decision["action"] == "SEARCH"
+assert decision["net_minor"] == 20
+```
+
+Append each new comparable quote and call again. Use positive integer
+minor units in one currency. History contains completed reference paths in
+offer order, excluding this product and any future quotes from this session.
+Choose comparable categories, price ranges, condition, shipping basis and seller
+order before fitting. The runtime filters on depth and whether the latest quote
+tied, improved on or exceeded the previous minimum. It scales each historical
+next price by the ratio of opening prices. It performs no network requests.
+
+Pass the incremental cost in the same minor units, including API, input and
+output tokens, application compute and only additional exposed waiting.
+The host must check availability, permissions, time and budgets on each call.
+A denied permit returns STOP. With permission and insufficient history,
+ABSTAIN means use the host's declared fallback. The support default is one
+matching path. Twenty in the example illustrates host configuration. Paths
+from one product can be dependent.
+
+The output includes probability, conditional_saving_minor, expected_saving_minor,
+variance_minor2, net_minor, net_without_largest_minor, samples and improvements.
+Undefined estimates are null (None in Python). Dispersion alone cannot
+identify a bargain. The deletion check removes one path, not an entire
+product. The rule looks one step ahead and is exact for the empirical
+distribution at the last opportunity. It is a heuristic earlier in a search.
+
+## Existing runtime and controls
+
 Add a deterministic, budget-aware `SEARCH` or `STOP` decision to a Python shopping
 agent. The runtime decides whether another seller inspection is worth its expected
 saving and remaining resource budget.

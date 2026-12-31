@@ -1,0 +1,92 @@
+\section{Can the agent predict when a third quote pays?}
+\label{sec:live-results}
+
+We evaluated the one-step rule before interpreting the broader historical
+benchmarks. This is a retrospective analysis. We had already examined
+the data and the comparison between ties and different prices.
+
+\paragraph{From product codes to seller groups.}
+Of 1,381 historical evaluation codes, 950 had a same-day pair with no
+shared reference-title words. A matching screen recovered 47 equal titles
+after normalization, 42 further groups allowing wording differences and
+six compatible subsets. The screen checked numbers and variant indicators
+before accepting substantial word overlap. Requiring that each selected
+merchant map the normalized title to a single observed code left 37.
+Product reference review set aside two preorders, two name-only cases,
+two quantity ambiguities and one brand ambiguity. The remaining 30
+codes had corroborating product references. No reference independently
+verifies the historical variant price or ownership of all three sellers.
+
+\paragraph{Evaluation.}
+Use the earliest qualifying day per code and all six permutations of its
+three sellers. Each target is excluded entirely from its reference set.
+At the second quote, the agent uses only its first two prices and the
+other 29 products. We compare against always stopping after two and
+always inspecting all three. Costs of the first two inspections cancel.
+The 180 orders are dependent transformations of 30 products.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Second quote & Orders & Forecast & Observed & Mean saving \\
+\midrule
+Equal & 122 & 5.1\% & 4.9\% & 112.80 \\
+Lower & 29 & 30.9\% & 10.3\% & 24.48 \\
+Higher & 29 & 10.1\% & 10.3\% & 24.48 \\
+\bottomrule
+\end{tabular}
+\caption{Probability of improving the incumbent and realized gross saving
+in cents from a third quote. Forecasts are averages of individual probabilities.}
+\end{table}
+
+The rule overpredicted improvements after a drop. Even after a tie, where
+the mean probability was close, it predicted 524.17 cents of gross saving
+against 112.80 observed. The mean squared probability error was 0.0749.
+When the first two prices differ, exchanging their order leaves the actual
+minimum and third price unchanged. Consequently the two unequal rows have
+identical realized outcomes under full permutation. Their forecasts differ
+because the estimator uses the opening price and direction. This suggests
+testing order-invariant conditioning before relying on the estimator.
+
+\paragraph{Pricing a decision.}
+In a modeled two-second visible call we value time at \$25.81 per hour,
+using the US Federal Trade Commission's 2024 online review time valuation
+as a proxy. It does not measure willingness to pay for agent speed.
+A search charge of 0.50 cents, token cost of 0.01635 cents for 116 input
+and 17 output tokens, and application compute of about 0.00085 cents
+bring the marginal cost to 1.951 cents. These are scenario inputs.
+We charge visible delay once and avoid charging inference compute twice.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Scenario & Fee & Search share & vs. two & vs. three \\
+\midrule
+Background & 0.517 & 96.7\% & 83.84 & 0.017 \\
+Two seconds & 1.951 & 96.7\% & 82.46 & 0.065 \\
+Eight seconds & 6.255 & 91.7\% & 75.78 & -2.312 \\
+Thirty-two seconds & 23.472 & 78.9\% & 57.43 & -3.445 \\
+\bottomrule
+\end{tabular}
+\caption{One-step rule. Fees and mean net advantages are in cents per
+product. Positive differences favor the rule. The two benchmarks share
+the first two quotes and the same merchant order.}
+\end{table}
+
+At two seconds, only five products justified always adding the third quote
+on average over their orders. Across all products doing so saved 82.39
+cents relative to two. Removing the largest gain reduced this to 17.49
+cents. The median product lost the lookup fee. The live rule requested
+174 of 180 final quotes. Its advantage over searching all was just
+0.065 cents. Deleting one product at a time and re-estimating every
+forecast gave differences from $-2.83$ to $+0.067$ cents. These are
+sensitivity bounds over deletions, not sampling intervals. At eight seconds
+every deletion favored exhaustion over the rule. Removing the largest
+individual training gain from each prediction at two seconds decreased
+the search share from 96.7\% to 88.9\%. Product deletion is the stronger
+check because many orders can encode the same discount.
+
+The broader comparison below uses a different fitted policy, sample
+and objective. Its performance cannot be attributed to this live estimator.

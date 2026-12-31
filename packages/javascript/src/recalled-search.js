@@ -40,3 +40,4 @@ export function ucpReplayAction({ scenario, inspected, sellers, firstMinor, best
   const key = [inspected, sellers - inspected, depth - inspected, bucket].join(",");
   return states.has(key) ? "SEARCH" : "STOP";
 }
+export { liveDecision } from "./live.js";

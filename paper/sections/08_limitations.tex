@@ -1,6 +1,14 @@
 \section{Limitations}
 \label{sec:limitations}
 
+The live estimator pools trajectories across products and uses direction
+as a coarse description of history. Six permutations of a triple give
+six decisions but only one product. Even the 30 products share stores.
+The historical inspection of titles and price patterns guided the design.
+Holding out a code during fitting cannot undo those design choices.
+A fresh test should freeze the estimator, price bands, matching rules,
+minimum support and treatment of abstentions before revealing outcomes.
+
 The Shopify study has forty title-normalized decks and sixteen held-out product
 clusters, but includes only the recovered complete prefix of thirty-nine of forty-eight
 registered deep queries. The matching rule was changed after collection because the

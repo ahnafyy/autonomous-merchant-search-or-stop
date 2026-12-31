@@ -73,3 +73,16 @@ test("keeps research claims on the paper route", async ({ page }, testInfo) => {
   expect(accessibility.violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath("paper.png"), fullPage: true });
 });
+
+test("live example responds to a quote and marginal cost", async ({page}) => {
+  await page.goto("/#live");
+  const live=page.locator("#live");
+  await expect(live.locator("#net")).toHaveText("$0.20");
+  await expect(live.locator("#odds")).toContainText("1 of 100");
+  await live.locator("#fee").press("End");
+  await expect(live.locator("#action")).toHaveText("Keep the best offer");
+  await live.locator("#second").press("End");
+  await expect(live.locator("#odds")).toContainText("5 of 100");
+  await live.locator("#fee").press("Home");
+  await expect(live.locator("#action")).toHaveText("Check seller three");
+});

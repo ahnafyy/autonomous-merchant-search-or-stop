@@ -1,0 +1,51 @@
+\subsection{A decision after each quote}
+\label{sec:live}
+
+Consider a buyer who has seen two offers of \$100. Suppose a final seller
+beats that price once in a hundred comparable searches, by \$30 when it
+does. The expected saving is 30 cents. At ten cents per lookup the buyer
+should search, even though 99 searches in 100 cost money without lowering
+the purchase price. If a single observation supports the entire estimated
+gain, the decision deserves scrutiny.
+
+Write $H_t$ for the revealed history, $b$ for the incumbent minimum and
+$X$ for the next quote. Recall protects the buyer from paying more than
+$b$. The gross value of a final inspection is
+\[
+ g(H_t)=\mathbb{E}[(b-X)_+\mid H_t]
+ =\Pr(X<b\mid H_t)\,\mathbb{E}[b-X\mid X<b,H_t].
+\]
+Set the product to zero when improvement is impossible. This follows by
+partitioning outcomes at $b$. With one opportunity left, a risk-neutral
+agent should continue if the action is feasible and $g(H_t)>c_t$, where
+$c_t$ is the avoidable cost of continuing. A tie favors stopping. With
+more opportunities the same rule is myopic. Continuing can have additional
+value through later actions. The backward recursion below addresses this
+distinction for the historical benchmark.
+
+\paragraph{Why variance cannot decide.}
+Let $b=100$. Two equally likely prices of 80 and 100 give variance 100
+and expected saving 10. Moving the pair to 100 and 120 preserves variance
+but eliminates the saving. Even the probability of a discount alone cannot
+distinguish a one-cent discount from a thirty-dollar one.
+
+\paragraph{Estimating the next offer.}
+The host supplies completed comparable paths in the intended seller order.
+Within each depth the rule classifies the last quote as the first observation,
+a tie with the prior best, an improvement or an increase. For every compatible
+path $i$ with a next price, rescale its next quote by the ratio of current
+to historical opening price,
+$z_i=x_1 x_{i,t+1}/x_{i,1}$. The fraction of $z_i<b$ estimates the
+probability. The sample average of $(b-z_i)_+$ estimates $g$.
+We also return the empirical variance of $z_i$ and recompute net gain
+after dropping the largest individual saving. That diagnostic measures
+influence and has no confidence interpretation. A host can require minimum
+support. An unsupported state returns an abstention, and exhausted budgets
+or seller lists force a stop. The runtime never retrieves an unseen price.
+
+This scale transfer assumes that relative price changes are informative
+across the selected products. A rare proportional discount on an inexpensive
+item can produce an implausibly large projected saving on a costly one.
+For deployment, collect complete audit trajectories and assess calibration
+within comparable categories and price bands. Using only paths that an
+earlier agent chose to finish can bias the estimated improvement rate.

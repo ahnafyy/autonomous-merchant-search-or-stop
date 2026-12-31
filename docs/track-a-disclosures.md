@@ -28,3 +28,11 @@ open licensing of third-party data based on the code license. Verify the rights
 and archive mechanism before adding the required public-deposit commitment.
 Screen all filenames, links, version history, author metadata and contact
 information in the review bundle. The working repository is public.
+
+## Live estimator update
+
+ChatGPT and Codex assisted with the live estimator, matched-group replay,
+influence checks, both libraries, interactive demonstration and revised text.
+The 30-code screening and estimator are exploratory. Check the product
+reference assumptions and review access to the underlying historical evidence
+before any public deposit or submission.

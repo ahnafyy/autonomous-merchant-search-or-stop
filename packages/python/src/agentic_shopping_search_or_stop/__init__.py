@@ -14,7 +14,10 @@ from autonomous_shopping_optimizer.pandora import (
     scalarized_inspection_cost,
 )
 
+from .live import live_decision
+
 __all__ = [
+    "live_decision",
     "RecalledSearchHook",
     "empirical_reservation_price",
     "expected_improvement",

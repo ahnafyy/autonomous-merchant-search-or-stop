@@ -168,7 +168,22 @@ def stage(folder, root=ROOT):
     paper_check(pdf, root)
     derived = derived_bytes(spec, root)
     spec["historical_replication"]["derived_check"]["sha256"] = hashlib.sha256(derived).hexdigest()
+    # Keep the supplementary decision rows in the private staging area only.
+    # Import directly from the checkout in the manuscript job.
+    sys.path.insert(0, str(root / "packages/python/src"))
+    from scripts.live_replay import historical, observations
+
+    decisions = [
+        [d["signal"], d["probability"], d["expected_saving_minor"], gain]
+        for _, d, gain in observations(historical()["ucp_reference_checked"])
+    ]
     bundle = {
+        "decisions.json": json.dumps(decisions),
+        "live-replay.json": (root / "research/live-replay.json").read_text(),
+        "verify_live.py": (root / "scripts/verify_live.py").read_text(),
+        "live.py": (
+            root / "packages/python/src/agentic_shopping_search_or_stop/live.py"
+        ).read_text(),
         "derived.json": derived.decode("ascii"),
         "study.json": json.dumps(spec, indent=2, sort_keys=True) + "\n",
         "reasoning.json": json.dumps(reasoning, indent=2, sort_keys=True) + "\n",
@@ -187,6 +202,7 @@ def stage(folder, root=ROOT):
         cwd=folder,
         check=True,
     )
+    subprocess.run([sys.executable, "-I", "verify_live.py"], cwd=folder, check=True)
     return {p.name: sha(p) for p in sorted(folder.iterdir())}
 
 
