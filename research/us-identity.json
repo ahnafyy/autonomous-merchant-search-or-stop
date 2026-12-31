@@ -1,0 +1,27 @@
+{
+  "flagged": {
+    "codes": 950,
+    "baseline_exact": 0,
+    "duplicate_plus_unrelated_words": 286,
+    "short_numeric": 852,
+    "incomplete": 77,
+    "checksum_shape": 1,
+    "screens": {
+      "unresolved": 950
+    }
+  },
+  "other": {
+    "codes": 431,
+    "baseline_exact": 47,
+    "duplicate_plus_unrelated_words": 0,
+    "short_numeric": 20,
+    "incomplete": 103,
+    "checksum_shape": 19,
+    "screens": {
+      "full_review": 42,
+      "original_exact": 47,
+      "subset_review": 6,
+      "unresolved": 336
+    }
+  }
+}
