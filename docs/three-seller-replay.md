@@ -130,7 +130,7 @@ A follow-up using the same private checkpoint separates three comparisons.
 For ordering, keep the depth constant. For stopping, give both policies
 the same order. For the combined change from random first to ranked
 adaptive, add the ordering gain at one to the stopping gain against
-ranked first. At a five-cent fee that is 20.49 + 3.33 = 23.82 cents.
+ranked first. At a five-cent fee that is 20.4927 + 3.3347 ≈ 23.83 cents.
 Adding the 5.21-cent saving against a tuned cap instead would mix baselines.
 
 All numbers below are **euro cents saved per product**, comparator minus
@@ -151,6 +151,14 @@ holding out families rather than brands.
 | Ranked order, first to adaptive | 5 | 3.33 [−1.40, 7.21] | 3.71 |
 | Same | 10 | 0.24 [−1.69, 6.29] | 0.24 |
 | Same | 25 | −1.56 [−3.19, 5.58] | −1.56 |
+
+The combined savings from random first to ranked adaptive (`joint`)
+were 23.83 [18.17, 27.72], 20.73 [17.72, 26.83] and 18.93 [16.25, 25.54]
+cents at fees of 5, 10 and 25 respectively. We added paired gains
+within each draw before computing percentiles. All five original training
+folds picked Salus first. At 25 cents a positive combined saving coexists
+with a **loss** of 1.56 cents against simply asking that seller once.
+The combined estimate cannot establish that adapting depth helped.
 
 The ranked tuned-cap comparisons above use the same resampling stream.
 The 25-cent random-order result changes sign under family holdout even

@@ -54,6 +54,10 @@ def paired(panel, fees, *, family=False):
                 adaptive = p[k - 1] + k * fee
                 out[f"stop_cap_{fee}"].append(p[cap - 1] + cap * fee - adaptive)
                 out[f"stop_one_{fee}"].append(p[0] + fee - adaptive)
+    for fee in fees:
+        out[f"joint_{fee}"] = [
+            a + b for a, b in zip(out["order_one"], out[f"stop_one_{fee}"], strict=True)
+        ]
     return out
 
 

@@ -1337,3 +1337,24 @@ review target. Otherwise move the window forward intact. The [Track A call](http
 allows rolling submission and formal or simulation studies. A change to
 an open agent experiment as the primary study requires author approval.
 No confidential calibration inputs can be assumed shareable.
+
+**A narrower question that the public summary could support.**
+The manuscript proves that, given three complete retailer prices in
+uniform order, a policy committing to two queries and conditioning its
+last request only on the best quote and pre-search information has
+identifiable expected cost from the minimum and median. An exhaustive
+test compares the formula to all six orders on every sorted triple
+over prices 1 through 6, including ties and stochastic choices. A
+counterexample shows why a policy using the other observed price
+cannot generally be evaluated this way.
+
+This opens a potential secondary test using public data. It does not
+recover individual prices, ownership, full adaptive paths or actual
+billing. In particular, the source can count a retailer whose price is
+unknown. Require a separate completeness check and precision analysis
+before considering any prospective use. No policy was fitted to those
+seven summaries. Keep the other categories untouched pending a design
+decision. The expanded comparison and uncertainty for the private
+panel are in the [replay](three-seller-replay.md). Runs 52883714016
+and 52883720118 belong to the preceding analysis commit `9c440be`.
+See PR #21 for final run outcomes.

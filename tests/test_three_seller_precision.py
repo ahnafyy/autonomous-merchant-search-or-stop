@@ -24,6 +24,7 @@ def test_contrasts_against_full_enumeration():
             means = replay(PANEL, fee, parent=family)["means"]
             for name, a, b in (
                 ("order_one", "first", "ranked_first"),
+                (f"joint_{fee}", "first", "ranked_adaptive"),
                 ("order_two", "two", "ranked_two"),
                 (f"uniform_cap_{fee}", "fixed", "adaptive"),
                 (f"stop_cap_{fee}", "ranked_fixed", "ranked_adaptive"),
@@ -101,3 +102,32 @@ def test_retailer_count_is_not_a_deck(tmp_path):
     path.write_bytes(b"{}")
     with pytest.raises(ValueError):
         screen(path)
+
+
+def test_last_reveal_from_complete_summary():
+    """Exact independent check, including ties, for best-of-two continuation rules."""
+    from fractions import Fraction
+    from itertools import combinations_with_replacement, permutations, product
+
+    # Conditional on a deck, only two continuation probabilities can matter.
+    # Vary the unseen maximum and check all six labelled permutations.
+    for a, b, d in combinations_with_replacement(range(1, 7), 3):
+        for fee, low, mid in product((0, 1, 5), (0, 1, Fraction(1, 2)), (0, 1, Fraction(1, 3))):
+            if a == b and low != mid:
+                continue
+            q = {a: low, b: mid}
+            savings = []
+            for x, y, z in permutations((a, b, d)):
+                kept = min(x, y)
+                savings.append(q[kept] * (kept - min(kept, z) - fee))
+            assert sum(savings) / Fraction(6) == (mid * (b - a - fee) - 2 * fee * low) / Fraction(3)
+
+
+def test_more_history_is_not_identified():
+    from itertools import permutations
+
+    def net(deck):
+        return sum(min(x, y) - min(x, y, z) - 1 for x, y, z in permutations(deck) if max(x, y) > 5)
+
+    assert net((1, 2, 3)) == 0
+    assert net((1, 2, 9)) != 0

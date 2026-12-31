@@ -1,5 +1,206 @@
 {
   "contrasts": {
+    "joint_0": {
+      "family_holdout_mean": 28.656042,
+      "paired_mean": 29.922975,
+      "paired_sd": 37.498365
+    },
+    "joint_1": {
+      "family_holdout_mean": 27.660027,
+      "paired_mean": 27.620186,
+      "paired_sd": 37.702049
+    },
+    "joint_10": {
+      "family_holdout_mean": 20.727756,
+      "paired_mean": 20.727756,
+      "paired_sd": 25.364679,
+      "refit_percentiles": [
+        17.720717,
+        26.832005
+      ],
+      "refit_sd": 2.492136,
+      "sensitivity": [
+        {
+          "half_width": 1,
+          "products": 2472,
+          "shared_sd": 0
+        },
+        {
+          "half_width": 1,
+          "products": 62414,
+          "shared_sd": 0.5
+        },
+        {
+          "half_width": 1,
+          "products": null,
+          "shared_sd": 1
+        },
+        {
+          "half_width": 2,
+          "products": 618,
+          "shared_sd": 0
+        },
+        {
+          "half_width": 2,
+          "products": 814,
+          "shared_sd": 0.5
+        },
+        {
+          "half_width": 2,
+          "products": 15604,
+          "shared_sd": 1
+        },
+        {
+          "half_width": 5,
+          "products": 99,
+          "shared_sd": 0
+        },
+        {
+          "half_width": 5,
+          "products": 103,
+          "shared_sd": 0.5
+        },
+        {
+          "half_width": 5,
+          "products": 117,
+          "shared_sd": 1
+        }
+      ]
+    },
+    "joint_100": {
+      "family_holdout_mean": 20.492696,
+      "paired_mean": 20.492696,
+      "paired_sd": 24.285914
+    },
+    "joint_200": {
+      "family_holdout_mean": 20.492696,
+      "paired_mean": 20.492696,
+      "paired_sd": 24.285914
+    },
+    "joint_25": {
+      "family_holdout_mean": 18.934927,
+      "paired_mean": 18.934927,
+      "paired_sd": 26.443142,
+      "refit_percentiles": [
+        16.250432,
+        25.538081
+      ],
+      "refit_sd": 2.100278,
+      "sensitivity": [
+        {
+          "half_width": 1,
+          "products": 2687,
+          "shared_sd": 0
+        },
+        {
+          "half_width": 1,
+          "products": 67834,
+          "shared_sd": 0.5
+        },
+        {
+          "half_width": 1,
+          "products": null,
+          "shared_sd": 1
+        },
+        {
+          "half_width": 2,
+          "products": 672,
+          "shared_sd": 0
+        },
+        {
+          "half_width": 2,
+          "products": 884,
+          "shared_sd": 0.5
+        },
+        {
+          "half_width": 2,
+          "products": 16959,
+          "shared_sd": 1
+        },
+        {
+          "half_width": 5,
+          "products": 108,
+          "shared_sd": 0
+        },
+        {
+          "half_width": 5,
+          "products": 112,
+          "shared_sd": 0.5
+        },
+        {
+          "half_width": 5,
+          "products": 127,
+          "shared_sd": 1
+        }
+      ]
+    },
+    "joint_5": {
+      "family_holdout_mean": 24.205843,
+      "paired_mean": 23.827357,
+      "paired_sd": 32.570202,
+      "refit_percentiles": [
+        18.17251,
+        27.7166
+      ],
+      "refit_sd": 2.548005,
+      "sensitivity": [
+        {
+          "half_width": 1,
+          "products": 4076,
+          "shared_sd": 0
+        },
+        {
+          "half_width": 1,
+          "products": 102911,
+          "shared_sd": 0.5
+        },
+        {
+          "half_width": 1,
+          "products": null,
+          "shared_sd": 1
+        },
+        {
+          "half_width": 2,
+          "products": 1019,
+          "shared_sd": 0
+        },
+        {
+          "half_width": 2,
+          "products": 1341,
+          "shared_sd": 0.5
+        },
+        {
+          "half_width": 2,
+          "products": 25728,
+          "shared_sd": 1
+        },
+        {
+          "half_width": 5,
+          "products": 164,
+          "shared_sd": 0
+        },
+        {
+          "half_width": 5,
+          "products": 170,
+          "shared_sd": 0.5
+        },
+        {
+          "half_width": 5,
+          "products": 193,
+          "shared_sd": 1
+        }
+      ]
+    },
+    "joint_50": {
+      "family_holdout_mean": 15.946879,
+      "paired_mean": 17.540505,
+      "paired_sd": 28.678192
+    },
+    "joint_500": {
+      "family_holdout_mean": 20.492696,
+      "paired_mean": 20.492696,
+      "paired_sd": 24.285914
+    },
     "order_one": {
       "family_holdout_mean": 20.492696,
       "paired_mean": 20.492696,
