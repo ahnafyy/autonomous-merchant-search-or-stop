@@ -181,6 +181,10 @@ def stage(folder, root=ROOT):
     bundle = {
         "quote_check.py": (root / "scripts/quote_check.py").read_text(),
         "quote_counts.json": (root / "scripts/quote_counts.json").read_text(),
+        "verify_quote_comparison.py": (
+            root / "scripts/verify_quote_comparison.py"
+        ).read_text(),
+        "quote-comparison.json": (root / "research/quote-comparison.json").read_text(),
         "schedule.json": json.dumps({
             "serial": paid["incremental_cents"][:3],
             "parallel": paid["parallel_total_cents"][3],
@@ -213,6 +217,17 @@ def stage(folder, root=ROOT):
     )
     subprocess.run([sys.executable, "-I", "verify_live.py"], cwd=folder, check=True)
     subprocess.run([sys.executable, "-I", "quote_check.py"], cwd=folder, check=True)
+    subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "verify_quote_comparison.py",
+            "--expected",
+            "quote-comparison.json",
+        ],
+        cwd=folder,
+        check=True,
+    )
     return {p.name: sha(p) for p in sorted(folder.iterdir())}
 
 

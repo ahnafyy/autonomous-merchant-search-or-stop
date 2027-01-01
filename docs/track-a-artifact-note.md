@@ -54,3 +54,6 @@ winning amounts reproduce both revised and unconditional probability
 scores and mean revised savings. A lower bound on training means
 certifies continuation at the stated fee. This check assumes the
 counts and bound. It cannot validate product identity or original offers.
+The staged draft also runs `verify_quote_comparison.py`, which compares
+the aggregate-only output with the committed summary and checks the
+30-product, 180-decision dimensions. It uses no row-level prices.
