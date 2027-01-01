@@ -82,14 +82,13 @@
     "manufacturer": "Breg's current Polar Care Cube page lists part 09915 as 4ft Extension Tube.",
     "opened_pages": 7,
     "exact_model_pages": 7,
-    "positive_current_stock_pages": 3,
     "stale_or_non_specific_pages": 3,
-    "identifier_conflict_pages": 1
+    "identifier_conflict_pages": 1,
+    "positive_stock_signals_observed": 4
   },
   "screen_result": {
     "exact_variant_matches": 7,
     "third_party_retailer_pages": 7,
-    "positive_current_stock": 3,
     "independent_corporate_ownership_verified": false,
     "same_snapshot_observation": false,
     "us_destination_stock_verified": false,
@@ -100,9 +99,10 @@
       "My Cold Therapy explicitly describes itself as a distributor; common upstream or ownership dependence was not adjudicated",
       "no shared observation timestamp or dated offer feed",
       "no destination-specific US availability was verified",
-      "MedMart page was stale in the opened content and SupremeMed exposes a conflicting UPC",
+      "MedMart page was stale in the opened content; SupremeMed exposes a conflicting UPC; four stock signals lacked a shared current timestamp",
       "DME-Direct's in-stock language is general to the accessory page, not item-specific",
       "pack, condition and corporate-owner evidence are not consistently structured"
-    ]
+    ],
+    "positive_stock_observed": 4
   }
 }
