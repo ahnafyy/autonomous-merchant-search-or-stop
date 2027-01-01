@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "collection_date": "2027-01-01",
+  "role": "development_only_source_feasibility",
+  "claim_status": "not_confirmatory",
+  "retrieval_batch": "bounded-public-pages-2027-01-01-breg-09915",
+  "product": {
+    "brand": "Breg",
+    "model": "09915",
+    "title": "Polar Care Cube & Glacier 4-Foot Extension Tube",
+    "upc_observed": [
+      "00672736126776",
+      "00672736000809"
+    ],
+    "pack": "single 4-foot extension tube; unit basis where stated",
+    "condition": "new or condition not explicitly stated"
+  },
+  "offers": [
+    {
+      "seller_domain": "supplypt.com",
+      "seller_role": "retailer",
+      "price_usd": 38,
+      "availability": "in_stock",
+      "identity_evidence": "Shopify product JSON exposes SKU 09915 and UPC 00672736126776; page identifies Breg Polar Care Cube/Glacier 4-foot tube",
+      "relationship_evidence": "page links customer email and related ordering links to supplycoldtherapy.com and shares phone 844-505-8144; independence from Supply Cold Therapy not established",
+      "url": "https://supplypt.com/products/breg-polar-care-4ft-extension-tube"
+    },
+    {
+      "seller_domain": "supplycoldtherapy.com",
+      "seller_role": "retailer_distributor",
+      "price_usd": 38,
+      "availability": "in_stock",
+      "identity_evidence": "Shopify product JSON exposes SKU 09915 and UPC 00672736126776",
+      "relationship_evidence": "same phone 844-505-8144 and linked from Supply Physical Therapy; treat as same unresolved seller group",
+      "url": "https://supplycoldtherapy.com/products/breg%C2%AE-polar-care-4ft-extension-tube"
+    },
+    {
+      "seller_domain": "mycoldtherapy.com",
+      "seller_role": "retailer_distributor",
+      "price_usd": 38,
+      "availability": "in_stock",
+      "identity_evidence": "Shopify product JSON exposes SKU 09915 and UPC 00672736126776; page states distributor",
+      "relationship_evidence": "common upstream/ownership relationship not independently adjudicated",
+      "url": "https://mycoldtherapy.com/collections/breg-accessories/products/breg%C2%AE-polar-care-4ft-extension-tube"
+    },
+    {
+      "seller_domain": "medmartonline.com",
+      "seller_role": "retailer",
+      "price_usd": 32.95,
+      "availability": "not_currently_verifiable",
+      "identity_evidence": "page identifies Breg, SKU 09915 / item ID 28355 and 4-foot tube",
+      "freshness_evidence": "opened page was crawled 1.3 years ago and displayed a dated shipping promise; not treated as current stock",
+      "url": "https://medmartonline.com/breg-polar-care-4-ft-extension-hose"
+    },
+    {
+      "seller_domain": "suprememed.com",
+      "seller_role": "retailer",
+      "price_usd": 31.97,
+      "availability": "not_observable_in_open_page",
+      "identity_evidence": "manufacturer #09915 and Breg title, but page exposes conflicting UPC 00672736000809 rather than 00672736126776",
+      "url": "https://www.suprememed.com/breg-polar-care-cube-glacier-4ft-extension-tube/"
+    },
+    {
+      "seller_domain": "dme-direct.com",
+      "seller_role": "retailer",
+      "price_usd": 31.99,
+      "availability": "general_page_claim_only",
+      "identity_evidence": "accessory list identifies Breg 4 FT Extension Tube 09915",
+      "availability_evidence": "page says accessories are in stock generally, but no item-specific stock field was exposed",
+      "url": "https://www.dme-direct.com/breg-polar-care-cube-accessories"
+    },
+    {
+      "seller_domain": "zivrex.com",
+      "seller_role": "retailer",
+      "price_usd": 49.86,
+      "availability": "in_stock",
+      "identity_evidence": "page identifies Breg 09915 extension tube, sold by each and 4 ft",
+      "url": "https://www.zivrex.com/breg-09915-extension-tube-4-ft-polar-care/"
+    }
+  ],
+  "source_evidence": {
+    "manufacturer": "Breg's current Polar Care Cube page lists part 09915 as 4ft Extension Tube.",
+    "opened_pages": 7,
+    "exact_model_pages": 7,
+    "positive_current_stock_pages": 3,
+    "stale_or_non_specific_pages": 3,
+    "identifier_conflict_pages": 1
+  },
+  "screen_result": {
+    "exact_variant_matches": 7,
+    "third_party_retailer_pages": 7,
+    "positive_current_stock": 3,
+    "independent_corporate_ownership_verified": false,
+    "same_snapshot_observation": false,
+    "us_destination_stock_verified": false,
+    "admitted_to_policy_scoring": false,
+    "prospective_frame_admitted": false,
+    "loss_reasons": [
+      "Supply Physical Therapy and Supply Cold Therapy expose shared contact/link evidence and are not independent owners",
+      "My Cold Therapy explicitly describes itself as a distributor; common upstream or ownership dependence was not adjudicated",
+      "no shared observation timestamp or dated offer feed",
+      "no destination-specific US availability was verified",
+      "MedMart page was stale in the opened content and SupremeMed exposes a conflicting UPC",
+      "DME-Direct's in-stock language is general to the accessory page, not item-specific",
+      "pack, condition and corporate-owner evidence are not consistently structured"
+    ]
+  }
+}
