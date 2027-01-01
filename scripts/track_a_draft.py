@@ -224,6 +224,8 @@ def stage(folder, root=ROOT):
             "verify_quote_comparison.py",
             "--expected",
             "quote-comparison.json",
+            "--runner",
+            "quote_check.py",
         ],
         cwd=folder,
         check=True,
