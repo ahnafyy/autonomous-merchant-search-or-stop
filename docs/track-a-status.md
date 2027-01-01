@@ -1426,3 +1426,8 @@ needs no private rows. Its inputs cannot verify the underlying offers.
 No new observations, no default change and no prospective scoring.
 Next verify independent US offer access and compare the original and
 revised forecasts on disjoint products only after the design is frozen.
+
+
+### January 1 · bounded EcoFlow exact-variant feasibility pass
+
+A new exact-variant screen used the EcoFlow SKU `EFL-GeneratorChargingAdapter` across the manufacturer and three US retailer pages. All four pages identify the same adapter and matching 240V/30A, 1.6 ft specification. Availability does not support a comparison: EcoFlow and Wellbots explicitly show sold out, Automaxx contains contradictory in-stock and out-of-stock text, and only Off Grid Stores shows in stock. That leaves one positive third-party offer, not the required three independent owners. The pages do not provide a common observation timestamp, independently verified corporate ownership, complete condition fields or destination-specific stock. Record [the release-safe lead](../research/us-public-offer-leads-02.json) once, keep it developmental, and do not score or add it to the prospective frame. No retries, API calls, paid services or checkout actions were used.
