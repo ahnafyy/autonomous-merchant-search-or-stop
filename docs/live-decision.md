@@ -47,3 +47,30 @@ workload, tool fees and visible delay on the same 30 development products.
 It includes Astra, Sol, Opus, Fable, a no-model direct lookup, a calibrated
 fixed cap and a parallel-all alternative. Pass the relevant marginal cost to
 both runtimes; do not hard-code a provider or infer its performance from its rate.
+
+## Replicate the exploratory correction offline
+
+Copy [quote_check.py](../scripts/quote_check.py) and
+[quote_counts.json](../scripts/quote_counts.json) into an empty directory.
+Run `python -I quote_check.py` with Python 3.11 or later. No imports from the
+project, service calls, accounts or individual quotes are required.
+
+Sorted ranks 000, 001, 011 and 012 mean all equal, tied low, tied high and
+all distinct. Each code contributes six labeled permutations. A unique low
+price wins twice when it comes last. For the alternative estimate, average
+the full training distribution of gross reductions with the distribution
+conditional on the first two prices tying or differing. Omit the target
+code throughout. Within each winning pattern the coefficients of the
+winning gaps in the overall mean forecast are identical by symmetry.
+The two aggregate winning means therefore suffice for that linear mean.
+This shortcut cannot recover individual forecasts or nonlinear decisions
+at arbitrary fees. The supplied conservative lower bound of 19 cents on
+every pooled training mean guarantees that even the pooled half covers
+the 1.951-cent fee. The program rejects fees outside this certificate.
+
+Compare the output with the ucp_reference_checked row in
+[the results](../research/quote-comparison.json). With historical inputs,
+`python -m scripts.quote_comparison` rebuilds the aggregate inputs and
+checks the count-based arithmetic against individual predictions on
+three overlapping screens. Tests compare all reported values at six
+decimal places. This diagnostic leaves both runtime defaults unchanged.

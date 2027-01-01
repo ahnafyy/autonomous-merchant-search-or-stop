@@ -59,6 +59,34 @@ history-conditioned estimator does not improve probability prediction on
 this development cohort. The interval holds cross-fitted forecasts fixed
 and does not address common merchants, dates or post hoc selection.
 
+\paragraph{Does a simpler forecast transfer better?}
+After observing these errors, we tested an alternative that treats the
+first two prices as an unordered pair. For each held-out code, compute
+the improvement frequency and mean gross saving in cents on the other
+codes. For each quantity, average the pooled estimate and the estimate
+among orders with the same tie status, with equal weights. Use the
+pooled estimate alone if the subgroup is empty. Dividing expected saving
+by a positive improvement probability gives the implied conditional
+saving. This removes opening-price scaling as well as direction, so we
+cannot attribute a change to either modification alone.
+
+On the 30 codes the revised mean forecast was 85.35 cents against 84.34
+observed. Its Brier score of 0.06375 improved on the original 0.07493
+but remained above the unconditional 0.06347. At the two-second fee
+below, it requested all 180 quotes and tied the calibrated cap. Even
+half of the smallest training mean exceeded the fee in every fold.
+The close agreement of average savings partly reflects pooling across
+overlapping training sets. It gives little evidence of discrimination
+between profitable and unprofitable calls.
+
+Repeating the fits on the broader 37-code screen and on the 94 of 95
+candidate codes with three sellers on their first eligible date gave
+revised Brier scores of 0.08229 and 0.06560, respectively, versus
+0.08790 and 0.06835 for the original rule. The remaining code had four
+sellers. Both broader screens include the 30 codes and relax identity
+checks. They measure sensitivity to inclusion. All results remain
+exploratory.
+
 \paragraph{Pricing a decision.}
 In a modeled two-second visible call we value time at \$25.81 per hour,
 using the \href{https://www.ftc.gov/system/files/ftc_gov/pdf/r311003consumerreviewstestimonialsfinalrulefrn.pdf}{US Federal Trade Commission's 2024 online review time valuation (pp.~139--140)}

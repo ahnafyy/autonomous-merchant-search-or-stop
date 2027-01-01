@@ -179,6 +179,8 @@ def stage(folder, root=ROOT):
     ]
     paid = read(root, "research/us-wait-replay.json")["scenarios"]["paid2"]
     bundle = {
+        "quote_check.py": (root / "scripts/quote_check.py").read_text(),
+        "quote_counts.json": (root / "scripts/quote_counts.json").read_text(),
         "schedule.json": json.dumps({
             "serial": paid["incremental_cents"][:3],
             "parallel": paid["parallel_total_cents"][3],
@@ -210,6 +212,7 @@ def stage(folder, root=ROOT):
         check=True,
     )
     subprocess.run([sys.executable, "-I", "verify_live.py"], cwd=folder, check=True)
+    subprocess.run([sys.executable, "-I", "quote_check.py"], cwd=folder, check=True)
     return {p.name: sha(p) for p in sorted(folder.iterdir())}
 
 

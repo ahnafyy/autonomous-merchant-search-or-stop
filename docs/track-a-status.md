@@ -1414,3 +1414,15 @@ staged schedule. Equal-duration calls, unchanged offers and full exposure
 to delay are assumptions. No source calls, cohort changes or new scoring
 of held-out products. Next verify review access to the underlying inputs,
 keep the new sample separate and report remaining gaps on January 4.
+
+### December 31 · revised forecast and offline replication
+
+Push 53040116284 and PR 53040123103 passed at d71f826. The exploratory
+[comparison](../research/quote-comparison.json) improves mean calibration
+on the 30 codes, but the constant probability still scores slightly better.
+All 180 calls continue under paid2, tying the cap. The nested 37 and 94
+screens are sensitivity checks. The [two-file check](live-decision.md#replicate-the-exploratory-correction-offline)
+needs no private rows. Its inputs cannot verify the underlying offers.
+No new observations, no default change and no prospective scoring.
+Next verify independent US offer access and compare the original and
+revised forecasts on disjoint products only after the design is frozen.

@@ -163,6 +163,14 @@
       "command": "python -m scripts.model_cost_replay",
       "aggregate": "research/model-cost-replay.csv",
       "scope": "485 declared API/tokens/time/tool/compute cost scenarios; no provider calls or model quality comparison. Select cap on other products; compare parallel all with one equal-duration wait."
+    },
+    "pooled_alternative": {
+      "status": "post hoc sensitivity only, unchanged production defaults",
+      "fit": "Exclude target code. Average pooled and same tie-status empirical distributions of absolute savings with equal weight. Fall back to pooled if empty.",
+      "comparison": "First three-seller day used only when first eligible day has exactly three sellers. All six orders per code. Repeat separately on nested 30, 37 and 94 code screens.",
+      "command": "python -I quote_check.py",
+      "input": "quote_counts.json",
+      "limits": "30-code aggregate reconstruction only. Requires the supplied lower bound on other-product gross means to exceed twice the fee. No offer authentication."
     }
   },
   "historical_replication": {

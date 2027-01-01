@@ -43,12 +43,14 @@ orders and policy inputs. Neither mode authenticates merchant responses
 or reproduces every comparator. Inverse medians can reveal prices.
 Redistribution remains under review.
 
-The live rule uses the first eligible day per reference-checked code.
-It withholds all orders of the target product and compares the final
-inspection with stopping and exhaustion. The live result file reports forecasts, support and deletion sensitivity.
-`python -m scripts.live_forecast_audit` compares probability forecasts with a
-product-held-out constant baseline and checks the calibrated cap at the
-headline fee. It requires the same historical inputs.
-A 485-scenario cost replay varies API rates, workload and exposed delay against
-a calibrated cap and parallel exhaustion. It requires screened inputs. Run `python -I verify_live.py` to check calibration and cost comparisons
-from private decision summaries. It checks forecast benchmarks, rare wins and parallel costs. Forecast refits and deletions require screened inputs. Keep price gaps private.
+The live replay holds out each code and uses its first qualifying day.
+Run `python -I verify_live.py` with private summaries to check forecasts,
+rare wins and schedule costs. Refits and the 485 model-cost scenarios
+require screened inputs.
+
+For the exploratory revision, run `python -I quote_check.py` with only
+quote_counts.json beside it. Four price-order patterns and aggregate
+winning amounts reproduce both revised and unconditional probability
+scores and mean revised savings. A lower bound on training means
+certifies continuation at the stated fee. This check assumes the
+counts and bound. It cannot validate product identity or original offers.

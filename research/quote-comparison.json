@@ -1,0 +1,41 @@
+{
+  "ucp_queue": {
+    "base_brier": 0.066294,
+    "calls": 564,
+    "observed": 66.946809,
+    "original_brier": 0.068352,
+    "original_vs_three": 0.006919,
+    "predicted": 66.892377,
+    "products": 94,
+    "revised_brier": 0.065599,
+    "vs_cap": 0,
+    "vs_three": 0,
+    "vs_two": 64.995716
+  },
+  "ucp_reference_checked": {
+    "base_brier": 0.063469,
+    "calls": 180,
+    "observed": 84.344444,
+    "original_brier": 0.074927,
+    "original_vs_three": 0.065036,
+    "predicted": 85.352536,
+    "products": 30,
+    "revised_brier": 0.063754,
+    "vs_cap": 0,
+    "vs_three": 0,
+    "vs_two": 82.393352
+  },
+  "ucp_unique_title": {
+    "base_brier": 0.083208,
+    "calls": 222,
+    "observed": 107.117117,
+    "original_brier": 0.087897,
+    "original_vs_three": 0.052732,
+    "predicted": 107.545651,
+    "products": 37,
+    "revised_brier": 0.082291,
+    "vs_cap": 0,
+    "vs_three": 0,
+    "vs_two": 105.166025
+  }
+}
