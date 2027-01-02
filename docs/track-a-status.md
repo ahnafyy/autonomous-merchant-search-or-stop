@@ -1465,3 +1465,7 @@ scores, markets, or changes to runtime defaults. A durable permitted source,
 verified product-level evidence, an economic margin and anonymous input
 access remain required. Do not repeat the five recorded page screens;
 complete the independent claim audit and author-review package by January 4.
+
+### January 2 · cumulative CI and review handoff
+
+The cumulative head `9390f13` remains the draft PR head and targets `main`. Push run [53248929700](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/53248929700) and pull-request run [53248936391](https://github.com/ahnafyy/autonomous-merchant-search-or-stop/actions/runs/53248936391) both passed evidence, packages, site, and manuscript jobs; the push log records lint and 311 Python tests. The independent aggregate replay and live-precision calculation remain conditional checks, not fresh product evidence. The unresolved review gates are independently verified fresh US offers, durable anonymous reviewer access, and author-approved economic precision. The anonymous PDF passed CI; local visual rebuild was not possible because the pinned TeX format and offline fallback bundle are absent. No new source requests, scores, or runtime defaults were added.
