@@ -2,22 +2,19 @@
 
 ## Scope
 
-This branch prepares, but does not submit, the `v0.1` preprint for *When Should a
-Shopping Agent Stop Searching?* The intended evidence release reports an exploratory
-costly-search study on frozen Shopify seller decks and source-stratified UCP
-catalog-observation context. The policy retains the best observed seller offer and
-compares another reveal's expected improvement with its declared inspection cost.
+The draft of *When Should a Shopping Agent Stop Searching?* reports the UCP
+replay on 1,381 held-out SKU clusters. Adaptive search improves normalized cost
+over exhaustive search under the three declared workloads. The lowest workload
+reverses that ranking in mean dollars. All normalized intervals against the
+calibrated two-seller cap include zero. The cap comparison is exploratory.
 
-The current study has a post-collection title identity revision and four held-out
-product clusters. It finds no reliably detected adaptive improvement across the
-registered cost grid. UCP panels
-are not pooled with the Shopify replay and do not establish checkout persistence or
-universal seller coverage. Future releases should preregister identity, cost, and
-advantage criteria before collecting a confirmatory seller-deck sample.
+The Shopify replay has 16 held-out title clusters after a revised match rule.
+Only the highest-cost normalized interval favors adaptive stopping over exhaustive
+search. Keep the sources separate. Neither establishes checkout savings.
+See the [four executable claims](../research/claims.yml) and
+[generated comparison table](../paper/generated/controls.tex).
 
-Future conference submissions may revise this work after sufficient longitudinal
-observations support additional analyses. They are future plans, not submission or
-acceptance claims.
+This is a preparation record. Submission and acceptance remain unconfirmed.
 
 ## Release Checks
 
@@ -25,8 +22,9 @@ Choose and record a collection cutoff before creating the arXiv source archive. 
 these from the repository root against that frozen, validated working tree:
 
 ```bash
-.venv/bin/python -m paperkit.cli validate --release
 .venv/bin/python -m paperkit.cli build
+.venv/bin/python scripts/sync_readmes.py --check
+.venv/bin/python -m paperkit.cli validate --release
 .venv/bin/python -m paperkit.cli build-paper
 ```
 

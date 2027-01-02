@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-30",
+  "intersection": {
+    "anchor_cues": {
+      "3337875816809": true,
+      "3337875816847": true,
+      "3337875876940": true
+    },
+    "brands": {
+      "bioderma": 26,
+      "cerave": 32,
+      "eucerin": 48,
+      "la roche posay": 55,
+      "vichy": 90
+    },
+    "distinct_prices": {
+      "1": 5,
+      "2": 121,
+      "3": 125
+    },
+    "distinct_title_counts": {
+      "2": 27,
+      "3": 224
+    },
+    "losses": {
+      "different_volume": 3,
+      "volume_missing_or_pack_ambiguous": 50
+    },
+    "matched_ml": 251,
+    "median_eur": {
+      "25_to_under_100": 115,
+      "below_25": 136
+    },
+    "paired_same_price": {
+      "mandis_prima": 6,
+      "mandis_salus": 6,
+      "prima_salus": 124
+    },
+    "paired_same_price_without_loreal": {
+      "prima_salus": 34
+    },
+    "same_normalized_title": {
+      "mandis_prima": 12,
+      "mandis_salus": 11,
+      "prima_salus": 4
+    },
+    "shared_labels": 304,
+    "without_loreal": 74
+  },
+  "scope": "exploratory only",
+  "sources": {
+    "mandis": {
+      "eligible_label": 495,
+      "rows": 9196,
+      "unique_code_in_brand_scope": 1032
+    },
+    "prima": {
+      "eligible_label": 440,
+      "rows": 6746,
+      "unique_code_in_brand_scope": 841
+    },
+    "salus": {
+      "eligible_label": 483,
+      "rows": 7252,
+      "unique_code_in_brand_scope": 483
+    }
+  }
+}

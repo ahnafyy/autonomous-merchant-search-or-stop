@@ -1,0 +1,59 @@
+# Artifact Note
+
+The artifact examines when an automated buyer should acquire another quote.
+It reconstructs a historical replay, tests linkage sensitivity and documents
+six feasibility runs. Run six retains only flags and timings. Live searches
+inform retrieval and latency, not policy scores.
+
+The configuration specifies observations, actions, seeds, dates and workloads.
+The agent retains the lowest quote and cannot see unopened prices or the
+full-group scoring median. All dates of a code stay within one split.
+The comparison weights codes equally after averaging dates and orders.
+
+The original matching rule can join unrelated items, and the old collection
+process can substitute a parent listing minimum for the price of an individual
+variant. To make these weaknesses testable, the audit attaches earlier titles
+to co-observed offers and recomputes the fee at which checking two sellers
+and checking every seller cost the same in expectation. It also enumerates
+all first pairs to check the effect of randomized order. The screens select
+different products. None identifies the causal effect of correcting a match.
+
+For a fixed fee, calculate the difference between the cap and exhaustive
+search for each historical code. Sort the differences in the direction of
+the full sample's sign. The shortest prefix whose removal strictly reverses
+that sign gives an exact deletion count. Restrict eligible removals to
+the flagged set and repeat. This calculation keeps all remaining prices
+and actions fixed. It cannot measure the effect of repairing a price or
+retraining the agent.
+
+Run `python -I verify_historical.py study.json` with Python 3.11 or newer.
+The private derived file supplies screen flags, gaps, avoided calls,
+pilot durations and counts, calibration transitions and held-out
+price changes grouped by prior observations. The checker recomputes
+boundaries, intervals, deletions and timing summaries. It fits the
+adaptive rule by backward induction on pooled visits and chooses
+a fixed cap by mean normalized loss across calibration codes. It
+checks both rules against first and exhaustive search on common orders.
+Dollar results evaluate the same rules. Intervals resample codes while
+holding fits fixed.
+
+This assumes the supplied aggregates. Add INPUT_ROOT as the final
+argument to check permitted source files and rebuild the screens,
+orders and policy inputs. Neither mode authenticates merchant responses
+or reproduces every comparator. Inverse medians can reveal prices.
+Redistribution remains under review.
+
+The live replay holds out each code and uses its first qualifying day.
+Run `python -I verify_live.py` with private summaries to check forecasts,
+rare wins and schedule costs. Refits and the 485 model-cost scenarios
+require screened inputs.
+
+For the exploratory revision, run `python -I quote_check.py` with only
+quote_counts.json beside it. Four price-order patterns and aggregate
+winning amounts reproduce both revised and unconditional probability
+scores and mean revised savings. A lower bound on training means
+certifies continuation at the stated fee. This check assumes the
+counts and bound. It cannot validate product identity or original offers.
+The staged draft also runs `verify_quote_comparison.py`, which compares
+the aggregate-only output with the committed summary and checks the
+30-product, 180-decision dimensions. It uses no row-level prices.

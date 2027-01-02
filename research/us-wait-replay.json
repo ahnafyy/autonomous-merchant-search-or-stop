@@ -1,0 +1,1225 @@
+{
+  "exact_titles": 47,
+  "pilot": {
+    "mean": 0.3866609090909091,
+    "median": 0.30016000000000004,
+    "n": 77
+  },
+  "rates": {
+    "gb_s": 1.66667e-05,
+    "input_million": 0.75,
+    "output_million": 4.5,
+    "request": 2e-07,
+    "search": 0.005
+  },
+  "scenarios": {
+    "background": {
+      "all_codes": {
+        "adaptive_calls": 3.27058582,
+        "adaptive_usd": 393.27520806,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -0.00889694,
+          -0.0012638
+        ],
+        "all_usd": 393.27079123,
+        "cap_minus_adaptive_usd_range": [
+          -0.0084014,
+          -0.0012721
+        ],
+        "cap_usd": 393.27099647,
+        "normalized_all_minus_adaptive": -0.00027347,
+        "normalized_cap_minus_adaptive": -0.00027406,
+        "normalized_cap_minus_adaptive_range": [
+          -0.00070531,
+          -6.6e-07
+        ],
+        "parallel_all_usd": 393.2707413,
+        "parallel_cap_usd": 393.27094716,
+        "stop_early_share": 0.004099,
+        "two_minus_all_usd_range": [
+          8.10500279,
+          15.28487281
+        ],
+        "two_usd": 404.00609787,
+        "unseen_stop_share": 0.00020743
+      },
+      "cap": 8,
+      "exact_titles": {
+        "adaptive_calls": 3.0212766,
+        "adaptive_usd": 109.30303646,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "all_usd": 109.30303646,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "cap_usd": 109.30303646,
+        "normalized_all_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.0
+        ],
+        "parallel_all_usd": 109.30299818,
+        "parallel_cap_usd": 109.30299818,
+        "stop_early_share": 0.0,
+        "two_minus_all_usd_range": [
+          -0.00517203,
+          1.01047838
+        ],
+        "two_usd": 109.65941303,
+        "unseen_stop_share": 0.0
+      },
+      "first_usd": {
+        "api": 0.005,
+        "compute": 8.53335e-06,
+        "elapsed": 2.0,
+        "model": 0.00013875,
+        "wait": 0.0
+      },
+      "hour": 0,
+      "incremental_cents": [
+        0.5147283,
+        0.5160033,
+        0.5172033,
+        0.5184033,
+        0.5196033,
+        0.5208033,
+        0.5220033,
+        0.5232033,
+        0.5244033,
+        0.5256033,
+        0.5268033,
+        0.5280033,
+        0.5292033,
+        0.5304033
+      ],
+      "parallel_cap": 8,
+      "parallel_total_cents": [
+        0,
+        0.5147283,
+        1.0294567,
+        1.544185,
+        2.0589133,
+        2.5736417,
+        3.08837,
+        3.6030983,
+        4.1178267,
+        4.632555,
+        5.1472834,
+        5.6620117,
+        6.17674,
+        6.6914684,
+        7.2061967
+      ],
+      "seconds": 2,
+      "slack": 0,
+      "third_after_two": {
+        "cents_vs_three": 0.0,
+        "cents_vs_two": 28.468303911376807,
+        "different_search": true,
+        "equal_search": true,
+        "worst_leave_one_out_vs_three": 0.0,
+        "worst_leave_one_out_vs_two": -0.5172033350000018
+      }
+    },
+    "direct": {
+      "all_codes": {
+        "adaptive_calls": 3.27227843,
+        "adaptive_usd": 393.26740194,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -0.00894892,
+          -0.00128487
+        ],
+        "all_usd": 393.2629411,
+        "cap_minus_adaptive_usd_range": [
+          -0.00844433,
+          -0.00128762
+        ],
+        "cap_usd": 393.26316088,
+        "normalized_all_minus_adaptive": -0.00030871,
+        "normalized_cap_minus_adaptive": -0.00029658,
+        "normalized_cap_minus_adaptive_range": [
+          -0.00073321,
+          -2.768e-05
+        ],
+        "parallel_all_usd": 393.25794703,
+        "parallel_cap_usd": 393.25798366,
+        "stop_early_share": 0.00325269,
+        "two_minus_all_usd_range": [
+          8.10804642,
+          15.28789315
+        ],
+        "two_usd": 404.00133847,
+        "unseen_stop_share": 0.00020743
+      },
+      "cap": 8,
+      "exact_titles": {
+        "adaptive_calls": 3.0212766,
+        "adaptive_usd": 109.2958277,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "all_usd": 109.2958277,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "cap_usd": 109.2958277,
+        "normalized_all_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.0
+        ],
+        "parallel_all_usd": 109.29146096,
+        "parallel_cap_usd": 109.29146096,
+        "stop_early_share": 0.0,
+        "two_minus_all_usd_range": [
+          -0.00277396,
+          1.01297901
+        ],
+        "two_usd": 109.65465363,
+        "unseen_stop_share": 0.0
+      },
+      "first_usd": {
+        "api": 0,
+        "compute": 1.8130984642857144e-06,
+        "elapsed": 0.3866609090909091,
+        "model": 0,
+        "wait": 0.0027721439065656567
+      },
+      "hour": 25.81,
+      "incremental_cents": [
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957,
+        0.2773957
+      ],
+      "parallel_cap": 9,
+      "parallel_total_cents": [
+        0,
+        0.2773957,
+        0.3474439,
+        0.4004826,
+        0.4443116,
+        0.4821311,
+        0.5156855,
+        0.5460508,
+        0.5739413,
+        0.5998548,
+        0.6241509,
+        0.6470974,
+        0.6688984,
+        0.6897128,
+        0.7096663
+      ],
+      "seconds": null,
+      "slack": 0,
+      "third_after_two": {
+        "cents_vs_three": 0.0,
+        "cents_vs_two": 28.708111545873816,
+        "different_search": true,
+        "equal_search": true,
+        "worst_leave_one_out_vs_three": 0.0,
+        "worst_leave_one_out_vs_two": -0.27739570050299434
+      }
+    },
+    "legacy": {
+      "all_codes": {
+        "adaptive_calls": 2.35300396,
+        "adaptive_usd": 406.93671309,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -7.75552962,
+          -3.72380786
+        ],
+        "all_usd": 401.54512159,
+        "cap_minus_adaptive_usd_range": [
+          0.68714658,
+          4.42730393
+        ],
+        "cap_usd": 409.04129055,
+        "normalized_all_minus_adaptive": 0.08474058,
+        "normalized_cap_minus_adaptive": -0.00490723,
+        "normalized_cap_minus_adaptive_range": [
+          -0.02577679,
+          0.01262238
+        ],
+        "parallel_all_usd": 401.54512159,
+        "parallel_cap_usd": 409.04129055,
+        "stop_early_share": 0.7528467,
+        "two_minus_all_usd_range": [
+          4.87665874,
+          12.0449909
+        ],
+        "two_usd": 409.04129055,
+        "unseen_stop_share": 0.0
+      },
+      "cap": 2,
+      "control": "Original flat $2.52275. No parallel adjustment.",
+      "exact_titles": {
+        "adaptive_calls": 2.01695479,
+        "adaptive_usd": 114.57250474,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          1.96792769,
+          2.52275
+        ],
+        "all_usd": 116.90937234,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.35369764
+        ],
+        "cap_usd": 114.69460572,
+        "normalized_all_minus_adaptive": 0.09039009,
+        "normalized_cap_minus_adaptive": 0.00074167,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.00209504
+        ],
+        "parallel_all_usd": 116.90937234,
+        "parallel_cap_usd": 114.69460572,
+        "stop_early_share": 0.99069149,
+        "two_minus_all_usd_range": [
+          -2.52275,
+          -1.61423005
+        ],
+        "two_usd": 114.69460572,
+        "unseen_stop_share": 0.0
+      },
+      "parallel_cap": 2,
+      "third_after_two": {
+        "cents_vs_three": 223.2894927536232,
+        "cents_vs_two": 0.0,
+        "different_search": false,
+        "equal_search": false,
+        "worst_leave_one_out_vs_three": 222.6453703703704,
+        "worst_leave_one_out_vs_two": 0.0
+      }
+    },
+    "old_workload": {
+      "all_codes": {
+        "adaptive_calls": 3.25117388,
+        "adaptive_usd": 394.04865702,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -0.03098389,
+          0.00089284
+        ],
+        "all_usd": 394.03590127,
+        "cap_minus_adaptive_usd_range": [
+          -0.0298458,
+          0.00227366
+        ],
+        "cap_usd": 394.03721788,
+        "normalized_all_minus_adaptive": 0.00390687,
+        "normalized_cap_minus_adaptive": 0.00089574,
+        "normalized_cap_minus_adaptive_range": [
+          -0.00161743,
+          0.00378355
+        ],
+        "parallel_all_usd": 393.54408939,
+        "parallel_cap_usd": 393.54433744,
+        "stop_early_share": 0.00818927,
+        "two_minus_all_usd_range": [
+          7.81001458,
+          14.99213441
+        ],
+        "two_usd": 404.47170762,
+        "unseen_stop_share": 2.263e-05
+      },
+      "cap": 5,
+      "exact_titles": {
+        "adaptive_calls": 3.0212766,
+        "adaptive_usd": 110.00638536,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "all_usd": 110.00638536,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "cap_usd": 110.00638536,
+        "normalized_all_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.0
+        ],
+        "parallel_all_usd": 109.57164245,
+        "parallel_cap_usd": 109.57164245,
+        "stop_early_share": 0.0,
+        "two_minus_all_usd_range": [
+          -0.23795853,
+          0.76778658
+        ],
+        "two_usd": 110.12502279,
+        "unseen_stop_share": 0.0
+      },
+      "first_usd": {
+        "api": 0.01,
+        "compute": 0.00012520025,
+        "elapsed": 30.0,
+        "model": 0.01275,
+        "wait": 0.21508333333333332
+      },
+      "hour": 25.81,
+      "incremental_cents": [
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534,
+        23.7958534
+      ],
+      "parallel_cap": 7,
+      "parallel_total_cents": [
+        0.0,
+        23.7958534,
+        26.0833734,
+        28.3708934,
+        30.6584134,
+        32.9459335,
+        35.2334535,
+        37.5209735,
+        39.8084935,
+        42.0960136,
+        44.3835336,
+        46.6710536,
+        48.9585736,
+        51.2460937,
+        53.5336137
+      ],
+      "seconds": 30,
+      "slack": 0,
+      "third_after_two": {
+        "cents_vs_three": 21.20934755851449,
+        "cents_vs_two": 26.39900144655797,
+        "different_search": true,
+        "equal_search": false,
+        "worst_leave_one_out_vs_three": 21.15186965185185,
+        "worst_leave_one_out_vs_two": -2.115186965185184
+      }
+    },
+    "overlap4": {
+      "all_codes": {
+        "adaptive_calls": 3.26694942,
+        "adaptive_usd": 393.2939602,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -0.00984868,
+          -0.00107445
+        ],
+        "all_usd": 393.2892398,
+        "cap_minus_adaptive_usd_range": [
+          -0.0088829,
+          -0.00121646
+        ],
+        "cap_usd": 393.2895221,
+        "normalized_all_minus_adaptive": -8.669e-05,
+        "normalized_cap_minus_adaptive": -0.00018601,
+        "normalized_cap_minus_adaptive_range": [
+          -0.00067458,
+          0.00018695
+        ],
+        "parallel_all_usd": 393.2707413,
+        "parallel_cap_usd": 393.27094716,
+        "stop_early_share": 0.00412163,
+        "two_minus_all_usd_range": [
+          8.08683218,
+          15.26684079
+        ],
+        "two_usd": 404.00609787,
+        "unseen_stop_share": 0.00019008
+      },
+      "cap": 7,
+      "exact_titles": {
+        "adaptive_calls": 3.0212766,
+        "adaptive_usd": 109.31768043,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "all_usd": 109.31768043,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "cap_usd": 109.31768043,
+        "normalized_all_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.0
+        ],
+        "parallel_all_usd": 109.30299818,
+        "parallel_cap_usd": 109.30299818,
+        "stop_early_share": 0.0,
+        "two_minus_all_usd_range": [
+          -0.01951092,
+          0.99552933
+        ],
+        "two_usd": 109.65941303,
+        "unseen_stop_share": 0.0
+      },
+      "first_usd": {
+        "api": 0.005,
+        "compute": 8.53335e-06,
+        "elapsed": 2.0,
+        "model": 0.00013875,
+        "wait": 0.0
+      },
+      "hour": 25.81,
+      "incremental_cents": [
+        0.5147283,
+        0.5160033,
+        1.9510922,
+        1.9522922,
+        1.9534922,
+        1.9546922,
+        1.9558922,
+        1.9570922,
+        1.9582922,
+        1.9594922,
+        1.9606922,
+        1.9618922,
+        1.9630922,
+        1.9642922
+      ],
+      "parallel_cap": 8,
+      "parallel_total_cents": [
+        0,
+        0.5147283,
+        1.0294567,
+        1.544185,
+        2.0589133,
+        2.5736417,
+        3.08837,
+        3.6030983,
+        4.1178267,
+        4.632555,
+        5.1472834,
+        5.6620117,
+        6.17674,
+        6.6914684,
+        7.2061967
+      ],
+      "seconds": 2,
+      "slack": 4,
+      "third_after_two": {
+        "cents_vs_three": 0.0,
+        "cents_vs_two": 27.034415022487927,
+        "different_search": true,
+        "equal_search": true,
+        "worst_leave_one_out_vs_three": 0.0,
+        "worst_leave_one_out_vs_two": -1.9510922238888877
+      }
+    },
+    "paid2": {
+      "all_codes": {
+        "adaptive_calls": 3.26694942,
+        "adaptive_usd": 393.32263798,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -0.00984868,
+          -0.00107445
+        ],
+        "all_usd": 393.31791758,
+        "cap_minus_adaptive_usd_range": [
+          -0.0088829,
+          -0.00121646
+        ],
+        "cap_usd": 393.31819987,
+        "normalized_all_minus_adaptive": -8.669e-05,
+        "normalized_cap_minus_adaptive": -0.00018601,
+        "normalized_cap_minus_adaptive_range": [
+          -0.00067458,
+          0.00018695
+        ],
+        "parallel_all_usd": 393.28508018,
+        "parallel_cap_usd": 393.28528605,
+        "stop_early_share": 0.00412163,
+        "two_minus_all_usd_range": [
+          8.08683218,
+          15.26684079
+        ],
+        "two_usd": 404.03477565,
+        "unseen_stop_share": 0.00019008
+      },
+      "cap": 7,
+      "exact_titles": {
+        "adaptive_calls": 3.0212766,
+        "adaptive_usd": 109.34635821,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "all_usd": 109.34635821,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "cap_usd": 109.34635821,
+        "normalized_all_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.0
+        ],
+        "parallel_all_usd": 109.31733706,
+        "parallel_cap_usd": 109.31733706,
+        "stop_early_share": 0.0,
+        "two_minus_all_usd_range": [
+          -0.01951092,
+          0.99552933
+        ],
+        "two_usd": 109.68809081,
+        "unseen_stop_share": 0.0
+      },
+      "first_usd": {
+        "api": 0.005,
+        "compute": 8.53335e-06,
+        "elapsed": 2.0,
+        "model": 0.00013875,
+        "wait": 0.014338888888888889
+      },
+      "hour": 25.81,
+      "incremental_cents": [
+        1.9486172,
+        1.9498922,
+        1.9510922,
+        1.9522922,
+        1.9534922,
+        1.9546922,
+        1.9558922,
+        1.9570922,
+        1.9582922,
+        1.9594922,
+        1.9606922,
+        1.9618922,
+        1.9630922,
+        1.9642922
+      ],
+      "parallel_cap": 8,
+      "parallel_total_cents": [
+        0,
+        1.9486172,
+        2.4633456,
+        2.9780739,
+        3.4928022,
+        4.0075306,
+        4.5222589,
+        5.0369872,
+        5.5517156,
+        6.0664439,
+        6.5811722,
+        7.0959006,
+        7.6106289,
+        8.1253572,
+        8.6400856
+      ],
+      "seconds": 2,
+      "slack": 0,
+      "third_after_two": {
+        "cents_vs_three": 0.0,
+        "cents_vs_two": 27.034415022487927,
+        "different_search": true,
+        "equal_search": true,
+        "worst_leave_one_out_vs_three": 0.0,
+        "worst_leave_one_out_vs_two": -1.9510922238888877
+      }
+    },
+    "paid2_large": {
+      "all_codes": {
+        "adaptive_calls": 3.26694942,
+        "adaptive_usd": 393.3275384,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -0.00981711,
+          -0.00105196
+        ],
+        "all_usd": 393.32284749,
+        "cap_minus_adaptive_usd_range": [
+          -0.00887107,
+          -0.00120887
+        ],
+        "cap_usd": 393.32311419,
+        "normalized_all_minus_adaptive": -6.223e-05,
+        "normalized_cap_minus_adaptive": -0.00017331,
+        "normalized_cap_minus_adaptive_range": [
+          -0.00066209,
+          0.00020522
+        ],
+        "parallel_all_usd": 393.2900101,
+        "parallel_cap_usd": 393.29020717,
+        "stop_early_share": 0.00412163,
+        "two_minus_all_usd_range": [
+          8.08493135,
+          15.26495445
+        ],
+        "two_usd": 404.03777565,
+        "unseen_stop_share": 0.00019008
+      },
+      "cap": 7,
+      "exact_titles": {
+        "adaptive_calls": 3.0212766,
+        "adaptive_usd": 109.35089012,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "all_usd": 109.35089012,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "cap_usd": 109.35089012,
+        "normalized_all_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.0
+        ],
+        "parallel_all_usd": 109.32186898,
+        "parallel_cap_usd": 109.32186898,
+        "stop_early_share": 0.0,
+        "two_minus_all_usd_range": [
+          -0.02101092,
+          0.9939655
+        ],
+        "two_usd": 109.69109081,
+        "unseen_stop_share": 0.0
+      },
+      "first_usd": {
+        "api": 0.005,
+        "compute": 8.53335e-06,
+        "elapsed": 2.0,
+        "model": 0.00163875,
+        "wait": 0.014338888888888889
+      },
+      "hour": 25.81,
+      "incremental_cents": [
+        2.0986172,
+        2.0998922,
+        2.1010922,
+        2.1022922,
+        2.1034922,
+        2.1046922,
+        2.1058922,
+        2.1070922,
+        2.1082922,
+        2.1094922,
+        2.1106922,
+        2.1118922,
+        2.1130922,
+        2.1142922
+      ],
+      "parallel_cap": 8,
+      "parallel_total_cents": [
+        0.0,
+        2.0986172,
+        2.7633456,
+        3.4280739,
+        4.0928022,
+        4.7575306,
+        5.4222589,
+        6.0869872,
+        6.7517156,
+        7.4164439,
+        8.0811722,
+        8.7459006,
+        9.4106289,
+        10.0753572,
+        10.7400856
+      ],
+      "seconds": 2,
+      "slack": 0,
+      "third_after_two": {
+        "cents_vs_three": 1.8727126343357483,
+        "cents_vs_two": 28.757127656823673,
+        "different_search": true,
+        "equal_search": false,
+        "worst_leave_one_out_vs_three": 1.8676375323456786,
+        "worst_leave_one_out_vs_two": -0.18676375323456745
+      }
+    },
+    "paid2_ride": {
+      "all_codes": {
+        "adaptive_calls": 3.26773463,
+        "adaptive_usd": 393.31001176,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -0.00933209,
+          -0.0011359
+        ],
+        "all_usd": 393.30548323,
+        "cap_minus_adaptive_usd_range": [
+          -0.00881392,
+          -0.00118696
+        ],
+        "cap_usd": 393.30562656,
+        "normalized_all_minus_adaptive": -0.00012192,
+        "normalized_cap_minus_adaptive": -0.00017663,
+        "normalized_cap_minus_adaptive_range": [
+          -0.00067208,
+          0.00019537
+        ],
+        "parallel_all_usd": 393.28129685,
+        "parallel_cap_usd": 393.28150271,
+        "stop_early_share": 0.00410654,
+        "two_minus_all_usd_range": [
+          8.09162652,
+          15.27159856
+        ],
+        "two_usd": 404.02720898,
+        "unseen_stop_share": 0.00019008
+      },
+      "cap": 8,
+      "exact_titles": {
+        "adaptive_calls": 3.0212766,
+        "adaptive_usd": 109.33492771,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "all_usd": 109.33492771,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "cap_usd": 109.33492771,
+        "normalized_all_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.0
+        ],
+        "parallel_all_usd": 109.31355373,
+        "parallel_cap_usd": 109.31355373,
+        "stop_early_share": 0.0,
+        "two_minus_all_usd_range": [
+          -0.01572759,
+          0.99947365
+        ],
+        "two_usd": 109.68052415,
+        "unseen_stop_share": 0.0
+      },
+      "first_usd": {
+        "api": 0.005,
+        "compute": 8.53335e-06,
+        "elapsed": 2.0,
+        "model": 0.00013875,
+        "wait": 0.010555555555555556
+      },
+      "hour": 19,
+      "incremental_cents": [
+        1.5702839,
+        1.5715589,
+        1.5727589,
+        1.5739589,
+        1.5751589,
+        1.5763589,
+        1.5775589,
+        1.5787589,
+        1.5799589,
+        1.5811589,
+        1.5823589,
+        1.5835589,
+        1.5847589,
+        1.5859589
+      ],
+      "parallel_cap": 8,
+      "parallel_total_cents": [
+        0,
+        1.5702839,
+        2.0850122,
+        2.5997406,
+        3.1144689,
+        3.6291972,
+        4.1439256,
+        4.6586539,
+        5.1733822,
+        5.6881106,
+        6.2028389,
+        6.7175672,
+        7.2322956,
+        7.7470239,
+        8.2617522
+      ],
+      "seconds": 2,
+      "slack": 0,
+      "third_after_two": {
+        "cents_vs_three": 0.0,
+        "cents_vs_two": 27.412748355821257,
+        "different_search": true,
+        "equal_search": true,
+        "worst_leave_one_out_vs_three": 0.0,
+        "worst_leave_one_out_vs_two": -1.5727588905555574
+      }
+    },
+    "paid32": {
+      "all_codes": {
+        "adaptive_calls": 3.25117388,
+        "adaptive_usd": 394.03809274,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -0.03114412,
+          0.00078811
+        ],
+        "all_usd": 394.02522361,
+        "cap_minus_adaptive_usd_range": [
+          -0.02987181,
+          0.00226331
+        ],
+        "cap_usd": 394.02664758,
+        "normalized_all_minus_adaptive": 0.00383293,
+        "normalized_cap_minus_adaptive": 0.00086838,
+        "normalized_cap_minus_adaptive_range": [
+          -0.00161799,
+          0.00372562
+        ],
+        "parallel_all_usd": 393.50057434,
+        "parallel_cap_usd": 393.50077947,
+        "stop_early_share": 0.00818927,
+        "two_minus_all_usd_range": [
+          7.81411475,
+          14.99620338
+        ],
+        "two_usd": 404.46519232,
+        "unseen_stop_share": 2.263e-05
+      },
+      "cap": 5,
+      "exact_titles": {
+        "adaptive_calls": 3.0212766,
+        "adaptive_usd": 109.99656211,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "all_usd": 109.99656211,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "cap_usd": 109.99656211,
+        "normalized_all_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.0
+        ],
+        "parallel_all_usd": 109.53279806,
+        "parallel_cap_usd": 109.53279806,
+        "stop_early_share": 0.0,
+        "two_minus_all_usd_range": [
+          -0.23471926,
+          0.77116319
+        ],
+        "two_usd": 110.11850748,
+        "unseen_stop_share": 0.0
+      },
+      "first_usd": {
+        "api": 0.005,
+        "compute": 0.0001335336,
+        "elapsed": 32.0,
+        "model": 0.00013875,
+        "wait": 0.22942222222222222
+      },
+      "hour": 25.81,
+      "incremental_cents": [
+        23.4694506,
+        23.4707256,
+        23.4719256,
+        23.4731256,
+        23.4743256,
+        23.4755256,
+        23.4767256,
+        23.4779256,
+        23.4791256,
+        23.4803256,
+        23.4815256,
+        23.4827256,
+        23.4839256,
+        23.4851256
+      ],
+      "parallel_cap": 8,
+      "parallel_total_cents": [
+        0,
+        23.4694506,
+        23.9966789,
+        24.5239073,
+        25.0511357,
+        25.578364,
+        26.1055924,
+        26.6328207,
+        27.1600491,
+        27.6872775,
+        28.2145058,
+        28.7417342,
+        29.2689625,
+        29.7961909,
+        30.3234193
+      ],
+      "seconds": 32,
+      "slack": 0,
+      "third_after_two": {
+        "cents_vs_three": 20.920629323285006,
+        "cents_vs_two": 26.434210987439617,
+        "different_search": true,
+        "equal_search": false,
+        "worst_leave_one_out_vs_three": 20.863933850864182,
+        "worst_leave_one_out_vs_two": -2.0863933850864163
+      }
+    },
+    "paid8": {
+      "all_codes": {
+        "adaptive_calls": 3.26253912,
+        "adaptive_usd": 393.46560723,
+        "all_calls": 3.28661081,
+        "all_minus_adaptive_usd_range": [
+          -0.01418566,
+          -0.00087705
+        ],
+        "all_usd": 393.45937878,
+        "cap_minus_adaptive_usd_range": [
+          -0.01219285,
+          -0.00053431
+        ],
+        "cap_usd": 393.46035689,
+        "normalized_all_minus_adaptive": 0.00060456,
+        "normalized_cap_minus_adaptive": 4.229e-05,
+        "normalized_cap_minus_adaptive_range": [
+          -0.00082652,
+          0.00087706
+        ],
+        "parallel_all_usd": 393.32817902,
+        "parallel_cap_usd": 393.32838473,
+        "stop_early_share": 0.00433509,
+        "two_minus_all_usd_range": [
+          8.0322887,
+          15.21271331
+        ],
+        "two_usd": 404.12085898,
+        "unseen_stop_share": 0.00015312
+      },
+      "cap": 6,
+      "exact_titles": {
+        "adaptive_calls": 3.0212766,
+        "adaptive_usd": 109.47639899,
+        "all_calls": 3.0212766,
+        "all_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "all_usd": 109.47639899,
+        "cap_minus_adaptive_usd_range": [
+          0.0,
+          0.0
+        ],
+        "cap_usd": 109.47639899,
+        "normalized_all_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive": 0.0,
+        "normalized_cap_minus_adaptive_range": [
+          0.0,
+          0.0
+        ],
+        "parallel_all_usd": 109.36042926,
+        "parallel_cap_usd": 109.36042926,
+        "stop_early_share": 0.0,
+        "two_minus_all_usd_range": [
+          -0.06255259,
+          0.9506561
+        ],
+        "two_usd": 109.77417415,
+        "unseen_stop_share": 0.0
+      },
+      "first_usd": {
+        "api": 0.005,
+        "compute": 3.35334e-05,
+        "elapsed": 8.0,
+        "model": 0.00013875,
+        "wait": 0.057355555555555555
+      },
+      "hour": 25.81,
+      "incremental_cents": [
+        6.2527839,
+        6.2540589,
+        6.2552589,
+        6.2564589,
+        6.2576589,
+        6.2588589,
+        6.2600589,
+        6.2612589,
+        6.2624589,
+        6.2636589,
+        6.2648589,
+        6.2660589,
+        6.2672589,
+        6.2684589
+      ],
+      "parallel_cap": 8,
+      "parallel_total_cents": [
+        0,
+        6.2527839,
+        6.7700122,
+        7.2872406,
+        7.8044689,
+        8.3216973,
+        8.8389256,
+        9.3561539,
+        9.8733823,
+        10.3906106,
+        10.907839,
+        11.4250673,
+        11.9422956,
+        12.459524,
+        12.9767523
+      ],
+      "seconds": 8,
+      "slack": 0,
+      "third_after_two": {
+        "cents_vs_three": 5.575339450386471,
+        "cents_vs_two": 28.305587801207732,
+        "different_search": true,
+        "equal_search": false,
+        "worst_leave_one_out_vs_three": 5.560230129382713,
+        "worst_leave_one_out_vs_two": -0.5560230129382692
+      }
+    }
+  },
+  "scope": "Historical USD code audit only. Simulated charges. No spend measured.",
+  "split": [
+    2072,
+    1381
+  ],
+  "test_paths": 83040,
+  "three_seller": {
+    "held": {
+      "different": {
+        "codes_improving": 1,
+        "codes_seen": 7,
+        "mean_gain_cents": 266.6666666666667,
+        "probability": 0.10869565217391304,
+        "win_rate": 0.06666666666666667
+      },
+      "equal": {
+        "codes_improving": 0,
+        "codes_seen": 45,
+        "mean_gain_cents": 0.0,
+        "probability": 0.8913043478260869,
+        "win_rate": 0.0
+      }
+    },
+    "test_n": 46,
+    "train": {
+      "different": {
+        "codes_improving": 1,
+        "codes_seen": 14,
+        "mean_gain_cents": 31.0,
+        "probability": 0.10283687943262411,
+        "win_rate": 0.034482758620689655
+      },
+      "equal": {
+        "codes_improving": 4,
+        "codes_seen": 93,
+        "mean_gain_cents": 1.9881422924901186,
+        "probability": 0.8971631205673759,
+        "win_rate": 0.015810276679841896
+      }
+    },
+    "train_n": 94
+  },
+  "tokens": [
+    [
+      83,
+      17
+    ],
+    [
+      100,
+      17
+    ],
+    [
+      116,
+      17
+    ],
+    [
+      132,
+      17
+    ],
+    [
+      148,
+      17
+    ],
+    [
+      164,
+      17
+    ],
+    [
+      180,
+      17
+    ],
+    [
+      196,
+      17
+    ],
+    [
+      212,
+      17
+    ],
+    [
+      228,
+      17
+    ],
+    [
+      244,
+      17
+    ],
+    [
+      260,
+      17
+    ],
+    [
+      276,
+      17
+    ],
+    [
+      292,
+      17
+    ]
+  ]
+}

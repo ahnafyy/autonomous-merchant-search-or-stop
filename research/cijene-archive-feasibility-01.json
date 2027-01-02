@@ -1,0 +1,444 @@
+{
+  "primary": {
+    "city": "Zagreb",
+    "days": {
+      "2026-11-20": {
+        "bytes": 242317405,
+        "coverage": {
+          "chain_3": 5533,
+          "chain_4": 3332,
+          "exact_normalized_title_owner_3": 80,
+          "exact_normalized_title_owner_4": 5,
+          "explicit_stock_owner_3": 0,
+          "explicit_stock_owner_4": 0,
+          "owner_3": 3637,
+          "owner_4": 1980,
+          "size_and_explicit_stock_owner_3": 0,
+          "size_and_explicit_stock_owner_4": 0,
+          "size_corroborated_owner_3": 2897,
+          "size_corroborated_owner_4": 1580
+        },
+        "date": "2026-11-20",
+        "pinned_chains_present": [
+          "eurospin",
+          "kaufland",
+          "konzum",
+          "lidl",
+          "plodine",
+          "spar",
+          "studenac",
+          "tommy"
+        ],
+        "receipt": "http=200 bytes=242317405 time=15.304224",
+        "retrieval_end_utc": "2026-12-27T13:59:37Z",
+        "retrieval_start_utc": "2026-12-27T13:59:22Z",
+        "selected_store_counts": {
+          "eurospin": {
+            "duplicate_gtin_keys": 713,
+            "invalid_or_excluded_barcode": 1009,
+            "store_price_rows": 5479,
+            "unknown_availability": 2270
+          },
+          "kaufland": {
+            "invalid_or_excluded_barcode": 449,
+            "store_price_rows": 19183,
+            "unknown_availability": 18734
+          },
+          "konzum": {
+            "invalid_or_excluded_barcode": 860,
+            "store_price_rows": 6741,
+            "unknown_availability": 5881
+          },
+          "lidl": {
+            "duplicate_gtin_keys": 2079,
+            "invalid_or_excluded_barcode": 3756,
+            "store_price_rows": 16245,
+            "unknown_availability": 1855
+          },
+          "plodine": {
+            "duplicate_gtin_keys": 1,
+            "explicit_available": 24587,
+            "explicit_unavailable": 29863,
+            "invalid_or_excluded_barcode": 1236,
+            "store_price_rows": 55688
+          },
+          "spar": {
+            "invalid_or_excluded_barcode": 440,
+            "invalid_price": 1,
+            "store_price_rows": 5662,
+            "unknown_availability": 5221
+          },
+          "studenac": {
+            "invalid_or_excluded_barcode": 300,
+            "store_price_rows": 6047,
+            "unknown_availability": 5747
+          },
+          "tommy": {
+            "duplicate_gtin_keys": 2,
+            "invalid_or_excluded_barcode": 857,
+            "store_price_rows": 17805,
+            "unknown_availability": 16944
+          }
+        },
+        "sha256": "3b8eea0b8f73482ed2995be666131f85ec55ccc899c7d6c28b635790bcaf6a67",
+        "size_corroborated_3_plus_top_raw_category_labels_nonexclusive": {
+          "HLAĐENO I SMRZNUTO": 461,
+          "HRANA": 1988,
+          "Hrana": 1114,
+          "KOZMETIKA": 207,
+          "Kozmetika": 103,
+          "NEPREHRANA": 354,
+          "Ostalo": 5,
+          "PAKIRANA HRANA I PIĆE": 1683,
+          "PIĆE": 534,
+          "PROIZVODI ZA KUĆANSTVO": 65,
+          "Pića": 426,
+          "Proizvodi za kućanstvo": 24,
+          "SREDSTVA ZA ČIŠĆENJE": 140,
+          "SVJEŽI ODJELI": 49,
+          "Sredstva za čišćenje": 69
+        },
+        "size_corroborated_3_plus_upper_median_list_price_eur_bands": {
+          "10_or_more": 160,
+          "1_to_under_5": 2083,
+          "5_to_under_10": 396,
+          "under_1": 258
+        },
+        "unique_candidate_gtins": 57859,
+        "updated_by_provider": "2026-11-20T23:57:40+01:00",
+        "url": "https://api.cijene.dev/v0/archive/2026-11-20.zip"
+      },
+      "2026-12-23": {
+        "bytes": 388545151,
+        "coverage": {
+          "chain_3": 5508,
+          "chain_4": 3341,
+          "exact_normalized_title_owner_3": 80,
+          "exact_normalized_title_owner_4": 5,
+          "explicit_stock_owner_3": 0,
+          "explicit_stock_owner_4": 0,
+          "owner_3": 3647,
+          "owner_4": 1978,
+          "size_and_explicit_stock_owner_3": 0,
+          "size_and_explicit_stock_owner_4": 0,
+          "size_corroborated_owner_3": 2886,
+          "size_corroborated_owner_4": 1581
+        },
+        "date": "2026-12-23",
+        "pinned_chains_present": [
+          "eurospin",
+          "kaufland",
+          "konzum",
+          "lidl",
+          "plodine",
+          "spar",
+          "studenac",
+          "tommy"
+        ],
+        "receipt": "http=200 bytes=388545151 time=20.342178",
+        "retrieval_end_utc": "2026-12-27T14:00:03Z",
+        "retrieval_start_utc": "2026-12-27T13:59:43Z",
+        "selected_store_counts": {
+          "eurospin": {
+            "duplicate_gtin_keys": 711,
+            "invalid_or_excluded_barcode": 1025,
+            "store_price_rows": 5488,
+            "unknown_availability": 2273
+          },
+          "kaufland": {
+            "duplicate_gtin_keys": 72,
+            "invalid_or_excluded_barcode": 470,
+            "store_price_rows": 19297,
+            "unknown_availability": 18683
+          },
+          "konzum": {
+            "invalid_or_excluded_barcode": 825,
+            "store_price_rows": 6675,
+            "unknown_availability": 5850
+          },
+          "lidl": {
+            "duplicate_gtin_keys": 1956,
+            "invalid_or_excluded_barcode": 3683,
+            "store_price_rows": 15398,
+            "unknown_availability": 1868
+          },
+          "plodine": {
+            "duplicate_gtin_keys": 2,
+            "explicit_available": 23964,
+            "explicit_unavailable": 30986,
+            "invalid_or_excluded_barcode": 1245,
+            "store_price_rows": 56199
+          },
+          "spar": {
+            "invalid_or_excluded_barcode": 460,
+            "store_price_rows": 5784,
+            "unknown_availability": 5324
+          },
+          "studenac": {
+            "invalid_or_excluded_barcode": 313,
+            "store_price_rows": 6097,
+            "unknown_availability": 5784
+          },
+          "tommy": {
+            "duplicate_gtin_keys": 2,
+            "invalid_or_excluded_barcode": 865,
+            "store_price_rows": 17888,
+            "unknown_availability": 17019
+          }
+        },
+        "sha256": "ff11263870206e8ed3aed3f534077007201793571848911a16705f5a6235a5dc",
+        "size_corroborated_3_plus_top_raw_category_labels_nonexclusive": {
+          "BEZALKOHOLNA PIĆA S OKUSOM PET": 34,
+          "BIJELA VINA DOMAĆA": 29,
+          "DJEČJE KAŠICE": 23,
+          "DŽEM": 23,
+          "HLAĐENO I SMRZNUTO": 468,
+          "HRANA": 1729,
+          "INSTANT JUHE": 31,
+          "KOZMETIKA": 182,
+          "LIKERI": 25,
+          "MESNE PAŠTETE0": 29,
+          "NEKTARI": 36,
+          "NEPREHRANA": 347,
+          "PAKIRANA HRANA I PIĆE": 1683,
+          "PIVO LIMENKE": 25,
+          "PIĆE": 468,
+          "PROIZVODI ZA KUĆANSTVO": 45,
+          "SREDSTVA ZA ČIŠĆENJE": 120,
+          "SVJEŽI ODJELI": 47,
+          "ZAČINI MONO": 29,
+          "ČOKOLADE S DODACIMA": 56
+        },
+        "size_corroborated_3_plus_upper_median_list_price_eur_bands": {
+          "10_or_more": 162,
+          "1_to_under_5": 2111,
+          "5_to_under_10": 364,
+          "under_1": 249
+        },
+        "unique_candidate_gtins": 57430,
+        "updated_by_provider": "2026-12-24T21:09:22+01:00",
+        "url": "https://api.cijene.dev/v0/archive/2026-12-23.zip"
+      }
+    },
+    "owner_mapping": {
+      "eurospin": "eurospin",
+      "kaufland": "schwarz",
+      "konzum": "fortenova",
+      "lidl": "schwarz",
+      "spar": "aspiag",
+      "studenac": "enterprise-investors",
+      "tommy": "tommy"
+    },
+    "pinned_store_ids": {
+      "eurospin": "310002",
+      "kaufland": "1830",
+      "konzum": "0004",
+      "lidl": "135",
+      "plodine": "008",
+      "spar": "87005",
+      "studenac": "1112",
+      "tommy": "10142"
+    },
+    "stage": "development_only_posted_price_feasibility",
+    "two_date_intersection": {
+      "chain_3": 5279,
+      "chain_4": 3190,
+      "exact_normalized_title_owner_3": 80,
+      "exact_normalized_title_owner_4": 5,
+      "explicit_stock_owner_3": 0,
+      "explicit_stock_owner_4": 0,
+      "owner_3": 3533,
+      "owner_4": 1923,
+      "size_and_explicit_stock_owner_3": 0,
+      "size_and_explicit_stock_owner_4": 0,
+      "size_corroborated_owner_3": 2807,
+      "size_corroborated_owner_4": 1537
+    },
+    "two_date_union": {
+      "chain_3": 5762,
+      "chain_4": 3483,
+      "exact_normalized_title_owner_3": 80,
+      "exact_normalized_title_owner_4": 5,
+      "explicit_stock_owner_3": 0,
+      "explicit_stock_owner_4": 0,
+      "owner_3": 3751,
+      "owner_4": 2035,
+      "size_and_explicit_stock_owner_3": 0,
+      "size_and_explicit_stock_owner_4": 0,
+      "size_corroborated_owner_3": 2976,
+      "size_corroborated_owner_4": 1624
+    }
+  },
+  "stock_supplement": {
+    "city": "Zagreb",
+    "days": {
+      "2026-11-20": {
+        "bytes": 242317405,
+        "coverage": {
+          "chain_3": 375,
+          "chain_4": 0,
+          "exact_normalized_title_owner_3": 0,
+          "exact_normalized_title_owner_4": 0,
+          "explicit_stock_owner_3": 0,
+          "explicit_stock_owner_4": 0,
+          "owner_3": 0,
+          "owner_4": 0,
+          "size_and_explicit_stock_owner_3": 0,
+          "size_and_explicit_stock_owner_4": 0,
+          "size_corroborated_owner_3": 0,
+          "size_corroborated_owner_4": 0
+        },
+        "date": "2026-11-20",
+        "pinned_chains_present": [
+          "dukat",
+          "gavranovic",
+          "ntl",
+          "plodine"
+        ],
+        "receipt": "http=200 bytes=242317405 time=15.304224",
+        "retrieval_end_utc": "2026-12-27T13:59:37Z",
+        "retrieval_start_utc": "2026-12-27T13:59:22Z",
+        "selected_store_counts": {
+          "dukat": {
+            "duplicate_gtin_keys": 357,
+            "explicit_available": 4,
+            "explicit_unavailable": 22,
+            "invalid_or_excluded_barcode": 58,
+            "store_price_rows": 799
+          },
+          "gavranovic": {
+            "explicit_available": 2489,
+            "explicit_unavailable": 7182,
+            "invalid_or_excluded_barcode": 742,
+            "invalid_price": 3,
+            "store_price_rows": 10416
+          },
+          "ntl": {
+            "explicit_available": 2053,
+            "explicit_unavailable": 763,
+            "invalid_or_excluded_barcode": 355,
+            "invalid_price": 3,
+            "store_price_rows": 3174
+          },
+          "plodine": {
+            "duplicate_gtin_keys": 1,
+            "explicit_available": 24587,
+            "explicit_unavailable": 29863,
+            "invalid_or_excluded_barcode": 1236,
+            "store_price_rows": 55688
+          }
+        },
+        "sha256": "3b8eea0b8f73482ed2995be666131f85ec55ccc899c7d6c28b635790bcaf6a67",
+        "size_corroborated_3_plus_top_raw_category_labels_nonexclusive": {},
+        "size_corroborated_3_plus_upper_median_list_price_eur_bands": {},
+        "unique_candidate_gtins": 26722,
+        "updated_by_provider": "2026-11-20T23:57:40+01:00",
+        "url": "https://api.cijene.dev/v0/archive/2026-11-20.zip"
+      },
+      "2026-12-23": {
+        "bytes": 388545151,
+        "coverage": {
+          "chain_3": 245,
+          "chain_4": 0,
+          "exact_normalized_title_owner_3": 0,
+          "exact_normalized_title_owner_4": 0,
+          "explicit_stock_owner_3": 0,
+          "explicit_stock_owner_4": 0,
+          "owner_3": 0,
+          "owner_4": 0,
+          "size_and_explicit_stock_owner_3": 0,
+          "size_and_explicit_stock_owner_4": 0,
+          "size_corroborated_owner_3": 0,
+          "size_corroborated_owner_4": 0
+        },
+        "date": "2026-12-23",
+        "pinned_chains_present": [
+          "dukat",
+          "gavranovic",
+          "ntl",
+          "plodine"
+        ],
+        "receipt": "http=200 bytes=388545151 time=20.342178",
+        "retrieval_end_utc": "2026-12-27T14:00:03Z",
+        "retrieval_start_utc": "2026-12-27T13:59:43Z",
+        "selected_store_counts": {
+          "dukat": {
+            "duplicate_gtin_keys": 359,
+            "explicit_available": 5,
+            "explicit_unavailable": 21,
+            "invalid_or_excluded_barcode": 58,
+            "store_price_rows": 803
+          },
+          "gavranovic": {
+            "explicit_available": 1620,
+            "explicit_unavailable": 8333,
+            "invalid_or_excluded_barcode": 767,
+            "invalid_price": 3,
+            "store_price_rows": 10723
+          },
+          "ntl": {
+            "explicit_available": 2113,
+            "explicit_unavailable": 619,
+            "invalid_or_excluded_barcode": 363,
+            "invalid_price": 3,
+            "store_price_rows": 3098
+          },
+          "plodine": {
+            "duplicate_gtin_keys": 2,
+            "explicit_available": 23964,
+            "explicit_unavailable": 30986,
+            "invalid_or_excluded_barcode": 1245,
+            "store_price_rows": 56199
+          }
+        },
+        "sha256": "ff11263870206e8ed3aed3f534077007201793571848911a16705f5a6235a5dc",
+        "size_corroborated_3_plus_top_raw_category_labels_nonexclusive": {},
+        "size_corroborated_3_plus_upper_median_list_price_eur_bands": {},
+        "unique_candidate_gtins": 25731,
+        "updated_by_provider": "2026-12-24T21:09:22+01:00",
+        "url": "https://api.cijene.dev/v0/archive/2026-12-23.zip"
+      }
+    },
+    "owner_mapping": {
+      "dukat": "lactalis",
+      "gavranovic": "ntl",
+      "ntl": "ntl",
+      "plodine": "plodine"
+    },
+    "pinned_store_ids": {
+      "dukat": "730001",
+      "gavranovic": "199",
+      "ntl": "10108",
+      "plodine": "008"
+    },
+    "stage": "development_only_posted_price_feasibility",
+    "two_date_intersection": {
+      "chain_3": 215,
+      "chain_4": 0,
+      "exact_normalized_title_owner_3": 0,
+      "exact_normalized_title_owner_4": 0,
+      "explicit_stock_owner_3": 0,
+      "explicit_stock_owner_4": 0,
+      "owner_3": 0,
+      "owner_4": 0,
+      "size_and_explicit_stock_owner_3": 0,
+      "size_and_explicit_stock_owner_4": 0,
+      "size_corroborated_owner_3": 0,
+      "size_corroborated_owner_4": 0
+    },
+    "two_date_union": {
+      "chain_3": 405,
+      "chain_4": 0,
+      "exact_normalized_title_owner_3": 0,
+      "exact_normalized_title_owner_4": 0,
+      "explicit_stock_owner_3": 0,
+      "explicit_stock_owner_4": 0,
+      "owner_3": 0,
+      "owner_4": 0,
+      "size_and_explicit_stock_owner_3": 0,
+      "size_and_explicit_stock_owner_4": 0,
+      "size_corroborated_owner_3": 0,
+      "size_corroborated_owner_4": 0
+    }
+  }
+}

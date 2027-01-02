@@ -1,0 +1,168 @@
+{
+  "metadata_plan": {
+    "purpose": "development only: inspect published webshop archive links for a single preselected date, then make at most one direct CSV GET per eligible declared source",
+    "date": "2026-12-23",
+    "sources": {
+      "bukal": "https://bukal.hr/cjenik/",
+      "futura": "https://servis.futura-it.hr/cjenik/",
+      "komkom": "https://komkom.hr/cjenik",
+      "cyber": "https://cybershop.hr/index.php?route=extension/module/digital_pricelist/page",
+      "fibar": "https://fibar-informatika.hr/cjenici/",
+      "mp": "https://www.mp-elektronika.hr/maloprodajni-cjenici"
+    },
+    "limits": {
+      "max_metadata_bytes": 4194304,
+      "max_csv_bytes": 25165824,
+      "min_gap_seconds": 2.1,
+      "no_redirects": true,
+      "no_retries": true,
+      "stop_per_source_on_non200": true
+    },
+    "scope": "Public designated price-list archive pages, not general product-page scraping. Preserve refusals; never retry. No raw data release, paid services, authentication, checkout or confirmation. No new requests to Digishop stable URL, known refused sources or Shopify."
+  },
+  "collection_plan": {
+    "date": "2026-12-23",
+    "selected_before_reading_prices": true,
+    "scope": "Development-only six explicitly declared Croatian electronics storefront CSV archives; one per source (Bukal webshop only; Futura and MP declare all outlets, including web); KomKom marketplace attribution unresolved, exclude from owner count until established. No substitute dates and no retry. Per-source non-200 stop, no redirects. Distinct legal entity is not established separate owner. No policy score.",
+    "requests": {
+      "bukal": "https://bukal.hr/wp-content/uploads/sidrena-cijena/cjenik/webshop_nikole-pavica-4-40000-cakovec_1_1_20261223_0600.csv",
+      "futura": "https://servis.futura-it.hr/cjenik/70113857391_ZA_SVA_PRODAJNA_MJESTA_ROBA_000042_20261223_0631.csv",
+      "komkom": "https://komkom.hr/cjenik/WEBSHOP_komkom-hr_WEB01_1_20261223_0700.csv",
+      "cyber": "https://cybershop.hr/index.php?route=extension/module/digital_pricelist/archive&file=cjenik_internetska-prodavaonica_https-cybershop-hr_web-01_pohrana-000038_20261223_073005.csv",
+      "fibar": "https://fibar-informatika.hr/wp-content/uploads/cjenici/cjenik-2026-12-23.csv",
+      "mp": "https://www.mp-elektronika.hr/index.php?route=information/objave_cjenika/download&file=MP-ELEKTRONIKA+SHOP+d.o.o._31869306709_ZA_SVA_PRODAJNA_MJESTA_cjenik_robe_37_20261223_0200&type=csv"
+    },
+    "limits": {
+      "max_bytes": 25165824,
+      "max_seconds": 60,
+      "min_gap_seconds": 2.1,
+      "no_redirects": true,
+      "no_retries": true
+    },
+    "screen": "strict checksum GTIN (only barcode or EAN field; ignore local codes), positive EUR retail field, explicit title and price basis, reject duplicate GTIN within each source; unknown availability separate from explicitly available. Match counts by source label before ownership and variant verification, explicit stock intersections separate. No scoring."
+  },
+  "metadata_receipts": [
+    {
+      "source": "bukal",
+      "url": "https://bukal.hr/cjenik/",
+      "start": "2026-12-28T02:04:49.292353+00:00",
+      "end": "2026-12-28T02:04:53.049078+00:00",
+      "returncode": 0,
+      "receipt": "200 54055 3.679599",
+      "error": "",
+      "sha256": "bffdaa4555d10238a6559dee3573cdbb22de8c6762c39f42d4d27805567c6773"
+    },
+    {
+      "source": "futura",
+      "url": "https://servis.futura-it.hr/cjenik/",
+      "start": "2026-12-28T02:04:55.150009+00:00",
+      "end": "2026-12-28T02:04:58.700242+00:00",
+      "returncode": 0,
+      "receipt": "200 11514 3.528338",
+      "error": "",
+      "sha256": "ea9db446541cb9429e5b77a163d34c52559c2fb2e37e71a81521d423bc536659"
+    },
+    {
+      "source": "komkom",
+      "url": "https://komkom.hr/cjenik",
+      "start": "2026-12-28T02:05:00.801062+00:00",
+      "end": "2026-12-28T02:05:04.016069+00:00",
+      "returncode": 0,
+      "receipt": "200 147974 3.206445",
+      "error": "",
+      "sha256": "0a97415d28a16fbd00a3f2b50486ca9a810268c608013d4eec1684ce656d3490"
+    },
+    {
+      "source": "cyber",
+      "url": "https://cybershop.hr/index.php?route=extension/module/digital_pricelist/page",
+      "start": "2026-12-28T02:05:06.117756+00:00",
+      "end": "2026-12-28T02:05:09.465259+00:00",
+      "returncode": 0,
+      "receipt": "200 333033 3.338831",
+      "error": "",
+      "sha256": "e606b5b4b2d4e17347e224ea86c8743f2543fe2f45ea7f29244ce6319d50fe26"
+    },
+    {
+      "source": "fibar",
+      "url": "https://fibar-informatika.hr/cjenici/",
+      "start": "2026-12-28T02:05:11.567256+00:00",
+      "end": "2026-12-28T02:05:14.965205+00:00",
+      "returncode": 0,
+      "receipt": "200 571127 3.389234",
+      "error": "",
+      "sha256": "e171d7951cf7b9f61d5dcf34cbb9461d494f0548d1dd88cd463f89d5ed509e49"
+    },
+    {
+      "source": "mp",
+      "url": "https://www.mp-elektronika.hr/maloprodajni-cjenici",
+      "start": "2026-12-28T02:05:17.067429+00:00",
+      "end": "2026-12-28T02:05:20.680178+00:00",
+      "returncode": 0,
+      "receipt": "200 79634 3.604130",
+      "error": "",
+      "sha256": "483d366804d7612335ffa1aa764fdab523c96fe5d2df296a07aeccc8f0b223d6"
+    }
+  ],
+  "csv_receipts": [
+    {
+      "source": "bukal",
+      "url": "https://bukal.hr/wp-content/uploads/sidrena-cijena/cjenik/webshop_nikole-pavica-4-40000-cakovec_1_1_20261223_0600.csv",
+      "start": "2026-12-28T02:05:45.124062+00:00",
+      "end": "2026-12-28T02:05:48.841561+00:00",
+      "returncode": 0,
+      "receipt": "200 1307604 3.705891",
+      "error": "",
+      "sha256": "f572685410c5cda6a95bacf7c8b530605d0789a9c486dbc6bd8da3dad64b4e92"
+    },
+    {
+      "source": "futura",
+      "url": "https://servis.futura-it.hr/cjenik/70113857391_ZA_SVA_PRODAJNA_MJESTA_ROBA_000042_20261223_0631.csv",
+      "start": "2026-12-28T02:05:50.947137+00:00",
+      "end": "2026-12-28T02:05:54.441552+00:00",
+      "returncode": 0,
+      "receipt": "200 2261349 3.484399",
+      "error": "",
+      "sha256": "a5a3e5c9a7767d269a590fe4fd5b6d3e9a6e220eb381d96c5bf52033dc60a536"
+    },
+    {
+      "source": "komkom",
+      "url": "https://komkom.hr/cjenik/WEBSHOP_komkom-hr_WEB01_1_20261223_0700.csv",
+      "start": "2026-12-28T02:05:56.547710+00:00",
+      "end": "2026-12-28T02:05:59.693095+00:00",
+      "returncode": 0,
+      "receipt": "200 3787722 3.133454",
+      "error": "",
+      "sha256": "0d8a5b30cb79ee96170a2a086337b17ab4ec8716e34e4fc7725c6ecb7b6da6ed"
+    },
+    {
+      "source": "cyber",
+      "url": "https://cybershop.hr/index.php?route=extension/module/digital_pricelist/archive&file=cjenik_internetska-prodavaonica_https-cybershop-hr_web-01_pohrana-000038_20261223_073005.csv",
+      "start": "2026-12-28T02:06:01.803277+00:00",
+      "end": "2026-12-28T02:06:04.770923+00:00",
+      "returncode": 0,
+      "receipt": "200 1367222 2.954582",
+      "error": "",
+      "sha256": "71d7388030ab9a56046578ac5fcfda85812e8a87fd59c7798f75ae3388cee5df"
+    },
+    {
+      "source": "fibar",
+      "url": "https://fibar-informatika.hr/wp-content/uploads/cjenici/cjenik-2026-12-23.csv",
+      "start": "2026-12-28T02:06:06.873521+00:00",
+      "end": "2026-12-28T02:06:10.465438+00:00",
+      "returncode": 0,
+      "receipt": "200 4505253 3.575550",
+      "error": "",
+      "sha256": "f8da573448303012d00a558005f81a58f3103fbea9b5f0c62393bb021a762a50"
+    },
+    {
+      "source": "mp",
+      "url": "https://www.mp-elektronika.hr/index.php?route=information/objave_cjenika/download&file=MP-ELEKTRONIKA+SHOP+d.o.o._31869306709_ZA_SVA_PRODAJNA_MJESTA_cjenik_robe_37_20261223_0200&type=csv",
+      "start": "2026-12-28T02:06:12.578420+00:00",
+      "end": "2026-12-28T02:06:15.447446+00:00",
+      "returncode": 0,
+      "receipt": "200 256895 2.858650",
+      "error": "",
+      "sha256": "2334eef2dec7ca8fb03c4b6d84e587621800591dc38653e0ea85e5067878e99b"
+    }
+  ]
+}

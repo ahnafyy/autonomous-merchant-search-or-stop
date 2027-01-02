@@ -1,0 +1,88 @@
+{
+  "distinct_source_hosts_after_single_observation_filter": {
+    "at_least_3": {
+      "distinct_dates": 1,
+      "max_distinct_days_per_product": 1,
+      "product_days": 2,
+      "products": 2
+    },
+    "at_least_4": {
+      "distinct_dates": 0,
+      "max_distinct_days_per_product": 0,
+      "product_days": 0,
+      "products": 0
+    }
+  },
+  "host_diversity": {
+    "at_least_3_merchant_labels": {
+      "first_day": "2017-05-23",
+      "last_day": "2018-06-19",
+      "product_days_by_host_count": {
+        "1": 59,
+        "2": 39,
+        "3": 2
+      }
+    },
+    "at_least_4_merchant_labels": {
+      "first_day": "2017-05-23",
+      "last_day": "2017-12-08",
+      "product_days_by_host_count": {
+        "1": 24,
+        "2": 12
+      }
+    }
+  },
+  "key_with_partial_alias_collapse": {
+    "at_least_3": {
+      "distinct_dates": 31,
+      "max_distinct_days_per_product": 11,
+      "product_days": 124,
+      "products": 58
+    },
+    "at_least_4": {
+      "distinct_dates": 18,
+      "max_distinct_days_per_product": 9,
+      "product_days": 47,
+      "products": 22
+    }
+  },
+  "provider_id_and_merchant_label": {
+    "at_least_3": {
+      "distinct_dates": 50,
+      "max_distinct_days_per_product": 17,
+      "product_days": 237,
+      "products": 86
+    },
+    "at_least_4": {
+      "distinct_dates": 21,
+      "max_distinct_days_per_product": 10,
+      "product_days": 98,
+      "products": 40
+    }
+  },
+  "rows_and_exclusions": {
+    "excluded_multi_observation_merchant_days": 1700,
+    "malformed_or_populated_overflow": 45,
+    "parsed_rows": 14592,
+    "price_screen_rows": 8178,
+    "product_ids_in_structurally_valid_rows": 1242,
+    "single_key_model_host_rows": 6497,
+    "upc_scientific_notation": 9669
+  },
+  "scope": "historical development only, no scoring",
+  "single_observation_per_merchant_day": {
+    "at_least_3": {
+      "distinct_dates": 29,
+      "max_distinct_days_per_product": 11,
+      "product_days": 100,
+      "products": 54
+    },
+    "at_least_4": {
+      "distinct_dates": 16,
+      "max_distinct_days_per_product": 8,
+      "product_days": 36,
+      "products": 18
+    }
+  },
+  "three_hosts_same_recorded_timestamp_product_days": 1
+}

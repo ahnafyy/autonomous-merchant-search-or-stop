@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "collection_date": "2027-01-01",
+  "role": "development_only_source_feasibility",
+  "claim_status": "not_confirmatory",
+  "retrieval_batch": "bounded-public-pages-2027-01-01-ecoflow",
+  "product": {
+    "brand": "EcoFlow",
+    "model": "EFL-GeneratorChargingAdapter",
+    "title": "AC Generator Charging Adapter",
+    "pack": "one adapter; page specification says 1.6 ft / 480 mm",
+    "condition": "not explicitly captured"
+  },
+  "offers": [
+    {
+      "seller_domain": "us.ecoflow.com",
+      "seller_role": "manufacturer",
+      "price_usd": 69,
+      "availability": "sold_out",
+      "identity_evidence": "exact product title and NEMA L14-30R/240V 30A/1.6 ft specification",
+      "url": "https://us.ecoflow.com/products/ac-generator-charging-adapter"
+    },
+    {
+      "seller_domain": "wellbots.com",
+      "seller_role": "retailer",
+      "price_usd": 69,
+      "availability": "sold_out",
+      "identity_evidence": "EcoFlow SKU EFL-GeneratorChargingAdapter and matching 240V 30A/1.6 ft specification",
+      "delivery_evidence": "US free-delivery language present; no positive stock",
+      "url": "https://www.wellbots.com/products/ecoflow-ac-generator-charging-adapter"
+    },
+    {
+      "seller_domain": "automaxxwindmill.com",
+      "seller_role": "retailer",
+      "price_usd": 69,
+      "availability": "conflicting",
+      "identity_evidence": "EcoFlow SKU EFL-GeneratorChargingAdapter and matching specification",
+      "delivery_evidence": "shipping policy present; page says both in stock and out of stock",
+      "url": "https://www.automaxxwindmill.com/products/ecoflow-ac-generator-charging-adapter"
+    },
+    {
+      "seller_domain": "offgridstores.com",
+      "seller_role": "retailer",
+      "price_usd": 69,
+      "availability": "in_stock",
+      "identity_evidence": "EcoFlow SKU EFL-GeneratorChargingAdapter and matching specification",
+      "delivery_evidence": "free shipping to continental 48 states",
+      "url": "https://offgridstores.com/products/ecoflow-ac-generator-charging-adapter"
+    }
+  ],
+  "screen_result": {
+    "exact_variant_matches": 4,
+    "third_party_retailer_pages": 3,
+    "third_party_positive_stock": 1,
+    "independent_corporate_ownership_verified": false,
+    "same_snapshot_observation": false,
+    "admitted_to_policy_scoring": false,
+    "loss_reasons": [
+      "manufacturer page and Wellbots page explicitly show sold out",
+      "Automaxx page contains contradictory in-stock and out-of-stock text",
+      "page content provides no shared observation timestamp",
+      "corporate independence and upstream-stock dependence were not independently adjudicated",
+      "condition and destination-specific stock were not captured for every offer"
+    ]
+  }
+}

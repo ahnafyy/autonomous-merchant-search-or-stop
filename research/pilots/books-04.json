@@ -1,0 +1,33 @@
+{
+  "id": "books-04",
+  "purpose": "identity_signal_feasibility_only",
+  "domains": [
+    "massivebookshop.com",
+    "pastforward.org",
+    "whiterainbookhouse.com",
+    "booksby.splitshops.com"
+  ],
+  "editions": [
+    {
+      "isbn": "9780593655030",
+      "title": "The Anxious Generation",
+      "format": "hardcover",
+      "author": "Jonathan Haidt",
+      "publisher": "https://www.penguinrandomhouse.com/books/729231/the-anxious-generation-by-jonathan-haidt/"
+    },
+    {
+      "isbn": "9780307887894",
+      "title": "The Lean Startup",
+      "format": "hardcover",
+      "author": "Eric Ries",
+      "publisher": "https://www.penguinrandomhouse.com/books/210088/the-lean-startup-by-eric-ries/9780307887894/"
+    },
+    {
+      "isbn": "9781476753836",
+      "title": "Salt, Fat, Acid, Heat",
+      "format": "hardcover",
+      "author": "Samin Nosrat",
+      "publisher": "https://www.simonandschuster.com/books/Salt-Fat-Acid-Heat/Samin-Nosrat/9781476753836"
+    }
+  ]
+}

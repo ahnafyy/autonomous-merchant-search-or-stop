@@ -1,0 +1,50 @@
+name: Bounded catalog pilot
+on:
+  push:
+    branches: [research/listing-recovery]
+    paths: ['research/pilots/books-06.json']
+permissions:
+  contents: read
+jobs:
+  sample:
+    if: github.repository == 'ahnafyy/autonomous-merchant-search-or-stop' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      PYTHONPATH: packages/python/src
+      PLAN: research/pilots/books-06.json
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Check first introduction of frozen scope
+        run: |
+          git rev-parse --verify HEAD^
+          if git cat-file -e "HEAD^:$PLAN" 2>/dev/null; then exit 1; fi
+          echo "c4a0f1c279a0063a6449ca1257c591881792e11945480926312ef87cdc1245e0  $PLAN" | sha256sum --check
+          python -m scripts.edition_pilot --plan "$PLAN"
+      - name: Collect once, no retries or redirects
+        run: |
+          python -m scripts.edition_pilot --plan "$PLAN" --live
+          sha256sum pilot-output/summary.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: identity-signals
+          path: |
+            pilot-output/identities.json
+            pilot-output/summary.json
+            pilot-output/progress.json
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: feasibility-quotes
+          path: pilot-output/quotes.json
+          retention-days: 30
+          if-no-files-found: error

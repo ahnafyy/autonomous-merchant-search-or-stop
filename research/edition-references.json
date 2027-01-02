@@ -1,0 +1,20 @@
+{
+  "checked": "2026-12-25",
+  "scope": "Bibliographic anchors only. No seller, query authorization, price, or reviewed offer.",
+  "editions": [
+    {
+      "isbn": "9781797236483",
+      "title": "Welcome to the Rabbit Residence",
+      "format": "hardcover",
+      "author": "Haluka Nohana",
+      "publisher": "https://www.chroniclebooks.com/products/welcome-to-the-rabbit-residence"
+    },
+    {
+      "isbn": "9781836391937",
+      "title": "The Scythians",
+      "format": "hardcover",
+      "author": "Caspar Meyer",
+      "publisher": "https://reaktionbooks.co.uk/work/the-scythians"
+    }
+  ]
+}

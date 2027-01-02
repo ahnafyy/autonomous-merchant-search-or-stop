@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "collection_date": "2027-01-01",
+  "role": "development_only_source_feasibility",
+  "claim_status": "not_confirmatory",
+  "retrieval_batch": "bounded-public-pages-2027-01-01-tombow-57305",
+  "product": {
+    "brand": "Tombow",
+    "model": "57305",
+    "title": "MONO Zero Eraser, silver round",
+    "upc": "085014573054",
+    "pack": "single pen-style eraser; round 2.3 mm tip",
+    "condition": "new where retailer page states new"
+  },
+  "offers": [
+    {
+      "seller_domain": "theyardartsupplies.com",
+      "seller_role": "retailer",
+      "price_usd": 4.99,
+      "availability": "in_stock",
+      "identity_evidence": "SKU 57305, silver round, 2.3 mm and refillable description",
+      "url": "https://theyardartsupplies.com/products/mono-zero-eraser-silver-round"
+    },
+    {
+      "seller_domain": "theanalogstationer.com",
+      "seller_role": "retailer",
+      "price_usd": 6,
+      "availability": "in_stock",
+      "identity_evidence": "SKU 57305, barcode 085014573054, silver round, single default variant",
+      "delivery_evidence": "shipping calculated at checkout; destination not captured",
+      "url": "https://theanalogstationer.com/products/mono-zero-eraser-round-silver"
+    },
+    {
+      "seller_domain": "merriartist.com",
+      "seller_role": "retailer",
+      "price_usd": 4.49,
+      "availability": "in_stock",
+      "identity_evidence": "SKU TB57305, barcode 085014573054, round 2.3 mm, single holder",
+      "delivery_evidence": "shipping calculated at checkout; destination not captured",
+      "url": "https://merriartist.com/products/tb57305"
+    },
+    {
+      "seller_domain": "dickblick.com",
+      "seller_role": "retailer",
+      "price_usd": null,
+      "availability": "not_observable_in_open_page",
+      "identity_evidence": "UPC 085014573054, silver round description",
+      "delivery_evidence": "page states US shipping restriction for Tombow products",
+      "url": "https://www.dickblick.com/items/tombow-mono-zero-refillable-eraser-round-single/"
+    }
+  ],
+  "screen_result": {
+    "exact_variant_matches": 4,
+    "third_party_retailer_pages": 4,
+    "third_party_positive_stock": 3,
+    "independent_corporate_ownership_verified": false,
+    "same_snapshot_observation": false,
+    "us_destination_stock_verified": false,
+    "admitted_to_policy_scoring": false,
+    "loss_reasons": [
+      "pages lack a shared observation timestamp or dated feed",
+      "three positive pages do not establish destination-specific US availability",
+      "corporate independence and upstream-stock dependence were not independently adjudicated",
+      "Blick exact UPC page did not expose a current price or positive stock in the opened content",
+      "condition and single-unit evidence are not consistently structured across sources"
+    ]
+  }
+}

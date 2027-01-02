@@ -1,0 +1,261 @@
+{
+  "chipoteka_model_field_diagnostic": true,
+  "collection_plan": {
+    "date": "2026-12-28",
+    "purpose": "Distinct new date-pinned publisher files; no scoring, no prior archive reads. Do not substitute older dates."
+  },
+  "csv_receipts": [
+    {
+      "end": "2026-12-28T14:00:36.994921+00:00",
+      "error": "",
+      "receipt": "200 1076695 6.066841",
+      "returncode": 0,
+      "sha256": "337cbe1678f596bd812f5925310f9357623307bedd53ef45c864ec0e0011d48b",
+      "source": "elipso",
+      "start": "2026-12-28T14:00:30.907085+00:00",
+      "url": "https://www.elipso.hr/cjenici/preuzmi/?prod=51&datum=2026-12-28"
+    },
+    {
+      "end": "2026-12-28T14:00:42.723157+00:00",
+      "error": "",
+      "receipt": "200 1192379 3.605608",
+      "returncode": 0,
+      "sha256": "bd7108d7933616d34d0e19575dcb0801bb2440aff29b1b7dd02d9a8a4f2c2f09",
+      "source": "chipoteka",
+      "start": "2026-12-28T14:00:39.102565+00:00",
+      "url": "https://www.chipoteka.hr/cjenici/2026-12-28/11374156664_internet-trgovina_chipoteka_web_ROBA_1_20261228_0615.csv"
+    },
+    {
+      "end": "2026-12-28T14:04:37.362761+00:00",
+      "error": "",
+      "receipt": "200 70587 8.815376",
+      "returncode": 0,
+      "sha256": "d4de9a66b38a07b4a42c3cbfbe529aa1522ad910bd8f010a28046c201b92b249",
+      "source": "zentro",
+      "start": "2026-12-28T14:04:28.497304+00:00",
+      "url": "https://cdn.shopify.com/s/files/1/0964/7285/8966/files/internetska-trgovina_zentro.hr_web_093-2026_28.12.2026_08-56.csv?v=1798444619"
+    },
+    {
+      "end": "2026-12-28T14:04:43.232403+00:00",
+      "error": "",
+      "receipt": "200 936 3.752080",
+      "returncode": 0,
+      "sha256": "f36f88d376470e6aea6531542da45756ea27cb2cef2fc9bd8daf04f495860d26",
+      "source": "printmedia",
+      "start": "2026-12-28T14:04:39.464492+00:00",
+      "url": "https://printmedia.hr/wp-content/uploads/cjenik/INTERNETSKA_TRGOVINA_VINKOVACKA_CESTA_19_VIROVITICA_W1_01_28122026_0044.csv"
+    }
+  ],
+  "phases": [
+    {
+      "collection_plan": {
+        "date": "2026-12-28",
+        "limits": {
+          "max_bytes": 25165824,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true
+        },
+        "requests": {
+          "chipoteka": "https://www.chipoteka.hr/cjenici/2026-12-28/11374156664_internet-trgovina_chipoteka_web_ROBA_1_20261228_0615.csv",
+          "elipso": "https://www.elipso.hr/cjenici/preuzmi/?prod=51&datum=2026-12-28"
+        },
+        "scope": "Two exact literal online shop archive links from successful declared pages. Elipso and Chipoteka only; Mikronis 503 and Harvey Norman 403 no retry, no other routes. No data scores nor row release. Bounded direct reads."
+      },
+      "collection_receipts": [
+        {
+          "end": "2026-12-28T14:00:36.994921+00:00",
+          "error": "",
+          "receipt": "200 1076695 6.066841",
+          "returncode": 0,
+          "sha256": "337cbe1678f596bd812f5925310f9357623307bedd53ef45c864ec0e0011d48b",
+          "source": "elipso",
+          "start": "2026-12-28T14:00:30.907085+00:00",
+          "url": "https://www.elipso.hr/cjenici/preuzmi/?prod=51&datum=2026-12-28"
+        },
+        {
+          "end": "2026-12-28T14:00:42.723157+00:00",
+          "error": "",
+          "receipt": "200 1192379 3.605608",
+          "returncode": 0,
+          "sha256": "bd7108d7933616d34d0e19575dcb0801bb2440aff29b1b7dd02d9a8a4f2c2f09",
+          "source": "chipoteka",
+          "start": "2026-12-28T14:00:39.102565+00:00",
+          "url": "https://www.chipoteka.hr/cjenici/2026-12-28/11374156664_internet-trgovina_chipoteka_web_ROBA_1_20261228_0615.csv"
+        }
+      ],
+      "metadata_plan": {
+        "date": "2026-12-28",
+        "limits": {
+          "max_csv_bytes": 25165824,
+          "max_metadata_bytes": 4194304,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true,
+          "stop_per_source_on_non200": true
+        },
+        "purpose": "New development screen on four previously unqueried electronics/home-appliance retailers with explicit machine-readable online shop price-list publication and independent legal operator screening; fixed 2026-12-28 date, no substitutions, no earlier archives re-fetched. Only exact dated webshop links; no physical branch substitution. Stock unknown unless explicit marker.",
+        "requests": {
+          "chipoteka": "https://www.chipoteka.hr/cjenici/?date=2026-12-28",
+          "elipso": "https://www.elipso.hr/cjenici/",
+          "harvey": "https://static.harveynorman.hr/cjenici",
+          "mikronis": "https://www.mikronis.hr/cjenik"
+        }
+      },
+      "metadata_receipts": [
+        {
+          "end": "2026-12-28T13:59:52.108411+00:00",
+          "error": "",
+          "receipt": "200 243330 4.851028",
+          "returncode": 0,
+          "sha256": "d7ff558c3070df6b3fa3f0c5e7e72855a3a0739815002e761ddc89d3d905fd6b",
+          "source": "elipso",
+          "start": "2026-12-28T13:59:47.221446+00:00",
+          "url": "https://www.elipso.hr/cjenici/"
+        },
+        {
+          "end": "2026-12-28T13:59:57.395127+00:00",
+          "error": "",
+          "receipt": "200 112189 3.168579",
+          "returncode": 0,
+          "sha256": "746ae3f535d05ba1cff609cea8d98bc599e3295a50f7493f9cd35760d200bb24",
+          "source": "chipoteka",
+          "start": "2026-12-28T13:59:54.209869+00:00",
+          "url": "https://www.chipoteka.hr/cjenici/?date=2026-12-28"
+        },
+        {
+          "end": "2026-12-28T14:00:07.835174+00:00",
+          "error": "",
+          "receipt": "503 91 8.320462",
+          "returncode": 0,
+          "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+          "source": "mikronis",
+          "start": "2026-12-28T13:59:59.498078+00:00",
+          "url": "https://www.mikronis.hr/cjenik"
+        },
+        {
+          "end": "2026-12-28T14:00:13.956812+00:00",
+          "error": "",
+          "receipt": "403 306 3.889181",
+          "returncode": 0,
+          "sha256": "0d128027665c55c430f6504aafc9282ff371442aacef2ae14a0ed1545b7c491d",
+          "source": "harvey",
+          "start": "2026-12-28T14:00:09.936053+00:00",
+          "url": "https://static.harveynorman.hr/cjenici"
+        }
+      ]
+    },
+    {
+      "collection_plan": {
+        "date": "2026-12-28",
+        "limits": {
+          "max_bytes": 25165824,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true
+        },
+        "requests": {
+          "printmedia": "https://printmedia.hr/wp-content/uploads/cjenik/INTERNETSKA_TRGOVINA_VINKOVACKA_CESTA_19_VIROVITICA_W1_01_28122026_0044.csv",
+          "zentro": "https://cdn.shopify.com/s/files/1/0964/7285/8966/files/internetska-trgovina_zentro.hr_web_093-2026_28.12.2026_08-56.csv?v=1798444619"
+        },
+        "scope": "Exact date-pinned merchant-declared online CSV files from successful Zentro and Printmedia pages, not general Shopify catalog. Futura offers only all-outlet CSV (previously no availability); Links delegated index contains no literal archive. No requests to either. Feasibility only, no scoring."
+      },
+      "collection_receipts": [
+        {
+          "end": "2026-12-28T14:04:37.362761+00:00",
+          "error": "",
+          "receipt": "200 70587 8.815376",
+          "returncode": 0,
+          "sha256": "d4de9a66b38a07b4a42c3cbfbe529aa1522ad910bd8f010a28046c201b92b249",
+          "source": "zentro",
+          "start": "2026-12-28T14:04:28.497304+00:00",
+          "url": "https://cdn.shopify.com/s/files/1/0964/7285/8966/files/internetska-trgovina_zentro.hr_web_093-2026_28.12.2026_08-56.csv?v=1798444619"
+        },
+        {
+          "end": "2026-12-28T14:04:43.232403+00:00",
+          "error": "",
+          "receipt": "200 936 3.752080",
+          "returncode": 0,
+          "sha256": "f36f88d376470e6aea6531542da45756ea27cb2cef2fc9bd8daf04f495860d26",
+          "source": "printmedia",
+          "start": "2026-12-28T14:04:39.464492+00:00",
+          "url": "https://printmedia.hr/wp-content/uploads/cjenik/INTERNETSKA_TRGOVINA_VINKOVACKA_CESTA_19_VIROVITICA_W1_01_28122026_0044.csv"
+        }
+      ],
+      "metadata_plan": {
+        "date": "2026-12-28",
+        "limits": {
+          "max_csv_bytes": 25165824,
+          "max_metadata_bytes": 4194304,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true,
+          "stop_per_source_on_non200": true
+        },
+        "purpose": "Focused follow-up to two stock-less new files; only explicitly declared merchant price-list pages or merchant-designated public price-list index. Fixed development date 2026-12-28. Links delegated public archive; Zentro separately published regulatory CSV (not Shopify Catalog API, no generic catalog access); Printmedia explicit stock/variant schema and Futura XML check only if newly dated explicit stock-bearing online archive. No repeated unchanged CSVs. Exclude known refusals. No scoring.",
+        "requests": {
+          "futura": "https://servis.futura-it.hr/cjenik/",
+          "links": "https://app.store-explorer.com/cjenici/links",
+          "printmedia": "https://printmedia.hr/cjenik/",
+          "zentro": "https://zentro.hr/pages/cjenik"
+        }
+      },
+      "metadata_receipts": [
+        {
+          "end": "2026-12-28T14:01:43.768271+00:00",
+          "error": "",
+          "receipt": "200 2047 5.107875",
+          "returncode": 0,
+          "sha256": "2f53b487c4e2b95fae555a67e653f5675a4f016dc051b1371ce4786001ada2fd",
+          "source": "links",
+          "start": "2026-12-28T14:01:38.638710+00:00",
+          "url": "https://app.store-explorer.com/cjenici/links"
+        },
+        {
+          "end": "2026-12-28T14:01:48.547207+00:00",
+          "error": "",
+          "receipt": "200 336634 2.666300",
+          "returncode": 0,
+          "sha256": "dc020de69fc5c5b30e3a5a02ef1826437c4219937ff8c6f5273cbfd718b751ca",
+          "source": "zentro",
+          "start": "2026-12-28T14:01:45.869145+00:00",
+          "url": "https://zentro.hr/pages/cjenik"
+        },
+        {
+          "end": "2026-12-28T14:01:56.250389+00:00",
+          "error": "",
+          "receipt": "200 148544 5.582386",
+          "returncode": 0,
+          "sha256": "496f090e7d875b037166a3979baeb34a29f8dd5f961c7de97a9c352a7e91fe6a",
+          "source": "printmedia",
+          "start": "2026-12-28T14:01:50.648873+00:00",
+          "url": "https://printmedia.hr/cjenik/"
+        },
+        {
+          "end": "2026-12-28T14:02:02.059333+00:00",
+          "error": "",
+          "receipt": "200 11514 3.675015",
+          "returncode": 0,
+          "sha256": "5d7a430a0cae0f1fd0b62996fedfd0fdaecd629f413c38e4bfe01251f937901a",
+          "source": "futura",
+          "start": "2026-12-28T14:01:58.352316+00:00",
+          "url": "https://servis.futura-it.hr/cjenik/"
+        }
+      ]
+    }
+  ],
+  "release": "Aggregate feasibility and transfer receipts only. Private archives not redistributed; durable anonymous data access and license unresolved.",
+  "source_decisions": {
+    "futura": "Publisher currently lists all-outlet CSV only; prior schema no availability, no new download.",
+    "harvey": "HTTP 403; permanently exclude host and storefront aliases; no repeat or alternate route.",
+    "links": "Public designated index returned HTML without a literal dated direct archive link; no internal API exploration.",
+    "mikronis": "HTTP 503; source unavailable today; no retry.",
+    "printmedia": "Literal dated online archive only, physical branch and XML not downloaded.",
+    "zentro": "Literal publisher-declared dated regulatory CSV URL only; not Shopify Catalog API."
+  },
+  "stage": "development_only"
+}

@@ -1,0 +1,69 @@
+<section class="live" id="live" aria-labelledby="live-title">
+  <div>
+    <span class="eyebrow">Interactive experiment · simulated prices</span>
+    <h2 id="live-title">Is a third quote worth it?</h2>
+    <p>Start with a $100 offer. Change the second price and the cost of one more lookup. The agent compares each new quote with earlier searches that followed the same pattern.</p>
+    <label for="second">Second quote <span id="second-val">$100</span></label>
+    <input id="second" type="range" min="70" max="130" step="1" value="100"/>
+    <label for="fee">Cost of checking again <span id="fee-val">$0.10</span></label>
+    <input id="fee" type="range" min="0" max="100" value="10"/>
+  </div>
+  <div class="panel" aria-live="polite">
+    <span class="eyebrow" id="context">Matching histories</span>
+    <h3 id="action">Calculating…</h3>
+    <div class="marks" id="marks" aria-hidden="true"></div>
+    <p id="odds"></p>
+    <dl>
+      <div><dt>Average saving when cheaper</dt><dd id="win"></dd></div>
+      <div><dt>Expected saving</dt><dd id="gain"></dd></div>
+      <div><dt>Net value of continuing</dt><dd id="net"></dd></div>
+    </dl>
+    <p id="fragile"></p>
+  </div>
+  <details><summary>How the example works</summary>
+    <p>Each dot represents one of 100 fictional searches per price pattern. Dark dots show improvements. After a tie, one seller offered $70 and the other 99 offered $100. After a drop, 20 offered $85 and the rest $100. After an increase, five offered $90 and the rest $100. The agent can keep the lowest quote. These examples illustrate the rule and do not estimate market odds.</p>
+  </details>
+</section>
+<script>
+  import {liveDecision} from "agentic-shopping-search-or-stop";
+  const byId=(id:string)=>document.getElementById(id)!;
+  const second=byId("second") as HTMLInputElement;
+  const fee=byId("fee") as HTMLInputElement;
+  const money=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n/100);
+  const history=[[10000,1,7000],[9000,20,8500],[11000,5,9000]].flatMap(([price,n,low])=>
+    Array.from({length:100},(_,i)=>[10000,price,i<n?low:10000]));
+  function update(){
+    const p=second.valueAsNumber*100, c=fee.valueAsNumber;
+    const d=liveDecision({quotes:[10000,p],history,costMinor:c,canInspect:true});
+    byId("second-val").textContent=money(p);
+    byId("fee-val").textContent=money(c);
+    byId("context").textContent="Best quote "+money(d.best_minor)+" · "+d.signal;
+    byId("action").textContent=d.action==="SEARCH"?"Check seller three":"Keep the best offer";
+    byId("odds").textContent=d.improvements+" of "+d.samples+" matching histories beat this price.";
+    byId("win").textContent=d.conditional_saving_minor===null?"None":money(d.conditional_saving_minor);
+    byId("gain").textContent=money(d.expected_saving_minor!);
+    byId("net").textContent=money(d.net_minor!);
+    byId("fragile").textContent="Without the biggest saving, net value is "+money(d.net_without_largest_minor!)+".";
+    byId("marks").replaceChildren(...Array.from({length:d.samples},(_,i)=>{
+      const dot=document.createElement("span");
+      dot.style.cssText="height:7px;border-radius:3px;background:"+(i<d.improvements?"#193753":"#bdc9d1");
+      return dot;
+    }));
+  }
+  second.addEventListener("input",update);
+  fee.addEventListener("input",update);
+  update();
+</script>
+<style>
+  .live{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 3rem;padding:2.5rem 0;border-top:1px solid var(--line)}
+  h2,h3{font:500 2rem/1.12 var(--display);margin:1rem 0}
+  p,details{line-height:1.5;color:var(--ink-soft)}
+  label,dl div{display:flex;justify-content:space-between;gap:.6rem;font-weight:600}
+  label{margin-top:1.5rem}input{width:100%;accent-color:var(--navy);margin:1rem 0}
+  .panel{padding:1.5rem;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .marks{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+  dl div{padding:.55rem 0;border-top:1px solid var(--line);font-size:.94rem}
+  dd{margin:0;font-variant-numeric:tabular-nums}summary{cursor:pointer;color:var(--navy)}
+  details{grid-column:1/-1}#fragile{font-size:.92rem;margin:0}
+  @media(max-width:720px){.live{grid-template-columns:1fr;gap:1rem}}
+</style>

@@ -1,0 +1,466 @@
+[
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "aa171bb89578c077853376bba8a695126561028db53fe13c53280e2e0ca56b38",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 1659,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "0948b1f48f42a3ee055ad8bcf8154732164f71c5d5807addb91c3d9fe638cf79",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 4420,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "00a468ef67232d4dfb9c3fd8022076f6fb71c9f95016907b2a6d574d3663e29d",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 724,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "e016b73852e23e595374982e38986e6d10cf17c9fb5233f713381ee331bd7b37",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 727,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "85457f16ffd36b529c7496b0d5bb246fd9afa7c9548c049c02b8dd58bd8ae665",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 1514,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "2984e1a0724841b08c34c316284f22b1ab58c011927b488b1a2e40933c90e357",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 2086,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "f3c473a2906874c95b79a7586ef582cfdbd036ba1a158944d615276480adad81",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 983,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "652767a320b24e9add84c69aa6395f03dbf5ceaf6ba9f117ceb2d1224eafd901",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 1449,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "269663ee6db95ade232be6acece4786f58bdb7dcd83ee68afc1dd8329bca8bcd",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 1216,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "b1b3b063438905d951102bb247bf4cbcb8199018627adb5fe4ca8952ed8b3c53",
+    "observed_at": "2026-12-23T22:44:13.638445+00:00",
+    "price_minor": 1937,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "ffd12613f8ef79d8180182fda42824ba37fce5be1eea602c4e982a895d11d8c3",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 650,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "94ceae37150e51bceea9155eb31d3dceb9572076d4edd84d8b2fd1524daaf91c",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 800,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "fd8a5e6c861ea4236dfa6ad63e0590c7c5d6db45bb64300698f5b6446acfd9eb",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 899,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "086b7e7810570b3d15f3a5818cc1064be7738ae81348ba3ada27f0c58a19cd32",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 1600,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "d2cf0d74ae8d1baf5822d6579bfaf834eabe36e8608c74a2aee353699533f8ef",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 1599,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "b80a51586fcf77ebcc03cbd6be0717ee8ca9ca24bd0123e4c801a667062eaf83",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 999,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "96ebda9c69e269f79744291fa3e070b5247607a19076eec1e3a86bc72df641c2",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 899,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "bd900e9996ebe628530cdff9c121effaa110bb1609255d29994fff15eb2df20b",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 699,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "4bc3ac9e7cc4f07a126fa6ed65ffcf00571fd079ce6c90196c816fdd60b43146",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 1800,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "590279078fcd47368a90a545eea242a45c31ce2fcdb40a22803d789baff844c8",
+    "observed_at": "2026-12-23T22:44:16.574310+00:00",
+    "price_minor": 1700,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "f2b9eeaffd407c36e2144716e61fc294f4f320b7203f05bdb1a1048c1fde5284",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 1274,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "6b3b72300fe1c361f661ddf7914a841cc59839434358048056af44e2e3f5cd3a",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 2380,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "c051b96cf818a4130a33c0be7fb383aefaa4ff84346fc1e5b503e47446274d50",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 1445,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "ec7d188e2ecc87008f1eda882b2ad6f3435a2542e3760884a5d51ad7c25b1e73",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 2974,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "1b066784f714eda0ed06ce9c7445433d6616baf5a026ef612cff1897c5dfcd7f",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 1699,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "ac62e327875a4a5715e14e79a2a44cf2317850fd3cb7269763c9ca1f1705f938",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 1360,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "6915618daf5efdec591e9841e8f5b429d47d4369fc981fa589386f1be7c392ae",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 1445,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "8188adafbf108eeefe8627767d2e5559ec4b42c960b3df53fd59ba40faf37783",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 849,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "03a39e93c04b142ffd90a02a757e5e3da01d443abe284ef1c76e59d720af6fbe",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 553,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "cea87a6a897bdb22f6f16747d7d5b0c2188b20baa22166c91ad54ce752b9025c",
+    "observed_at": "2026-12-23T22:44:19.300711+00:00",
+    "price_minor": 1530,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "1434da94d5f770db7efb7424390d6437c39573c406d7c4453d0f0174b60e8bed",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 999,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "da2205cd567fb4190b3b66daacd266df95009681bd40b70c2752422414023298",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 1777,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "469146e84eeb879347df1babcefe6fa5e4868b10e633d613e61c0a6772e17f80",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 2899,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "50463d786aa9886c5d302b612a57e33da736a0395b37a048e978146821e8354b",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 1800,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "f759557bff247c7180300144982e3dab394f0233fd83d93cee032cfd31beb11f",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 2500,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "6a5ba2eee5a06371116e3540c31753df7583614d52e40a869024c05112bbfce7",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 1599,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "70911a2f1eb8ddc072b6da84856c12341cb1c8e4d6a805b798e836995806b3ec",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 999,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "ce5ee999b4a155a8dee8f558d3d80bf69d1f72c545b74887a3ad19452d42d818",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 2499,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "a8c8a132721a90e59f556f6d3197adcb70f8c457cbb0200d5fac7e1fd3e47f8c",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 3799,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "7a3c4cb183305903825ccd9da84667fbf260c4727cbd8e77c0ee1005a3c8440f",
+    "observed_at": "2026-12-23T22:44:22.221950+00:00",
+    "price_minor": 1499,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "047738f8697bac91de07b2ab1cc6e392199222f58f944e9447766886690d282d",
+    "observed_at": "2026-12-23T22:44:25.043976+00:00",
+    "price_minor": 300,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "889fc4f111d64d93a5931fdacb32f494e3fe9f337938f2bd45afd62eb1172490",
+    "observed_at": "2026-12-23T22:44:25.043976+00:00",
+    "price_minor": 200,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "ee1a740f1447db79b0c81abc7bdf6f7e4dca9184ff21557d80998b4db3b5f308",
+    "observed_at": "2026-12-23T22:44:25.043976+00:00",
+    "price_minor": 1700,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "f47570951edf8ff9bcb10feb1dd0c46fd43d0ea984e19d0fc9580660a3c86d35",
+    "observed_at": "2026-12-23T22:44:25.043976+00:00",
+    "price_minor": 1200,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "3217e662f72883b5d23790fd6767eafcaf1a461d7972933c519d2b3c3d920e3e",
+    "observed_at": "2026-12-23T22:44:25.043976+00:00",
+    "price_minor": 700,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "af54768774284a49b183c788cd0b714b3ab8e74287025b4e223ed7f3295c8554",
+    "observed_at": "2026-12-23T22:44:25.043976+00:00",
+    "price_minor": 800,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "3f288bbbf37989c802672e4bd275098bbf89bec38139be4e0cef0d1447c49756",
+    "observed_at": "2026-12-23T22:44:25.043976+00:00",
+    "price_minor": 1800,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "cd2d61ab02d137ee3b70f52576131dbf9e34a10c7938cea77f9098b2e9826fac",
+    "observed_at": "2026-12-23T22:44:25.043976+00:00",
+    "price_minor": 1600,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "84db35e4710d7c2e96ba1ad0a28c6a37bc3fc257e0d44d4ba6c7764099ba9982",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 699,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "5f44f5c1f57c40ce6c7d40d6434f4d04d738a506960cd9017581eb02d2b92c32",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 1399,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "1dff0be148f624c5c83adf3635ae1ff8389f1b49b016eb0ee71d5b67598d075b",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 1799,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "0b86d06cab348007d1ad03e632e8b0e9eea40fbd5a5a36554962d10ea015911e",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 1499,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "6e532978bf5cf370bc442f3ecd281439594f994d0bb450b3aa1b8f179a8bfe15",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 799,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "7eedce91fb3fc36b9c5e4b46a766252d191dca817a73c2167aba13a6ace480e0",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 1299,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "215b7b74ea2de510da55ca06f3cd73a93ca7c31410911337ab41c6ba8f3e1caa",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 1299,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "23cec9273fecb4291d5e8d521f4e8a759950a9af2d1b1d45783a29a171806e7a",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 699,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "6d8fb588e9478f303e75d49472e947180d68d0b55983822af788a837287ddba9",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 1299,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "currency": "USD",
+    "fingerprint": "62dcfe87196cc0fc53c7094beec1a1403c06cb6ecc9e59d3cf27217a368c9cd0",
+    "observed_at": "2026-12-23T22:44:28.004403+00:00",
+    "price_minor": 1299,
+    "source": "variant.price"
+  }
+]

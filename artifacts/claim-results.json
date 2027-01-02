@@ -11,7 +11,7 @@
       "limitations": [
         "Merchant domains are replay cards, not verified independent sellers or checkout offers.",
         "Inspection costs are declared rate-card scenarios, not observed UCP billing.",
-        "Same-SKU decks establish catalog identity but not shipping, tax, or availability at checkout."
+        "Same-SKU strings can join unrelated products. Historical prices can be parent minima."
       ],
       "observed": [
         true,
@@ -21,7 +21,7 @@
       "passed": true,
       "scope": "Same-SKU, USD seller decks with at least three observed UCP merchant domains from ten registered quality-included daily panel dates. All dates for a SKU stay together in either calibration or held-out evaluation. Search-all opens every card and pays every declared inspection cost; the result is not pooled with Shopify decks.",
       "site_visible": true,
-      "statement": "Across every registered inspection-cost scenario, adaptive recalled search reliably improves held-out total cost over costed search-all on the frozen September 2026 direct-merchant UCP panel series.",
+      "statement": "Across every registered inspection-cost scenario, adaptive recalled search reliably improves held-out normalized total cost over costed search-all on the frozen September 2026 direct-merchant UCP panel series.",
       "status": "numerical"
     },
     {
@@ -49,7 +49,7 @@
       "passed": true,
       "scope": "Same SKU-clustered UCP daily-panel replay as UCP-PANDORA-REPLAY-001. The five registered multipliers scale the complete catalog-expansion per-inspection cost while holding its dated September 2026 provider rates and workload composition fixed. It is a sensitivity result, not observed provider billing.",
       "site_visible": true,
-      "statement": "In the frozen September 2026 UCP recall-aware panel replay, adaptive search reliably improves held-out total cost at the current catalog-expansion market rate and at ten times that workload. Search-all reliably improves at zero cost, while one-hundredth and one-tenth of the workload are inconclusive.",
+      "statement": "In the frozen September 2026 UCP recall-aware panel replay, adaptive search reliably improves held-out normalized total cost at the current catalog-expansion market rate and at ten times that workload. Search-all reliably improves at zero cost, while one-hundredth and one-tenth of the workload are inconclusive.",
       "status": "numerical"
     },
     {
@@ -73,7 +73,64 @@
       "passed": true,
       "scope": "Forty title-normalized product decks from one frozen Shopify collection, 24 used for calibration and 16 held out, evaluated across three registered declared real-dollar inspection-cost scenarios. Search-all opens every card and pays every declared inspection cost. The post-collection identity revision limits external interpretation but does not alter the registered held-out calculation.",
       "site_visible": true,
-      "statement": "In an exploratory frozen Shopify seller-deck replay built with a post-collection title-identity revision, adaptive recalled search reliably improves held-out total cost over costed search-all in the registered long-horizon scenario, but not in the two lower-cost scenarios.",
+      "statement": "In an exploratory frozen Shopify seller-deck replay built with a post-collection title-identity revision, adaptive recalled search reliably improves held-out normalized total cost over costed search-all in the registered long-horizon scenario, but not in the two lower-cost scenarios.",
+      "status": "numerical"
+    },
+    {
+      "detail": "Check tuned depth, paired intervals and first-scenario USD sign reversal.",
+      "expected": true,
+      "id": "UCP-DEPTH-CONTROL-001",
+      "limitations": [
+        "Post hoc comparison. Intervals spanning zero do not demonstrate equivalence.",
+        "Scenario costs are modeled. USD means do not measure checkout spend."
+      ],
+      "observed": true,
+      "passed": true,
+      "scope": "Exploratory comparisons on the existing UCP split, equally weighted by SKU.",
+      "site_visible": true,
+      "statement": "Calibration selects two reveals in each scenario. All three paired normalized intervals against that rule contain zero. In catalog expansion the adaptive mean is lower than exhaustive search in normalized units and higher in USD. Against fixed depth, dollar intervals favor adaptive at low cost, cross zero at the middle cost and favor fixed at high cost.",
+      "status": "numerical"
+    },
+    {
+      "detail": "Largest dollar error across reconstructed fixed and full means.",
+      "expected": 1e-06,
+      "id": "UCP-IDENTITY-AUDIT-001",
+      "limitations": [
+        "Changes in cohort mix and merchant dependence prevent causal interpretation."
+      ],
+      "observed": 3.979039320256561e-13,
+      "passed": true,
+      "scope": "Post hoc SKU-level sensitivity, without product validation.",
+      "site_visible": false,
+      "statement": "Two-seller and exhaustive dollar costs reconcile under the original grouping.",
+      "status": "numerical"
+    },
+    {
+      "detail": "Six archived retrieval checks, with no policy scores.",
+      "expected": true,
+      "id": "UCP-PILOT-001",
+      "limitations": [
+        "No confirmed cohorts, customer savings or observed billing."
+      ],
+      "observed": true,
+      "passed": true,
+      "scope": "Retrieval checks on selected books only.",
+      "site_visible": false,
+      "statement": "Six catalog pilots reconcile with archived measurements. The last four yielded 52 variants with no joint new-condition and single-pack signal.",
+      "status": "numerical"
+    },
+    {
+      "detail": "Check reversal counts and reconcile exact dollar gaps.",
+      "expected": true,
+      "id": "UCP-DELETION-001",
+      "limitations": [
+        "Adversarial deletion of groups cannot correct the prices of retained offers."
+      ],
+      "observed": true,
+      "passed": true,
+      "scope": "Fixed two-seller cap versus exhaustive dollar cost with uniform first pairs.",
+      "site_visible": false,
+      "statement": "A strict reversal at the middle fee requires at least 170 whole codes, or 208 if only flagged codes may be removed.",
       "status": "numerical"
     }
   ]

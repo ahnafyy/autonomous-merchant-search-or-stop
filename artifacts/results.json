@@ -1,5 +1,140 @@
 {
   "empirical_claims_ready": false,
+  "identity_audit": {
+    "deletion": [
+      {
+        "cap_minus_exhaustive_usd": 7.326608040945296,
+        "fee_usd": 2.52275,
+        "minimum_flagged_removed": null,
+        "minimum_removed": 252
+      },
+      {
+        "cap_minus_exhaustive_usd": -2.5638908815056536,
+        "fee_usd": 10.21,
+        "minimum_flagged_removed": 208,
+        "minimum_removed": 170
+      },
+      {
+        "cap_minus_exhaustive_usd": -22.306933707615098,
+        "fee_usd": 25.555,
+        "minimum_flagged_removed": null,
+        "minimum_removed": 953
+      }
+    ],
+    "edition_pilot": {
+      "calls": 20,
+      "counts": {
+        "9780143127741": 4,
+        "9780143130727": 4,
+        "9780735211292": 4,
+        "9780743273565": 4
+      },
+      "explicit_codes": 0,
+      "median_ms": 286.58,
+      "refusals": 0,
+      "success": 20,
+      "variants": 17,
+      "with_binding": 4
+    },
+    "flagged": 950,
+    "most_common_strict_seller_set": 29,
+    "screens": {
+      "all": {
+        "exact": 8.217252178743456,
+        "extra": 1.286610806523913,
+        "fee": 8.349041001125611,
+        "high": 11.69924078431868,
+        "low": 6.226499199310257,
+        "n": 1381,
+        "raw_all": 393.2538241784766,
+        "raw_two": 403.995790554636
+      },
+      "exact_title": {
+        "exact": 0.3332986111111096,
+        "extra": 1.0212765957446808,
+        "fee": 0.3541243489583333,
+        "high": 0.974406887755102,
+        "low": 0.0,
+        "n": 47,
+        "raw_all": 109.28744680851064,
+        "raw_two": 109.64910571808511
+      },
+      "no_disjoint": {
+        "exact": 9.797130326690889,
+        "extra": 1.1490001104850294,
+        "fee": 10.11244433379649,
+        "high": 21.01377167648086,
+        "low": 3.2893681605162417,
+        "n": 431,
+        "raw_all": 1225.369984532096,
+        "raw_two": 1236.9891841889018
+      }
+    },
+    "split_pilots": {
+      "books-03": {
+        "billing_usd": null,
+        "both": 0,
+        "calls": 25,
+        "candidates": 25,
+        "median_ms": 272.47,
+        "new": 0,
+        "refusals": 0,
+        "single": 0,
+        "success": 25,
+        "variants": 25,
+        "with_binding": 10
+      },
+      "books-04": {
+        "billing_usd": null,
+        "both": 0,
+        "calls": 12,
+        "candidates": 12,
+        "median_ms": 492.47499999999997,
+        "new": 0,
+        "refusals": 0,
+        "single": 0,
+        "success": 12,
+        "variants": 12,
+        "with_binding": 6
+      },
+      "books-05": {
+        "billing_usd": null,
+        "both": 0,
+        "calls": 4,
+        "candidates": 3,
+        "median_ms": 304.745,
+        "new": 0,
+        "refusals": 0,
+        "single": 0,
+        "success": 4,
+        "variants": 4,
+        "with_binding": 1
+      },
+      "books-06": {
+        "billing_usd": null,
+        "both": 0,
+        "calls": 10,
+        "candidates": 9,
+        "median_ms": 304.24,
+        "new": 0,
+        "refusals": 0,
+        "single": 0,
+        "success": 10,
+        "variants": 11,
+        "with_binding": 2
+      }
+    },
+    "title_pilot": {
+      "calls": 6,
+      "counts": {},
+      "explicit_codes": 0,
+      "median_ms": 680.78,
+      "refusals": 0,
+      "success": 6,
+      "variants": 58,
+      "with_binding": 0
+    }
+  },
   "pandora": {
     "candidate_price_samples_minor": [
       8500,
@@ -1223,7 +1358,7 @@
     ],
     "held_out_product_count": 1381,
     "held_out_replay_deck_count": 2595,
-    "independent_unit": "exact_normalized_model_title",
+    "independent_unit": "sku",
     "interpretation": "Multipliers scale the complete declared per-inspection cost while holding the dated provider-rate card and workload composition fixed.",
     "market_rate_multiplier_basis_points": [
       0,
@@ -1288,103 +1423,103 @@
           "observation_date": "2026-09-14"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 366,
           "observation_date": "2026-09-15"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 427,
           "observation_date": "2026-09-17"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
+          "call_count_source": "unique_observation_domains_lower_bound",
           "merchant_probe_calls": 486,
           "observation_date": "2026-09-18"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 415,
           "observation_date": "2026-09-19"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 218,
           "observation_date": "2026-09-20"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 370,
           "observation_date": "2026-09-21"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 447,
           "observation_date": "2026-09-22"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 386,
           "observation_date": "2026-09-23"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 364,
           "observation_date": "2026-09-24"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 438,
           "observation_date": "2026-09-25"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 332,
           "observation_date": "2026-09-26"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 437,
           "observation_date": "2026-09-27"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 321,
           "observation_date": "2026-09-28"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 373,
           "observation_date": "2026-09-29"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 486,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 339,
           "observation_date": "2026-09-30"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 485,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 483,
           "observation_date": "2026-10-01"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 485,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 367,
           "observation_date": "2026-10-02"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 484,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 345,
           "observation_date": "2026-10-03"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 484,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 408,
           "observation_date": "2026-10-04"
         },
         {
-          "call_count_source": "manifest.merchants_probed",
-          "merchant_probe_calls": 484,
+          "call_count_source": "unique_observation_domains_lower_bound",
+          "merchant_probe_calls": 434,
           "observation_date": "2026-10-05"
         }
       ],
@@ -1400,8 +1535,8 @@
           "cost_per_merchant_probe_minor": 252.275,
           "cost_per_merchant_probe_usd": 2.52275,
           "cost_scenario": "catalog_expansion",
-          "total_cost_minor": 3995279.175,
-          "total_cost_usd": 39952.79175
+          "total_cost_minor": 3501829.275,
+          "total_cost_usd": 35018.29275
         },
         {
           "cost_components_minor_per_probe": {
@@ -1413,8 +1548,8 @@
           "cost_per_merchant_probe_minor": 1021.0,
           "cost_per_merchant_probe_usd": 10.21,
           "cost_scenario": "agentic_review_2m",
-          "total_cost_minor": 16169577.0,
-          "total_cost_usd": 161695.77
+          "total_cost_minor": 14172501.0,
+          "total_cost_usd": 141725.01
         },
         {
           "cost_components_minor_per_probe": {
@@ -1426,12 +1561,12 @@
           "cost_per_merchant_probe_minor": 2555.5,
           "cost_per_merchant_probe_usd": 25.555,
           "cost_scenario": "long_horizon_research_5m",
-          "total_cost_minor": 40471453.5,
-          "total_cost_usd": 404714.535
+          "total_cost_minor": 35472895.5,
+          "total_cost_usd": 354728.955
         }
       ],
       "status": "declared_historical_cost_overlay",
-      "total_merchant_probe_calls": 15837
+      "total_merchant_probe_calls": 13881
     },
     "excluded_dates": {
       "2026-09-16": {
@@ -1474,6 +1609,299 @@
     "pandora_replay": {
       "calibration_product_count": 2072,
       "calibration_replay_deck_count": 4016,
+      "controls": [
+        {
+          "arms": {
+            "adaptive": {
+              "normalized": 1.07294060732232,
+              "reveals": 2.3530039553233797,
+              "usd": 406.9367130865728
+            },
+            "first": {
+              "ci": [
+                -1.5129079056151926,
+                -1.0278941482302435
+              ],
+              "delta": -1.2600621308495654,
+              "normalized": 2.3330027381718854,
+              "reveals": 1.0,
+              "usd": 508.3165982498449,
+              "usd_ci": [
+                -132.53614491444438,
+                -74.7981024990518
+              ]
+            },
+            "fixed": {
+              "ci": [
+                -0.01265261171005136,
+                0.026372342166639376
+              ],
+              "delta": 0.004907225734640086,
+              "normalized": 1.06803338158768,
+              "reveals": 2.0,
+              "usd": 409.041290554636,
+              "usd_ci": [
+                -4.4763446261461475,
+                -0.7014393029730187
+              ]
+            },
+            "oracle": {
+              "ci": [
+                0.18878486887620247,
+                0.26355071492948356
+              ],
+              "delta": 0.22252672886823266,
+              "normalized": 0.8504138784540873,
+              "reveals": 1.755596161195591,
+              "usd": 397.87812570137226,
+              "usd_ci": [
+                7.345025661722837,
+                11.433304532494555
+              ]
+            },
+            "random": {
+              "ci": [
+                -0.5298711976712615,
+                -0.3545990031459704
+              ],
+              "delta": -0.44089596016459165,
+              "normalized": 1.5138365674869116,
+              "reveals": 2.1424362521982,
+              "usd": 440.5159386479669,
+              "usd_ci": [
+                -45.447189914172405,
+                -23.449321380086236
+              ]
+            },
+            "search_all": {
+              "ci": [
+                -0.1653110084284997,
+                -0.018752811239419537
+              ],
+              "delta": -0.0847405754836319,
+              "normalized": 1.157681182805952,
+              "reveals": 3.286610806523913,
+              "usd": 401.54512159063484,
+              "usd_ci": [
+                3.676452176406599,
+                7.763131297627642
+              ]
+            },
+            "threshold": {
+              "ci": [
+                -0.12674505215207355,
+                0.0025331885311665786
+              ],
+              "delta": -0.05545777759968051,
+              "normalized": 1.1283983849220005,
+              "reveals": 2.7735687275151433,
+              "usd": 403.68775206077663,
+              "usd_ci": [
+                2.2190653122593305,
+                4.474343369858671
+              ]
+            }
+          },
+          "clusters": 1381,
+          "fixed_k": 2,
+          "scenario": "catalog_expansion",
+          "threshold_bp": 8500
+        },
+        {
+          "arms": {
+            "adaptive": {
+              "normalized": 2.077453982929044,
+              "reveals": 2.015823161270301,
+              "usd": 424.7840672131993
+            },
+            "first": {
+              "ci": [
+                -1.043682911555353,
+                -0.4446654644198981
+              ],
+              "delta": -0.7409835258698867,
+              "normalized": 2.818437508798931,
+              "reveals": 1.0,
+              "usd": 516.0038482498447,
+              "usd_ci": [
+                -120.33448574079353,
+                -63.93201989802075
+              ]
+            },
+            "fixed": {
+              "ci": [
+                -0.017950556485965708,
+                0.09546064766192014
+              ],
+              "delta": 0.03855106008727249,
+              "normalized": 2.0389029228417717,
+              "reveals": 2.0,
+              "usd": 424.41579055463586,
+              "usd_ci": [
+                -0.05264419438122877,
+                0.9554596231595449
+              ]
+            },
+            "oracle": {
+              "ci": [
+                0.436501395388436,
+                0.7615370949020954
+              ],
+              "delta": 0.5802419481851953,
+              "normalized": 1.497212034743849,
+              "reveals": 1.4893692961736953,
+              "usd": 410.26669637864484,
+              "usd_ci": [
+                11.855320640883091,
+                19.090441610849606
+              ]
+            },
+            "random": {
+              "ci": [
+                -0.7170374290279448,
+                -0.3685616268393762
+              ],
+              "delta": -0.5287270814444742,
+              "normalized": 2.6061810643735184,
+              "reveals": 2.142900137064239,
+              "usd": 456.8341811101339,
+              "usd_ci": [
+                -44.29308114914141,
+                -21.546395430329945
+              ]
+            },
+            "search_all": {
+              "ci": [
+                -1.129647880388255,
+                -0.5235730843284552
+              ],
+              "delta": -0.7908584773088325,
+              "normalized": 2.8683124602378767,
+              "reveals": 3.286610806523913,
+              "usd": 426.81012051308534,
+              "usd_ci": [
+                -4.766326886357289,
+                2.467163428631958
+              ]
+            },
+            "threshold": {
+              "ci": [
+                -0.7915836315568684,
+                -0.25155267204963394
+              ],
+              "delta": -0.4920095513418099,
+              "normalized": 2.569463534270854,
+              "reveals": 2.7247831252945303,
+              "usd": 424.8801599883765,
+              "usd_ci": [
+                -1.819134118938275,
+                2.2185581635836367
+              ]
+            }
+          },
+          "clusters": 1381,
+          "fixed_k": 2,
+          "scenario": "agentic_review_2m",
+          "threshold_bp": 9750
+        },
+        {
+          "arms": {
+            "adaptive": {
+              "normalized": 4.091580298515328,
+              "reveals": 1.8579891641667527,
+              "usd": 460.60743321027735
+            },
+            "first": {
+              "ci": [
+                -0.13225892525046806,
+                0.808116964567515
+              ],
+              "delta": 0.30413611564283016,
+              "normalized": 3.7874441828724974,
+              "reveals": 1.0,
+              "usd": 531.3488482498448,
+              "usd_ci": [
+                -101.5812999837288,
+                -44.75470568256253
+              ]
+            },
+            "fixed": {
+              "ci": [
+                -0.03788894991289635,
+                0.28179155555259433
+              ],
+              "delta": 0.11466402752642502,
+              "normalized": 3.9769162709889025,
+              "reveals": 2.0,
+              "usd": 455.1057905546362,
+              "usd_ci": [
+                2.951399318126961,
+                8.570984253236952
+              ]
+            },
+            "oracle": {
+              "ci": [
+                1.0815997521845648,
+                1.9059115887750326
+              ],
+              "delta": 1.4573900674158895,
+              "normalized": 2.634190231099438,
+              "reveals": 1.2792198616714368,
+              "usd": 431.2745614894386,
+              "usd_ci": [
+                25.40205081882949,
+                34.399098995149785
+              ]
+            },
+            "random": {
+              "ci": [
+                -1.1551767305642584,
+                -0.32214992117143415
+              ],
+              "delta": -0.6950201979548298,
+              "normalized": 4.786600496470157,
+              "reveals": 2.1410272311012264,
+              "usd": 488.95637350337427,
+              "usd_ci": [
+                -40.90625141248725,
+                -17.97884505149959
+              ]
+            },
+            "search_all": {
+              "ci": [
+                -3.032970954007141,
+                -1.5116848263309512
+              ],
+              "delta": -2.1914301294213887,
+              "normalized": 6.283010427936716,
+              "reveals": 3.286610806523913,
+              "usd": 477.2431633391954,
+              "usd_ci": [
+                -20.656695469014036,
+                -11.473589768456415
+              ]
+            },
+            "threshold": {
+              "ci": [
+                -0.13225892525046806,
+                0.808116964567515
+              ],
+              "delta": 0.30413611564283016,
+              "normalized": 3.7874441828724974,
+              "reveals": 1.0,
+              "usd": 531.3488482498448,
+              "usd_ci": [
+                -101.5812999837288,
+                -44.75470568256253
+              ]
+            }
+          },
+          "clusters": 1381,
+          "fixed_k": 2,
+          "scenario": "long_horizon_research_5m",
+          "threshold_bp": 10000
+        }
+      ],
       "cost_results": [
         {
           "adaptive_continue_state_count": 261,
@@ -1613,7 +2041,7 @@
       },
       "held_out_product_count": 1381,
       "held_out_replay_deck_count": 2595,
-      "independent_unit": "exact_normalized_model_title",
+      "independent_unit": "sku",
       "observation_dates": [
         "2026-09-03",
         "2026-09-04",

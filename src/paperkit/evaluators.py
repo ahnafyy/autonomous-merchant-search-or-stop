@@ -308,3 +308,90 @@ def evaluate_ucp_panel_quality(results: dict[str, Any], claim: Claim) -> ClaimEv
             "common-mode retrieval discontinuities from offer outcomes."
         ),
     )
+
+def evaluate_fixed_depth(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:
+    replay = results["ucp_direct_panels"].get("pandora_replay", {})
+    rows = replay.get("controls", [])
+    costs = replay.get("cost_results", [])
+    matches = len(rows) == len(costs) == 3 and all(
+        row["scenario"] == cost["cost_scenario"]
+        and row["clusters"] == replay["held_out_product_count"]
+        and row["fixed_k"] == 2
+        and row["arms"]["fixed"]["delta"] > 0
+        and row["arms"]["fixed"]["ci"][0] <= 0 <= row["arms"]["fixed"]["ci"][1]
+        for row, cost in zip(rows, costs, strict=True)
+    )
+    reversal = bool(rows) and (
+        rows[0]["arms"]["search_all"]["delta"] < 0
+        and rows[0]["arms"]["adaptive"]["usd"] > rows[0]["arms"]["search_all"]["usd"]
+    )
+    dollar_pattern = len(rows) == 3 and (
+        rows[0]["arms"]["fixed"]["usd_ci"][1] < 0
+        and rows[1]["arms"]["fixed"]["usd_ci"][0] <= 0 <= rows[1]["arms"]["fixed"]["usd_ci"][1]
+        and rows[2]["arms"]["fixed"]["usd_ci"][0] > 0
+    )
+    return ClaimEvaluation(
+        passed=matches and reversal and dollar_pattern,
+        observed=matches and reversal and dollar_pattern,
+        expected=True,
+        detail="Check tuned depth, paired intervals and first-scenario USD sign reversal.",
+    )
+
+
+def evaluate_identity_audit(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:
+    """Reconcile legacy means, without requiring a particular sensitivity direction."""
+    audit = results["identity_audit"]
+    base = audit["screens"]["all"]
+    replay = results["ucp_direct_panels"]["pandora_replay"]
+    controls = replay["controls"]
+    errors = []
+    for scenario, c in zip(replay["cost_results"], controls, strict=True):
+        fee = scenario["inspection_cost_usd"]
+        if c["fixed_k"] != 2 or c["scenario"] != scenario["cost_scenario"]:
+            raise ValueError("control differs from two-inspection audit")
+        errors.extend([
+            abs(c["arms"]["fixed"]["usd"] - base["raw_two"] - 2 * fee),
+            abs(c["arms"]["search_all"]["usd"] - base["raw_all"] - (2+base["extra"]) * fee),
+        ])
+    error = max(errors)
+    passed = (base["n"] == replay["held_out_product_count"]
+              and audit["flagged"] + audit["screens"]["no_disjoint"]["n"] == base["n"]
+              and error <= claim.tolerance)
+    return ClaimEvaluation(passed, error, claim.tolerance,
+                           "Largest dollar error across reconstructed fixed and full means.")
+
+
+def evaluate_catalog_pilots(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:
+    data = results["identity_audit"]
+    a, b = data["title_pilot"], data["edition_pilot"]
+    later = list(data["split_pilots"].values())
+    ok = (
+        len(later) == 4
+        and all(x["success"] == x["calls"] and x["refusals"] == 0 for x in (a, b, *later))
+        and sum(x["calls"] for x in (a, b, *later)) == 77
+        and b["with_binding"] <= sum(b["counts"].values()) <= b["variants"]
+        and all(x["with_binding"] <= x["candidates"] <= x["variants"] for x in later)
+        and sum(x["variants"] for x in later) == 52
+        and sum(x["candidates"] for x in later) == 49
+        and all(x["both"] == 0 and x["billing_usd"] is None for x in later)
+    )
+    return ClaimEvaluation(ok, ok, True, "Six archived retrieval checks, with no policy scores.")
+
+
+def evaluate_deletion(results: dict[str, Any], claim: Claim) -> ClaimEvaluation:
+    audit = results["identity_audit"]
+    screen = audit["screens"]["all"]
+    scenarios = results["ucp_direct_panels"]["pandora_replay"]["cost_results"]
+    rows = audit["deletion"]
+    ok = (
+        [row["fee_usd"] for row in rows] == [c["inspection_cost_usd"] for c in scenarios]
+        and [row["minimum_removed"] for row in rows] == [252, 170, 953]
+        and [row["minimum_flagged_removed"] for row in rows] == [None, 208, None]
+        and rows[1]["fee_usd"] == 10.21
+        and all(
+            abs(row["cap_minus_exhaustive_usd"]
+                - screen["extra"] * (screen["exact"] - row["fee_usd"])) <= claim.tolerance
+            for row in rows
+        )
+    )
+    return ClaimEvaluation(ok, ok, True, "Check reversal counts and reconcile exact dollar gaps.")

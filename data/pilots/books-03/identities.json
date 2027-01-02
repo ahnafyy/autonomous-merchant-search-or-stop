@@ -1,0 +1,752 @@
+[
+  {
+    "domain": "massivebookshop.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://massivebookshop.com/products/9780399590528",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "26cce45e89b83d80a174e74bda36f1c8d22a56650ece19d77d3443db0fe190ea",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780399590528",
+    "packet_id": "f3d93ad88e30dc5256d9b7e7d75982c0af51c9c360ec269284e4fdcdbd822025",
+    "publisher": "https://www.penguinrandomhouse.com/books/550168/educated-by-tara-westover/"
+  },
+  {
+    "domain": "massivebookshop.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://massivebookshop.com/products/9781451648539",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "d0bd93a00cad6a1271faa1e65834ffd7f9b17d27dee0933ac12e15009fa8281c",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781451648539",
+    "packet_id": "bdc39b5aca1d1af136c84f8474eb90ff855863d10c14191e4d04edfa5de7fa3a",
+    "publisher": "https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781451648539"
+  },
+  {
+    "domain": "massivebookshop.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://massivebookshop.com/products/9781603580557",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "94c2e6121a0a0e7838223b7f71d2d97c811e78c6065f5a868fe85d2d55aeba7b",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781603580557",
+    "packet_id": "ec04576297a680ba2da51b4b8b1208e021c73bbc0a52861064fd9fa4b68bf2ec",
+    "publisher": "https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/"
+  },
+  {
+    "domain": "massivebookshop.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://massivebookshop.com/products/9780593652886",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "c26502b69495a6da5acbb30f1fe9d41cdb0a56da92008432a5dfaa8ab3b0f11b",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780593652886",
+    "packet_id": "40514a005aaa5e06803bae22eeb533eefbf803c27ce358562684c95abb16fac4",
+    "publisher": "https://www.penguinrandomhouse.com/books/717356/the-creative-act-by-rick-rubin/"
+  },
+  {
+    "domain": "massivebookshop.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://massivebookshop.com/products/9780525559498",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "f39ab1e87af670eb0001a08258e0eddc005090bd8db5eabac3bd9eedc96391ff",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780525559498",
+    "packet_id": "fc748d019dfcb5e5697504e9bfb1905489113ae566f3a004b4f7d7e9d1e2291c",
+    "publisher": "https://www.penguinrandomhouse.com/books/575653/the-midnight-library-a-gma-book-club-pick-by-matt-haig/9780525559498/"
+  },
+  {
+    "domain": "pastforward.org",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://pastforward.org/products/educated-a-memoir-9780399590528",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "a6bc4150f5f225e124d5b1519bf1b3c2f0b10d16ae3112b9e1bcaf51a1bf5ff1",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780399590528",
+    "packet_id": "504f28130cde58467e85ba9cf20d378dc366892202d8f5df7118a8fe5d82897f",
+    "publisher": "https://www.penguinrandomhouse.com/books/550168/educated-by-tara-westover/"
+  },
+  {
+    "domain": "pastforward.org",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://pastforward.org/products/steve-jobs-9781451648539",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "f9d7c97d189690a6224e98e9228cb37b0b72db6f1ef7c5a815f41cecb818beb0",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781451648539",
+    "packet_id": "299c9891a624fc47fde1dfa18d08f530dcc3de7d2d8cc2aa9103e68465c588f9",
+    "publisher": "https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781451648539"
+  },
+  {
+    "domain": "pastforward.org",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://pastforward.org/products/thinking-in-systems-a-primer-9781603580557",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "a2e8e307b4461ddd39e49963f1a5ad020c08f771bf4164c9835a33b60169b549",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781603580557",
+    "packet_id": "409fd6c1861be0ca6b170ddd98372a82c82af7e17a1b24b31703cd2903cb0ab6",
+    "publisher": "https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/"
+  },
+  {
+    "domain": "pastforward.org",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://pastforward.org/products/the-creative-act-a-way-of-being-9780593652886",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "7e6f77f0a394c58748434102839a82c0a7b9a56c03963f3da430869dc14d06ad",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780593652886",
+    "packet_id": "3ea99f4fe98779b195c6d8bed7421725ff841a6b291da381c17648e4ef07d52d",
+    "publisher": "https://www.penguinrandomhouse.com/books/717356/the-creative-act-by-rick-rubin/"
+  },
+  {
+    "domain": "pastforward.org",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://pastforward.org/products/the-midnight-library-9780525559498",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "5e5a9bdc38d5068172949febb01ce8ac137726f33ee67d3e9cc9903f97a5aaaa",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780525559498",
+    "packet_id": "a3465cb87f89b59bf7128c09ed04585b17ce08d66aa3a0d70d30fc8dfbecdde8",
+    "publisher": "https://www.penguinrandomhouse.com/books/575653/the-midnight-library-a-gma-book-club-pick-by-matt-haig/9780525559498/"
+  },
+  {
+    "domain": "whiterainbookhouse.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://www.whiterainbookhouse.com/products/educated-tara-westover-9780399590528",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "f333fb4dc5e70cf1dd822faec5300518f7aebea04472c3d27e661d931c18af3b",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780399590528",
+    "packet_id": "e1f1265dcd2a7acae14d25f60873f1826c3131caea553f9ea5b413c3677214c9",
+    "publisher": "https://www.penguinrandomhouse.com/books/550168/educated-by-tara-westover/"
+  },
+  {
+    "domain": "whiterainbookhouse.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://www.whiterainbookhouse.com/products/steve-jobs-walter-isaacson-9781451648539",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "e91e5d29d24fccf9cf03f6e9398d7504639ec178eb30caa2bcea3bd32e9ddb40",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781451648539",
+    "packet_id": "97f23b4f84a7d4da24916385fea91d2b40b69babf07291f5ce3120535dc6f7b7",
+    "publisher": "https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781451648539"
+  },
+  {
+    "domain": "whiterainbookhouse.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://www.whiterainbookhouse.com/products/thinking-in-systems-donella-meadows-9781603580557",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "c38f833a6c5d655453b1a373fa785848382b65f340d52eb572ec926432f6a3f0",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781603580557",
+    "packet_id": "3be269a55ff54fc27b610739b3a5270a76d3d145f971a9e105dfd22723f46239",
+    "publisher": "https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/"
+  },
+  {
+    "domain": "whiterainbookhouse.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://www.whiterainbookhouse.com/products/the-creative-act-rick-rubin-9780593652886",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "79ed79629ff4a00e80e9fd1708f2ee1412b3521f02e41bc77b541ab33d9a750a",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780593652886",
+    "packet_id": "43ee7c1e2998b3c41007f0ae386e3ef14d38ae778bb34f16dd9da2a9ed3f4dc3",
+    "publisher": "https://www.penguinrandomhouse.com/books/717356/the-creative-act-by-rick-rubin/"
+  },
+  {
+    "domain": "whiterainbookhouse.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://www.whiterainbookhouse.com/products/the-midnight-library-matt-haig-9780525559498",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "37a1f680f4cf7ed11044f478c183224abd303128e797b7696a4a479ce468fce8",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780525559498",
+    "packet_id": "9550c1295fe09fe0366cfceee626efcc791ec77b3e7fa322d01a030b929bb913",
+    "publisher": "https://www.penguinrandomhouse.com/books/575653/the-midnight-library-a-gma-book-club-pick-by-matt-haig/9780525559498/"
+  },
+  {
+    "domain": "surprisecastle.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": null,
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "18c8955476fbe9d91804a16dba4f631e8761e78e53d11a8af3b75c364153af19",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780399590528",
+    "packet_id": "fbd81770f0f94a269d226239aea1895d4eff9c5a33310d04e6e0f8888a3e73a3",
+    "publisher": "https://www.penguinrandomhouse.com/books/550168/educated-by-tara-westover/"
+  },
+  {
+    "domain": "surprisecastle.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": null,
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "2c5fedc88fcd38aff006ca56e96523a0507d182edfe93b63fb3dd02341c4779c",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781451648539",
+    "packet_id": "e557d43b1be5b3a71194750226b31302011c9402630f88b9386864dec4fcb32f",
+    "publisher": "https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781451648539"
+  },
+  {
+    "domain": "surprisecastle.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": null,
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "6d99cfec84e4dc8b72ae281460673545e626f8a68fd1e123939d15fbaf06e3fd",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781603580557",
+    "packet_id": "c969088e8f8c07c8537456da710b6c0c6bdb666423b38fbe19a6aff4bfeaa965",
+    "publisher": "https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/"
+  },
+  {
+    "domain": "surprisecastle.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": null,
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "ded85245ee54a8bfd23aec3f20d379f10ced945c422a92c7d722f334418049bd",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780593652886",
+    "packet_id": "854db26696923bc769c4aa65fa4258ad087f0488b68324eb739cd19df637b4c4",
+    "publisher": "https://www.penguinrandomhouse.com/books/717356/the-creative-act-by-rick-rubin/"
+  },
+  {
+    "domain": "surprisecastle.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": null,
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "c7daf4ba424e44cce59bc6ccaf10f2706d06d1f211cfe76d50cc680ac7f457ae",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780525559498",
+    "packet_id": "c7fb46e6db7c0f469030e2e7f00fa17a6c2136a1914e036fe11e382e57def394",
+    "publisher": "https://www.penguinrandomhouse.com/books/575653/the-midnight-library-a-gma-book-club-pick-by-matt-haig/9780525559498/"
+  },
+  {
+    "domain": "booksby.splitshops.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://booksby.splitshops.com/products/educated-a-memoir-paperback",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "488792bb97596a90dbd8f35694fe33be669ac4626357fe94545889fdb8a4e99b",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780399590528",
+    "packet_id": "33e68b34ba8e71e0c187596d2fe8d1014c91ec0039150c460038515d60196ce0",
+    "publisher": "https://www.penguinrandomhouse.com/books/550168/educated-by-tara-westover/"
+  },
+  {
+    "domain": "booksby.splitshops.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://booksby.splitshops.com/products/steve-jobs-hardcover",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "0a2b25f0a48b6927e02995ed2af6cd4cebe394801cf241f3927d839fa96784fd",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781451648539",
+    "packet_id": "d1dac4388782c0a626c85dea9dbf379404fbfa98592339fee06754bfaf98691c",
+    "publisher": "https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781451648539"
+  },
+  {
+    "domain": "booksby.splitshops.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://booksby.splitshops.com/products/thinking-in-systems-international-bestseller-paperback",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "e76974d0547d5518f56943cdad65ea63a0663aaa3cbf5c4260a098eb760d56c6",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9781603580557",
+    "packet_id": "f63d56a865b18d11b538fe4c0b606403427a825f923c111e1ad2c09ba65b8f4a",
+    "publisher": "https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/"
+  },
+  {
+    "domain": "booksby.splitshops.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://booksby.splitshops.com/products/the-creative-act-a-way-of-being-hardcover",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "39c2a1a12366bd81aa222a2dcebe5b04d84072390a8522f5b98e864371f51519",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780593652886",
+    "packet_id": "4536f342223068e378cd455d10e59f98b253a368210dea409dafb9eebb20083e",
+    "publisher": "https://www.penguinrandomhouse.com/books/717356/the-creative-act-by-rick-rubin/"
+  },
+  {
+    "domain": "booksby.splitshops.com",
+    "facts": {
+      "additional_isbn": false,
+      "author_in_metadata": false,
+      "description_has_binding": false,
+      "description_has_isbn": false,
+      "description_present": false,
+      "explicit_new": false,
+      "explicit_single": false,
+      "format_or_condition_warning": false,
+      "listing": "https://booksby.splitshops.com/products/the-midnight-library-paperback",
+      "only_variant_in_result": true,
+      "option_count": 1,
+      "other_binding_in_description": false,
+      "other_pack": false
+    },
+    "fingerprint": "0e684464ba81f964568f015c85bd997e2b8601ed4239bfd87a03e382f3d970f5",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780525559498",
+    "packet_id": "3a76f492a794ed3fd22e6e0dfd6a8869c7a3f485fe8a125c52288c857f65ce58",
+    "publisher": "https://www.penguinrandomhouse.com/books/575653/the-midnight-library-a-gma-book-club-pick-by-matt-haig/9780525559498/"
+  }
+]

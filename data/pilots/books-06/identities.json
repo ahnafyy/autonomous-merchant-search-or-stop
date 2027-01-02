@@ -1,0 +1,145 @@
+[
+  {
+    "domain": "1",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": false
+    },
+    "isbn": "9781950968312",
+    "ordinal": 0,
+    "packet_id": "dbd9e4c22e2a0829deb1a460c3b88e587dff12d06fa33fa8c3645df5aef52c5d"
+  },
+  {
+    "domain": "1",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": true
+    },
+    "isbn": "9781950968312",
+    "ordinal": 1,
+    "packet_id": "811f889ca038ebccfc450fddfe18dc5fa575b88f43507f6d24c074dd8736030d"
+  },
+  {
+    "domain": "1",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": false
+    },
+    "isbn": "9781950968879",
+    "ordinal": 2,
+    "packet_id": "f4fde2ea5281b3d7c9948dc3199dc57970d89a45687faf3a293f0b6723cec519"
+  },
+  {
+    "domain": "2",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": false
+    },
+    "isbn": "9781950968312",
+    "ordinal": 3,
+    "packet_id": "b34edb51fa84cbfea08265c9754c408afbcd9d4f37d31683114f52282b188c0e"
+  },
+  {
+    "domain": "2",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": false
+    },
+    "isbn": "9781950968879",
+    "ordinal": 4,
+    "packet_id": "d71fbf390aa2ab8a8ecb95d857cbf694db545f403a011913505df195d4d9fa0e"
+  },
+  {
+    "domain": "3",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": false
+    },
+    "isbn": "9781950968312",
+    "ordinal": 5,
+    "packet_id": "0b9c3ad1c170ddf81a99fd3cde1c45c3cc93c5e65612cfba7d90361025f50a27"
+  },
+  {
+    "domain": "3",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": false
+    },
+    "isbn": "9781950968879",
+    "ordinal": 6,
+    "packet_id": "dc393f18b57bf25d941190f540757a7e49196a004a169426052fe46f39d10948"
+  },
+  {
+    "domain": "4",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": false
+    },
+    "isbn": "9781950968312",
+    "ordinal": 7,
+    "packet_id": "c7cfc481a23d65a853ecc662368981a3312033aa473ded6bb5bf785b39f0b6b9"
+  },
+  {
+    "domain": "4",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": false
+    },
+    "isbn": "9781950968879",
+    "ordinal": 8,
+    "packet_id": "534b78e86ee9972eb28ec997a9e1689950090da467729981cd186e87e4ace63e"
+  },
+  {
+    "domain": "5",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": true
+    },
+    "isbn": "9781950968312",
+    "ordinal": 9,
+    "packet_id": "30615c53452d302f50c6f15e5aa0e1942f2eb6e5c229a8e5ab335e94bac646e7"
+  },
+  {
+    "domain": "5",
+    "facts": {
+      "explicit_new": false,
+      "explicit_single": false
+    },
+    "flags": {
+      "binding_agrees": true
+    },
+    "isbn": "9781950968879",
+    "ordinal": 10,
+    "packet_id": "3e8233969fe8b8922aa8957f186a56ba1dd284e9a2387450478a150fdb534bfe"
+  }
+]

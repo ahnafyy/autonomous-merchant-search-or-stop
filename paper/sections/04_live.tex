@@ -1,0 +1,199 @@
+\section{Can the agent predict when a third quote pays?}
+\label{sec:live-results}
+
+This retrospective analysis uses historical USD catalog prices.
+Earlier inspection of the data, including ties and price differences,
+informed the design. The records do not establish US deliverability.
+
+\paragraph{From product codes to seller groups.}
+Of 1,381 historical evaluation codes, 950 had a same-day pair with no
+shared reference-title words. A matching screen recovered 47 equal titles
+after normalization, 42 further groups allowing wording differences and
+six compatible subsets. The screen checked numbers and variant indicators
+before accepting substantial word overlap. Requiring that each selected
+merchant map the normalized title to a single observed code left 37.
+Product reference review set aside two preorders, two name-only cases,
+two quantity ambiguities and one brand ambiguity. The remaining 30
+codes had corroborating product references. No reference independently
+verifies the historical variant price or ownership of all three sellers.
+
+\paragraph{Evaluation.}
+Use the earliest qualifying day per code and all six permutations of its
+three sellers. Each target is excluded entirely from its reference set.
+At the second quote, the agent uses only its first two prices and the
+other 29 products. We compare against always stopping after two and
+always inspecting all three. The first two inspection costs cancel within this serial comparison.
+The 180 orders are dependent transformations of 30 products.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Second quote & Orders & Forecast & Observed & Mean saving \\
+\midrule
+Equal & 122 & 5.1\% & 4.9\% & 112.80 \\
+Lower & 29 & 30.9\% & 10.3\% & 24.48 \\
+Higher & 29 & 10.1\% & 10.3\% & 24.48 \\
+\bottomrule
+\end{tabular}
+\caption{Probability of improving the incumbent and realized gross saving
+in cents from a third quote. Forecasts are averages of individual probabilities.}
+\end{table}
+
+The rule overpredicted improvements after a drop. Even after a tie, where
+the mean probability was close, it predicted 524.17 cents of gross saving
+against 112.80 observed. The mean squared probability error was 0.0749.
+When the first two prices differ, exchanging their order leaves the actual
+minimum and third price unchanged. Consequently the two unequal rows have
+identical realized outcomes under full permutation. Their forecasts differ
+because the estimator uses the opening price and direction. This suggests
+testing order-invariant conditioning before relying on the estimator.
+
+A deliberately simple benchmark predicts the improvement rate of the
+other 29 products without using the observed prices. The leave-one-product-out
+Brier score is 0.0635 for this constant forecast versus 0.0749 for the live
+rule (lower is better). The paired difference is 0.0115, with a conditional
+product-bootstrap interval of [0.0008, 0.0247]. The live rule predicts an
+average gross saving of 505.52 cents against 84.34 observed. Thus the
+history-conditioned estimator does not improve probability prediction on
+this development cohort. The interval holds cross-fitted forecasts fixed
+and does not address common merchants, dates or post hoc selection.
+
+\paragraph{Does a simpler forecast transfer better?}
+After observing these errors, we tested an alternative that treats the
+first two prices as an unordered pair. For each held-out code, compute
+the improvement frequency and mean gross saving in cents on the other
+codes. For each quantity, average the pooled estimate and the estimate
+among orders with the same tie status, with equal weights. Use the
+pooled estimate alone if the subgroup is empty. Dividing expected saving
+by a positive improvement probability gives the implied conditional
+saving. This removes opening-price scaling as well as direction, so we
+cannot attribute a change to either modification alone.
+
+On the 30 codes the revised mean forecast was 85.35 cents against 84.34
+observed. Its Brier score of 0.06375 improved on the original 0.07493
+but remained above the unconditional 0.06347. At the two-second fee
+below, it requested all 180 quotes and tied the calibrated cap. Even
+half of the smallest training mean exceeded the fee in every fold.
+The close agreement of average savings partly reflects pooling across
+overlapping training sets. It gives little evidence of discrimination
+between profitable and unprofitable calls.
+
+Repeating the fits on the broader 37-code screen and on the 94 of 95
+candidate codes with three sellers on their first eligible date gave
+revised Brier scores of 0.08229 and 0.06560, respectively, versus
+0.08790 and 0.06835 for the original rule. The remaining code had four
+sellers. Both broader screens include the 30 codes and relax identity
+checks. They measure sensitivity to inclusion. All results remain
+exploratory.
+
+\paragraph{Pricing a decision.}
+In a modeled two-second visible call we value time at \$25.81 per hour,
+using the \href{https://www.ftc.gov/system/files/ftc_gov/pdf/r311003consumerreviewstestimonialsfinalrulefrn.pdf}{US Federal Trade Commission's 2024 online review time valuation (pp.~139--140)}
+as a proxy. It does not measure willingness to pay for agent speed.
+A search charge of 0.50 cents, token cost of 0.01635 cents for 116 input
+and 17 output tokens, and application compute of about 0.00085 cents
+bring the marginal cost to 1.951 cents. These are scenario inputs.
+We charge visible delay once and avoid charging inference compute twice.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Scenario & Fee & Search share & vs. two & vs. three \\
+\midrule
+Background & 0.517 & 96.7\% & 83.84 & 0.017 \\
+Two seconds & 1.951 & 96.7\% & 82.46 & 0.065 \\
+Eight seconds & 6.255 & 91.7\% & 75.78 & -2.312 \\
+Thirty-two seconds & 23.472 & 78.9\% & 57.43 & -3.445 \\
+\bottomrule
+\end{tabular}
+\caption{One-step rule. Fees and mean net advantages are in cents per
+product. Positive differences favor the rule. The two benchmarks share
+the first two quotes and the same merchant order.}
+\end{table}
+
+At two seconds, only five products justified always adding the third quote
+on average over their orders. Across all products doing so saved 82.39
+cents relative to two. Removing the largest gain reduced this to 17.49
+cents. The median product lost the lookup fee. The live rule requested
+174 of 180 final quotes. Its advantage over searching all was just
+0.065 cents. At this fee, calibration on the other 29 products selects
+three inspections in every fold, so the same result applies against the
+calibrated cap. A conditional paired product-bootstrap interval against
+the cap is [0.000, 0.152] cents. Deleting one product at a time and re-estimating every
+forecast gave differences from $-2.83$ to $+0.067$ cents. These are
+sensitivity bounds over deletions, not sampling intervals. At eight seconds
+every deletion favored exhaustion over the rule. Removing the largest
+individual training gain from each prediction at two seconds decreased
+the search share from 96.7\% to 88.9\%. Product deletion is the stronger
+check because many orders can encode the same discount.
+
+\paragraph{Where the savings came from.}
+The final quote lowered the price in 12 of 180 orders, spread across
+six product codes. Only ten reductions exceeded the two-second fee.
+The rule skipped six calls, all with zero gross saving, so its entire
+advantage over the calibrated cap was six avoided fees divided by 180.
+A rule allowed to see the last quote before deciding could save at most
+1.832 cents per order over serial exhaustion, the mean of
+$\max\{c-G,0\}$ for realized gross reduction $G$ and fee $c$.
+This hindsight calculation bounds what better prediction alone could earn.
+
+With two seconds per call, full exposure to waiting, and unchanged
+quotes, the first two serial calls cost 3.899 cents together. Launching
+all three in parallel costs 2.978 cents, including one wait and three
+opening-request payloads. The serial rule therefore incurs higher retrieval
+costs before the third decision. Including retained prices, parallel
+exhaustion costs 2.806 cents less on average than the live rule.
+This comparison starts before any request. Once two replies have arrived,
+their costs are sunk and the final decision still compares expected
+saving with the remaining fee.
+
+\paragraph{Sensitivity to the marginal model and time cost.}
+We hold the forecasts and quote outcomes fixed and vary standard uncached
+API prices, billed tokens, tool fees and exposed delay. The illustrative
+per-call workload is 8,000 input and 1,500 output tokens. On December 31,
+2026, the published input/output prices per million tokens were
+\href{https://developers.openai.com/api/docs/pricing}{\$2/\$10 for GPT-6.2 Sol and
+\$8/\$40 for GPT-6.3 Astra},
+\href{https://platform.claude.com/docs/en/models/opus-5-6/overview}{\$4/\$20 for Claude Opus 5.6},
+and
+\href{https://platform.claude.com/docs/en/models/fable-5-2/overview}{\$8/\$40 for Claude Fable 5.2}.
+These rate cards do not establish the tokens or latency consumed by a
+particular model. Assume two seconds of visible delay, \$25.81/hour and
+one 0.50-cent search fee, plus the same application compute charge.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model/workload & Fee & Search share & vs. cap & vs. parallel all \\
+\midrule
+Sol, agentic & 5.03 & 93.3\% & 0.34 & -2.53 \\
+Opus, agentic & 8.13 & 90.6\% & -2.07 & -4.93 \\
+Astra/Fable, agentic & 14.33 & 83.9\% & -0.52 & -3.39 \\
+Astra/Fable, heavy & 81.93 & 40.0\% & 104.41 & 30.35 \\
+\bottomrule
+\end{tabular}
+\caption{Cost-only replay, cents, positive favors the live rule. The heavy
+scenario assumes 50,000 input and 10,000 billed output tokens per seller.}
+\end{table}
+
+The calibrated comparator selects two or three inspections by dollar cost
+on the other 29 products. Parallel exhaustion pays all three resource
+charges but only a single equal-duration wait. At the 14.33-cent fee the
+paired pointwise product bootstrap interval, conditional on fitted
+decisions, is $[-6.35,3.34]$ cents against the calibrated cap. Refitting
+both rules under product deletion produces $[-6.47,69.06]$ cents.
+At the heavy fee, leaving out influential products changes cap selection.
+The nominal advantage is not robust: the refitted deletion range is
+$[-22.49,107.84]$ cents. At \$300/hour and 32 seconds, the agentic
+Astra/Fable fee is \$2.796 and the rule requests 21.1\% of final quotes.
+Over the full 485-scenario grid the token rates, durations and time values
+are exogenous assumptions; no language model was run and no claim about
+relative model quality is made. Actual marginal cost should include
+billed reasoning and cache charges, when applicable, and only exposed
+waiting that the decision can avoid.
+
+The broader comparison below uses a different fitted policy, sample
+and objective. Its performance cannot be attributed to this live estimator.

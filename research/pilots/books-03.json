@@ -1,0 +1,48 @@
+{
+  "id": "books-03",
+  "purpose": "identity_signal_feasibility_only",
+  "domains": [
+    "massivebookshop.com",
+    "pastforward.org",
+    "whiterainbookhouse.com",
+    "surprisecastle.com",
+    "booksby.splitshops.com"
+  ],
+  "editions": [
+    {
+      "isbn": "9780399590528",
+      "title": "Educated",
+      "format": "paperback",
+      "author": "Tara Westover",
+      "publisher": "https://www.penguinrandomhouse.com/books/550168/educated-by-tara-westover/"
+    },
+    {
+      "isbn": "9781451648539",
+      "title": "Steve Jobs",
+      "format": "hardcover",
+      "author": "Walter Isaacson",
+      "publisher": "https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781451648539"
+    },
+    {
+      "isbn": "9781603580557",
+      "title": "Thinking in Systems",
+      "format": "paperback",
+      "author": "Donella Meadows",
+      "publisher": "https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/"
+    },
+    {
+      "isbn": "9780593652886",
+      "title": "The Creative Act",
+      "format": "hardcover",
+      "author": "Rick Rubin",
+      "publisher": "https://www.penguinrandomhouse.com/books/717356/the-creative-act-by-rick-rubin/"
+    },
+    {
+      "isbn": "9780525559498",
+      "title": "The Midnight Library",
+      "format": "paperback",
+      "author": "Matt Haig",
+      "publisher": "https://www.penguinrandomhouse.com/books/575653/the-midnight-library-a-gma-book-club-pick-by-matt-haig/9780525559498/"
+    }
+  ]
+}

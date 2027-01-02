@@ -1,8 +1,12 @@
-<div class="experiment recalled-workbench" data-recalled-workbench>
+---
+import data from "../generated/site-data.json";
+const cap = data.results.ucp_direct_panels.pandora_replay.controls[0].fixed_k;
+---
+<div class="experiment recalled-workbench" data-recalled-workbench data-cap={cap}>
   <div class="experiment__toolbar">
     <div>
-      <span class="eyebrow">Interactive decision table</span>
-      <h2 class="tool-title">Buy now or search one more seller?</h2>
+      <span class="eyebrow">One-step decision tool</span>
+      <h2 class="tool-title">Should you check another seller?</h2>
     </div>
     <strong class="decision-badge" data-recalled-action>Calculating</strong>
   </div>
@@ -23,6 +27,7 @@
     </fieldset>
     <fieldset>
       <legend>Remaining hard budget</legend>
+      <label><span>Sellers already checked</span><input name="inspected" type="number" min="1" step="1" value="1" required /></label>
       <label><span>Time left</span><span class="input-unit"><input name="timeBudget" type="number" min="0" step="1" value="60" /><b>sec</b></span></label>
       <label><span>Tool spend left</span><span class="input-unit"><b>$</b><input name="spendBudget" type="number" min="0" step="0.01" value="2.00" /></span></label>
     </fieldset>
@@ -36,11 +41,12 @@
     </table>
   </div>
   <p class="experiment__readout" aria-live="polite" data-recalled-readout></p>
-  <p class="workbench__boundary">The forecast is an equal-weight local calibration example. The decision runs in your browser and does not call a merchant or an LLM.</p>
+  <p class="workbench__boundary">Compare with a cap of {cap} sellers. <span aria-live="polite" data-depth></span></p>
+  <p class="workbench__boundary">Stopping ends the search. Purchases require separate approval. The forecast is an equal-weight local calibration example. The decision runs in your browser and does not call a merchant or an LLM.</p>
 </div>
 
 <script>
-  import { decideRecalledSearch } from "agentic-shopping-search-or-stop";
+  import { decideRecalledSearch, fixedDepthAction } from "agentic-shopping-search-or-stop";
 
   const workbench = document.querySelector<HTMLElement>("[data-recalled-workbench]");
   const form = workbench?.querySelector<HTMLFormElement>("[data-recalled-form]");
@@ -55,33 +61,42 @@
     const result = decideRecalledSearch({
       currentBestMinor: cents(data, "currentPrice"),
       priceSamplesMinor: [cents(data, "lowPrice"), cents(data, "likelyPrice"), cents(data, "highPrice")],
-      resources: { time_ms: Math.round(toolSeconds * 1000), api_cost_minor: cents(data, "toolSpend") - 1 },
+      resources: { time_ms: Math.round(toolSeconds * 1000), api_cost_minor: Math.round(nonNegative(data, "toolSpend") * 100) },
       shadowPrices: { time_ms: (nonNegative(data, "timeValue") * 100) / 60 },
       remainingBudget: {
         time_ms: Math.round(nonNegative(data, "timeBudget") * 1000),
-        api_cost_minor: cents(data, "spendBudget") - 1,
+        api_cost_minor: Math.round(nonNegative(data, "spendBudget") * 100),
       },
     });
     const set = (selector: string, value: string) => {
       workbench.querySelector<HTMLElement>(selector)!.textContent = value;
     };
     const action = workbench.querySelector<HTMLElement>("[data-recalled-action]")!;
-    action.textContent = result.action === "SEARCH" ? "Search again" : "Buy now";
+    action.textContent = result.action === "SEARCH" ? "Search again" : "Stop searching";
     action.className = `decision-badge decision-badge--${result.action === "SEARCH" ? "continue" : "buy"}`;
+    const inspected = Number(data.get("inspected"));
+    if (Number.isSafeInteger(inspected) && inspected >= 1) {
+      const fixed = fixedDepthAction({ inspected, depth: Number(workbench.dataset.cap), canInspect: result.feasible });
+      set("[data-depth]", fixed === "SEARCH"
+        ? "Fixed cap: check one more seller if available and permitted."
+        : "Fixed cap: stop searching.");
+    } else {
+      set("[data-depth]", "Enter a positive whole number of sellers to compare rules.");
+    }
     set("[data-current]", money(result.current_best_minor));
     set("[data-saving]", money(result.expected_saving_minor));
     set("[data-time-cost]", money(result.cost_components_minor.time));
     set("[data-api-cost]", money(result.cost_components_minor.api_spend));
     set("[data-cost]", money(result.inspection_cost_minor));
     set("[data-feasible]", result.feasible ? "Yes" : "No");
-    set("[data-decision]", result.action === "SEARCH" ? "Search" : "Buy");
+    set("[data-decision]", result.action === "SEARCH" ? "Search" : "Stop");
     set(
       "[data-recalled-readout]",
       result.action === "SEARCH"
         ? `Search: expected saving ${money(result.expected_saving_minor)} exceeds the ${money(result.inspection_cost_minor)} inspection cost.`
         : result.feasible
-          ? `Buy: expected saving ${money(result.expected_saving_minor)} does not repay the ${money(result.inspection_cost_minor)} inspection cost.`
-          : "Buy: the next inspection does not fit the remaining hard budget.",
+          ? `Stop: expected saving ${money(result.expected_saving_minor)} does not repay the ${money(result.inspection_cost_minor)} inspection cost.`
+          : "Stop: the next inspection does not fit the remaining hard budget.",
     );
   };
 

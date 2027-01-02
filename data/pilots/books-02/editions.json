@@ -1,0 +1,325 @@
+[
+  {
+    "at": "2026-12-23T22:46:28.944262+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "massivebookshop.com",
+    "fingerprint": "590279078fcd47368a90a545eea242a45c31ce2fcdb40a22803d789baff844c8",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780743273565",
+    "price_minor": 1700,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:46:33.689284+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "massivebookshop.com",
+    "fingerprint": "b744accaa62b75f238d8ba434b6ed704118f2d2e47c8727ba842df6363b0dc81",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780735211292",
+    "price_minor": 2700,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:46:38.346750+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "massivebookshop.com",
+    "fingerprint": "768a4d2633cdb20fb79132b8a376415f7d15dee3591e02ea5aaf90499a2f8e69",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780143127741",
+    "price_minor": 1900,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:46:42.953394+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "massivebookshop.com",
+    "fingerprint": "9c7fd98cacff348002b3169bbc898fd58d65c2607c85afd1340b0b7804117f1d",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780143130727",
+    "price_minor": 2500,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:46:45.560618+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "pastforward.org",
+    "fingerprint": "6915618daf5efdec591e9841e8f5b429d47d4369fc981fa589386f1be7c392ae",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780743273565",
+    "price_minor": 1445,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:46:50.145022+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "pastforward.org",
+    "fingerprint": "8d6b2e745398f111846c49acbd059b36a5815c345f8630298f0065a37dd81c0e",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780735211292",
+    "price_minor": 2295,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:46:54.870631+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "pastforward.org",
+    "fingerprint": "1f593f0dde93115834ccc00ae2aeee1c447e3b9a0d62a4d88bd0e53ae884e6d9",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780143127741",
+    "price_minor": 1615,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:46:59.399718+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "pastforward.org",
+    "fingerprint": "f094ed8d5c61e5d084e30f0b5eeefbde66369c2d32cc6b57bfbf15c86cc1db60",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780143130727",
+    "price_minor": 2125,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:47:02.038701+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "whiterainbookhouse.com",
+    "fingerprint": "daa06012a3f73e17a862df87ab569bfedf6a01e062e310143fd277134a69c005",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780743273565",
+    "price_minor": 1700,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:47:06.680379+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "whiterainbookhouse.com",
+    "fingerprint": "001b26ad71081965122dcc968ad08896180f458c28f33d32482d378a21ca5b06",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780735211292",
+    "price_minor": 2700,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:47:11.282747+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "whiterainbookhouse.com",
+    "fingerprint": "dc1dce5ca304d7993b0597a24c0297f69d090927c0a4e51989934d8fd21a72df",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780143127741",
+    "price_minor": 1900,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:47:15.841010+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "whiterainbookhouse.com",
+    "fingerprint": "225be36301c7a5707443edc22008d12c3813a8a177f91a256b4e089f9d001af9",
+    "flags": {
+      "binding_agrees": true,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780143130727",
+    "price_minor": 2400,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:47:18.318978+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "surprisecastle.com",
+    "fingerprint": "7eedce91fb3fc36b9c5e4b46a766252d191dca817a73c2167aba13a6ace480e0",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780743273565",
+    "price_minor": 1299,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:47:22.885477+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "surprisecastle.com",
+    "fingerprint": "8b8201f66b7d2677366018fb2d22268c5f335e2b4807e440c76401fa35c4d776",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780735211292",
+    "price_minor": 1999,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:47:27.480658+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "surprisecastle.com",
+    "fingerprint": "7026fba1bea9d93bc400999438d21e6a3e96fcebf8c8de035ba5f07fc44d170d",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780143127741",
+    "price_minor": 1299,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:47:32.033586+00:00",
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "domain": "surprisecastle.com",
+    "fingerprint": "70cdf4bdd66f5d6bc5df72a740fd8a4d46323d05a7746f52edd4411b1999aca9",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": true,
+      "title_agrees": true
+    },
+    "isbn": "9780143130727",
+    "price_minor": 1799,
+    "rejection": null
+  },
+  {
+    "at": "2026-12-23T22:47:43.637255+00:00",
+    "available": true,
+    "candidate": false,
+    "currency": "USD",
+    "domain": "trailheadbooks.com",
+    "fingerprint": "9a9b196a72435802167178fb9d4e723c0d925f75ee48127dcb7226fe9d4a722b",
+    "flags": {
+      "binding_agrees": false,
+      "conflicting_binding": false,
+      "explicit_code": false,
+      "other_edition": false,
+      "sku_equals_isbn": false,
+      "title_agrees": true
+    },
+    "isbn": "9780143127741",
+    "price_minor": 1900,
+    "rejection": null
+  }
+]

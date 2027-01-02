@@ -1,0 +1,27 @@
+{
+  "purpose": "Development-only direct Croatian webshop price-list coverage, not confirmation; no product pages, no POST, no checkout",
+  "source_policy": "NN 132/2026 articles 5 and 6 and explicit merchant public machine-readable download pages authorize retrieval, not permanent redistribution",
+  "plan": [
+    "https://digishop.hr/cjenik/roba.csv",
+    "https://bukal.hr/cjenik/latest.csv",
+    "https://www.mobia.hr/cjenik/82182748083.csv"
+  ],
+  "maximum_bytes_per_request": 12582912,
+  "minimum_gap_seconds": 2,
+  "no_redirects": true,
+  "no_retries": true,
+  "stop_on_any_refusal": true,
+  "notes": "One current file per distinct webshop; data may have different effective dates. Report availability fields only if actually present. Exclude all from confirmation.",
+  "observed_requests": [
+    {
+      "source": "digishop",
+      "url": "https://digishop.hr/cjenik/roba.csv",
+      "start": "2026-12-27T14:08:01.062380+00:00",
+      "end": "2026-12-27T14:08:08.429137+00:00",
+      "returncode": 0,
+      "receipt": "302 0 7.331446",
+      "error": ""
+    }
+  ],
+  "disposition": "Stopped on non-200 per plan. HTTP 302 is an uninspected redirect, not an explicit access refusal. No redirect followed, no files read, no other requests sent. Do not retry unchanged URL; inspect separately documented archive permalink if appropriate. No eligibility or data rights established for publication."
+}

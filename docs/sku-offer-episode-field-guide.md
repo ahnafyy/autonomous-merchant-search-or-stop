@@ -1,5 +1,10 @@
 # SKU, offer, and episode field guide
 
+This historical field guide documents the earlier month-apart episode design.
+The [current study](../research/question.md) evaluates daily same-SKU seller
+decks. Do not combine the historical episode counts or loss estimates below
+with the current replay.
+
 Data cutoff: **2026-10-05**. This note covers every SKU-level discovery snapshot,
 extracted panel, and daily panel observation currently stored in `data/ucp`.
 
@@ -12,7 +17,7 @@ extracted panel, and daily panel observation currently stored in `data/ucp`.
   are generic identifiers such as `GC-25` or `NVDPROTECTION0`, not reliable global
   product identifiers.
 - The unfiltered August 2 to September 2 construction produced 294 episodes. The
-  paper now uses **192 high-confidence episodes**: 94 tuning and 98 held out. The
+  historical benchmark uses **192 high-confidence episodes**: 94 tuning and 98 held out. The
   medium-confidence sensitivity set contains 243 episodes, with 123 held out.
 - The regenerated lifecycle report retains **29 quality-included daily panel dates**
   through October 5. It is catalog-observability evidence, not a checkout-persistence
@@ -37,7 +42,7 @@ flowchart LR
     G[Explicit exclusion ledger] --> F
 ```
 
-The paper's benchmark episodes and the ongoing daily survival series are related but
+The historical benchmark episodes and the ongoing daily survival series are related but
 not identical analyses. Episodes use the August 2 calibration and September 2
 evaluation snapshots. Daily observations begin September 3 and track the larger
 September 2 expanded panel.
@@ -165,7 +170,7 @@ These examples have consistent titles, one currency, and at least three independ
 base domains in one run. They are better candidates for manual identity validation,
 but title agreement alone is not proof.
 
-| SKU | Product | Merchants | Observed USD prices | Actual paper episode? |
+| SKU | Product | Merchants | Observed USD prices | Historical episode? |
 | --- | --- | ---: | --- | --- |
 | `EFL-DELTAPRO348DH-0.85m` | EcoFlow extra-battery flat-link cable | 4 | $89.00-$109.00 | No |
 | `EFL-DELTAPRO348DH-2m` | EcoFlow extra-battery flat-link cable | 4 | $89.00-$109.00 | No |
@@ -174,7 +179,7 @@ but title agreement alone is not proof.
 | `02420` | Breg Polar Care large rectangle pad | 3 | $48.99 | No |
 | `02874` | Breg Polar Care gel ice wraps | 3 | $9.99 | No |
 
-These appear in the expanded overlap collection, but not in the paper's 192 episodes.
+These appear in the expanded overlap collection, but not in the historical 192 episodes.
 An episode must survive the stricter August-to-September construction, currency,
 company, and later-observation filters.
 

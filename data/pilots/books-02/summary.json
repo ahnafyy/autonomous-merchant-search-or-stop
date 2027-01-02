@@ -1,0 +1,313 @@
+{
+  "started": "2026-12-23T22:46:26.266385+00:00",
+  "purpose": "edition_feasibility_only",
+  "plan": {
+    "id": "books-02",
+    "domains": [
+      "massivebookshop.com",
+      "pastforward.org",
+      "whiterainbookhouse.com",
+      "surprisecastle.com",
+      "trailheadbooks.com"
+    ],
+    "editions": [
+      {
+        "isbn": "9780743273565",
+        "title": "The Great Gatsby",
+        "format": "paperback",
+        "publisher": "https://www.simonandschuster.com/books/The-Great-Gatsby/F-Scott-Fitzgerald/9780743273565"
+      },
+      {
+        "isbn": "9780735211292",
+        "title": "Atomic Habits",
+        "format": "hardcover",
+        "publisher": "https://www.penguinrandomhouse.com/books/543993/atomic-habits-by-james-clear/9780735211292/"
+      },
+      {
+        "isbn": "9780143127741",
+        "title": "The Body Keeps the Score",
+        "format": "paperback",
+        "publisher": "https://www.penguinrandomhouse.com/books/313183/the-body-keeps-the-score-by-bessel-van-der-kolk-md/"
+      },
+      {
+        "isbn": "9780143130727",
+        "title": "Ikigai",
+        "format": "hardcover",
+        "publisher": "https://www.penguinrandomhouse.com/books/549469/ikigai-by-hector-garcia-and-francesc-miralles/"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "domain": "massivebookshop.com",
+      "isbn": "9780743273565",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:46:28.944262+00:00",
+      "search_request_ms": 435.81,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "massivebookshop.com",
+      "isbn": "9780735211292",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:46:33.689284+00:00",
+      "search_request_ms": 346.46,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "massivebookshop.com",
+      "isbn": "9780143127741",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:46:38.346750+00:00",
+      "search_request_ms": 315.18,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "massivebookshop.com",
+      "isbn": "9780143130727",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:46:42.953394+00:00",
+      "search_request_ms": 283.32,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "pastforward.org",
+      "isbn": "9780743273565",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:46:45.560618+00:00",
+      "search_request_ms": 329.92,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "pastforward.org",
+      "isbn": "9780735211292",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:46:50.145022+00:00",
+      "search_request_ms": 289.84,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "pastforward.org",
+      "isbn": "9780143127741",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:46:54.870631+00:00",
+      "search_request_ms": 410.86,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "pastforward.org",
+      "isbn": "9780143130727",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:46:59.399718+00:00",
+      "search_request_ms": 237.69,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "whiterainbookhouse.com",
+      "isbn": "9780743273565",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:02.038701+00:00",
+      "search_request_ms": 372.07,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "whiterainbookhouse.com",
+      "isbn": "9780735211292",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:06.680379+00:00",
+      "search_request_ms": 326.48,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "whiterainbookhouse.com",
+      "isbn": "9780143127741",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:11.282747+00:00",
+      "search_request_ms": 261.56,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "whiterainbookhouse.com",
+      "isbn": "9780143130727",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:15.841010+00:00",
+      "search_request_ms": 252.3,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "surprisecastle.com",
+      "isbn": "9780743273565",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:18.318978+00:00",
+      "search_request_ms": 241.64,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "surprisecastle.com",
+      "isbn": "9780735211292",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:22.885477+00:00",
+      "search_request_ms": 281.41,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "surprisecastle.com",
+      "isbn": "9780143127741",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:27.480658+00:00",
+      "search_request_ms": 295.88,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "surprisecastle.com",
+      "isbn": "9780143130727",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:32.033586+00:00",
+      "search_request_ms": 254.27,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "trailheadbooks.com",
+      "isbn": "9780743273565",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:34.589247+00:00",
+      "search_request_ms": 313.03,
+      "products": 0,
+      "variants": 0,
+      "priced_usd": 0,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 0,
+      "candidates": 0
+    },
+    {
+      "domain": "trailheadbooks.com",
+      "isbn": "9780735211292",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:39.108049+00:00",
+      "search_request_ms": 224.8,
+      "products": 0,
+      "variants": 0,
+      "priced_usd": 0,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 0,
+      "candidates": 0
+    },
+    {
+      "domain": "trailheadbooks.com",
+      "isbn": "9780143127741",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:43.637255+00:00",
+      "search_request_ms": 232.37,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 0,
+      "candidates": 0
+    },
+    {
+      "domain": "trailheadbooks.com",
+      "isbn": "9780143130727",
+      "status": "ok",
+      "observed_at": "2026-12-23T22:47:48.176426+00:00",
+      "search_request_ms": 238.94,
+      "products": 0,
+      "variants": 0,
+      "priced_usd": 0,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 0,
+      "candidates": 0
+    }
+  ],
+  "refusals": [],
+  "billing_usd": null,
+  "candidates_by_isbn": {
+    "9780743273565": 4,
+    "9780735211292": 4,
+    "9780143127741": 4,
+    "9780143130727": 4
+  },
+  "variants": 17,
+  "finished": "2026-12-23T22:47:48.177058+00:00",
+  "records_sha256": "89a4bcfa98cf8d88b4f6f30e41fdd89d91a97760be763c11a7be5c1dfacaf6bb"
+}

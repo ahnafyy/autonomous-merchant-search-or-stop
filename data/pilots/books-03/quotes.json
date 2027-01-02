@@ -1,0 +1,252 @@
+[
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:05:31.872900+00:00",
+    "packet_id": "f3d93ad88e30dc5256d9b7e7d75982c0af51c9c360ec269284e4fdcdbd822025",
+    "price_minor": 2000,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:05:36.458039+00:00",
+    "packet_id": "bdc39b5aca1d1af136c84f8474eb90ff855863d10c14191e4d04edfa5de7fa3a",
+    "price_minor": 3800,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:05:41.052620+00:00",
+    "packet_id": "ec04576297a680ba2da51b4b8b1208e021c73bbc0a52861064fd9fa4b68bf2ec",
+    "price_minor": 2295,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:05:45.718249+00:00",
+    "packet_id": "40514a005aaa5e06803bae22eeb533eefbf803c27ce358562684c95abb16fac4",
+    "price_minor": 3200,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:05:50.401786+00:00",
+    "packet_id": "fc748d019dfcb5e5697504e9bfb1905489113ae566f3a004b4f7d7e9d1e2291c",
+    "price_minor": 1800,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:05:53.039903+00:00",
+    "packet_id": "504f28130cde58467e85ba9cf20d378dc366892202d8f5df7118a8fe5d82897f",
+    "price_minor": 1700,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:05:57.599683+00:00",
+    "packet_id": "299c9891a624fc47fde1dfa18d08f530dcc3de7d2d8cc2aa9103e68465c588f9",
+    "price_minor": 3230,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:02.127923+00:00",
+    "packet_id": "409fd6c1861be0ca6b170ddd98372a82c82af7e17a1b24b31703cd2903cb0ab6",
+    "price_minor": 1951,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:06.667390+00:00",
+    "packet_id": "3ea99f4fe98779b195c6d8bed7421725ff841a6b291da381c17648e4ef07d52d",
+    "price_minor": 2720,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:11.191859+00:00",
+    "packet_id": "a3465cb87f89b59bf7128c09ed04585b17ce08d66aa3a0d70d30fc8dfbecdde8",
+    "price_minor": 1530,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:13.705650+00:00",
+    "packet_id": "e1f1265dcd2a7acae14d25f60873f1826c3131caea553f9ea5b413c3677214c9",
+    "price_minor": 1899,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:18.296953+00:00",
+    "packet_id": "97f23b4f84a7d4da24916385fea91d2b40b69babf07291f5ce3120535dc6f7b7",
+    "price_minor": 3800,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:22.857155+00:00",
+    "packet_id": "3be269a55ff54fc27b610739b3a5270a76d3d145f971a9e105dfd22723f46239",
+    "price_minor": 2295,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:27.495467+00:00",
+    "packet_id": "43ee7c1e2998b3c41007f0ae386e3ef14d38ae778bb34f16dd9da2a9ed3f4dc3",
+    "price_minor": 3200,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:32.120355+00:00",
+    "packet_id": "9550c1295fe09fe0366cfceee626efcc791ec77b3e7fa322d01a030b929bb913",
+    "price_minor": 1800,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:34.670979+00:00",
+    "packet_id": "fbd81770f0f94a269d226239aea1895d4eff9c5a33310d04e6e0f8888a3e73a3",
+    "price_minor": 1499,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:39.211736+00:00",
+    "packet_id": "e557d43b1be5b3a71194750226b31302011c9402630f88b9386864dec4fcb32f",
+    "price_minor": 2799,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:43.806844+00:00",
+    "packet_id": "c969088e8f8c07c8537456da710b6c0c6bdb666423b38fbe19a6aff4bfeaa965",
+    "price_minor": 1699,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:48.366514+00:00",
+    "packet_id": "854db26696923bc769c4aa65fa4258ad087f0488b68324eb739cd19df637b4c4",
+    "price_minor": 2399,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:52.902358+00:00",
+    "packet_id": "c7fb46e6db7c0f469030e2e7f00fa17a6c2136a1914e036fe11e382e57def394",
+    "price_minor": 1299,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:55.377875+00:00",
+    "packet_id": "33e68b34ba8e71e0c187596d2fe8d1014c91ec0039150c460038515d60196ce0",
+    "price_minor": 2000,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:06:59.936814+00:00",
+    "packet_id": "d1dac4388782c0a626c85dea9dbf379404fbfa98592339fee06754bfaf98691c",
+    "price_minor": 3800,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:07:04.498734+00:00",
+    "packet_id": "f63d56a865b18d11b538fe4c0b606403427a825f923c111e1ad2c09ba65b8f4a",
+    "price_minor": 2295,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:07:09.076458+00:00",
+    "packet_id": "4536f342223068e378cd455d10e59f98b253a368210dea409dafb9eebb20083e",
+    "price_minor": 3200,
+    "rejection": null,
+    "source": "variant.price"
+  },
+  {
+    "available": true,
+    "candidate": true,
+    "currency": "USD",
+    "observed_at": "2026-12-23T23:07:13.633309+00:00",
+    "packet_id": "3a76f492a794ed3fd22e6e0dfd6a8869c7a3f485fe8a125c52288c857f65ce58",
+    "price_minor": 1800,
+    "rejection": null,
+    "source": "variant.price"
+  }
+]

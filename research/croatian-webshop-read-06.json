@@ -1,0 +1,247 @@
+{
+  "collection_plan": {
+    "date": "2026-12-29",
+    "phases": {
+      "new-meta": {
+        "date": "2026-12-29",
+        "purpose": "New online fourth-label feasibility, Tehno-mag. One dated online CSV only after declared index. Stop without explicit availability and valid barcode. Check black and white GH-2444 plus PLB-4269T-2 before any expansion. If a lead exists, one same-day online CSV each for Bukal, ADM and Centar using their indices. No other dates. Max eight requests. No scoring.",
+        "requests": {
+          "tehno": "https://tehno-mag.hr/cjenik-proizvoda/"
+        },
+        "limits": {
+          "max_metadata_bytes": 4194304,
+          "max_csv_bytes": 25165824,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true,
+          "max_seconds": 60,
+          "stop_per_source_on_non200": true
+        }
+      },
+      "new-data": {
+        "requests": {
+          "tehno": "https://tehno-mag.hr/upload_data/digital_pricelists/web/10875c8bbba14002021738db5c952072ad958b3d2a99de5f250a4709e8cbfa36/proizvodi-web-https-tehno-mag-hr-web-140-20261229T042404.csv"
+        }
+      },
+      "group-meta": {
+        "purpose": "Tehno-mag black GH-2444 positive, exact GTIN. Check identical barcode and day at three prior operators. If four positive exact matches, extend offline within these files only. No cross-day carry.",
+        "requests": {
+          "bukal": "https://bukal.hr/cjenik/",
+          "adm": "https://www.adm.hr/Cjenik/",
+          "centar": "https://www.centar-tehnike.hr/cjenik-proizvoda/"
+        }
+      },
+      "group-data": {
+        "decision": "ADM index failed with 503 connection timeout. No retry. Check fixed variants only on two responding online comparisons. No older date substitution.",
+        "requests": {
+          "bukal": "https://bukal.hr/wp-content/uploads/sidrena-cijena/cjenik/webshop_nikole-pavica-4-40000-cakovec_1_1_20261229_0601.csv",
+          "centar": "https://www.centar-tehnike.hr/upload_data/digital_pricelists/public/web1/d4fa4506891da0d8bdf3c453b9694c1bb8ef4cf822c70d031d64113a2082767c/proizvodi-web-webshop-web1-148-20261229T012204.csv"
+        }
+      },
+      "ink-meta": {
+        "date": "2026-12-29",
+        "purpose": "Separate post hoc single-model check after initial screen ended with three files. Epson C13T03V14A 8715946643380, supplier outside SBOX and White Shark. Two new shops with product and declared archive, max four reads same limits. Only final online CSV per publisher on this date. Stop at schema if no availability, no expansion.",
+        "requests": {
+          "zola": "https://zola.hr/cjenik",
+          "sokoli": "https://shop.sokoli.hr/cjenici/"
+        }
+      },
+      "ink-data": {
+        "requests": {
+          "zola": "https://zola.hr/cjenik/1683/csv",
+          "sokoli": "https://shop.sokoli.hr/wp-content/uploads/sokoli-cjenici/cjenik-93439603835-web-trgovina-p-preradovica-15-31500-nasice-p1-roba-000558-20261229_0930.csv"
+        }
+      }
+    },
+    "offline_only": "After completed targeted checks identified a four-label Epson match, separately examine the same bytes for exploratory overlap. No new requests, no scoring.",
+    "receipt_format": "HTTP status, bytes, elapsed seconds (curl). Times UTC. Publication dates local. ADM index returned upstream connection timeout before headers. Stopped. No explicit refusals."
+  },
+  "metadata_receipts": [
+    {
+      "source": "tehno",
+      "url": "https://tehno-mag.hr/cjenik-proizvoda/",
+      "start": "2026-12-30T02:00:27.353546+00:00",
+      "end": "2026-12-30T02:00:32.414117+00:00",
+      "returncode": 0,
+      "receipt": "200 125390 5.045413",
+      "error": "",
+      "sha256": "8b44fbbaa3682fa487400b5a8bc22ea33adccf8cfc5ac1cc4510852ad8b14583"
+    },
+    {
+      "source": "bukal",
+      "url": "https://bukal.hr/cjenik/",
+      "start": "2026-12-30T02:00:51.987675+00:00",
+      "end": "2026-12-30T02:00:54.830228+00:00",
+      "returncode": 0,
+      "receipt": "200 56659 2.832466",
+      "error": "",
+      "sha256": "e11504b3500adfdc80763107bbd994c7a2e05732a1170977f28d48b633588688"
+    },
+    {
+      "source": "adm",
+      "url": "https://www.adm.hr/Cjenik/",
+      "start": "2026-12-30T02:00:56.936144+00:00",
+      "end": "2026-12-30T02:01:04.909072+00:00",
+      "returncode": 0,
+      "receipt": "503 91 7.951680",
+      "error": "",
+      "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6"
+    },
+    {
+      "source": "centar",
+      "url": "https://www.centar-tehnike.hr/cjenik-proizvoda/",
+      "start": "2026-12-30T02:01:07.009771+00:00",
+      "end": "2026-12-30T02:01:10.317194+00:00",
+      "returncode": 0,
+      "receipt": "200 591887 3.271513",
+      "error": "",
+      "sha256": "2a48cb3b3032c5c3ac307a78800ca4c90db07532de54126700f3fc6ce22eba79"
+    },
+    {
+      "source": "zola",
+      "url": "https://zola.hr/cjenik",
+      "start": "2026-12-30T02:02:27.839781+00:00",
+      "end": "2026-12-30T02:02:33.192349+00:00",
+      "returncode": 0,
+      "receipt": "200 704086 5.338173",
+      "error": "",
+      "sha256": "b8795db45441da60c6c2e7ae13e9bc45e88c67b636fffba54a849a95a94cd55a"
+    },
+    {
+      "source": "sokoli",
+      "url": "https://shop.sokoli.hr/cjenici/",
+      "start": "2026-12-30T02:02:35.296260+00:00",
+      "end": "2026-12-30T02:02:39.046991+00:00",
+      "returncode": 0,
+      "receipt": "200 191962 3.734197",
+      "error": "",
+      "sha256": "f72762106188ac93cc8b38f8e75c8ae9fe02d15c9a82ca220f53154b0801522c"
+    }
+  ],
+  "csv_receipts": [
+    {
+      "source": "tehno",
+      "url": "https://tehno-mag.hr/upload_data/digital_pricelists/web/10875c8bbba14002021738db5c952072ad958b3d2a99de5f250a4709e8cbfa36/proizvodi-web-https-tehno-mag-hr-web-140-20261229T042404.csv",
+      "start": "2026-12-30T02:00:36.976904+00:00",
+      "end": "2026-12-30T02:00:40.484211+00:00",
+      "returncode": 0,
+      "receipt": "200 619890 3.490468",
+      "error": "",
+      "sha256": "7ceee8419ab9cd182144c34aa3a1719b965f51e357e9143a26edb5934cecebe8"
+    },
+    {
+      "source": "bukal",
+      "url": "https://bukal.hr/wp-content/uploads/sidrena-cijena/cjenik/webshop_nikole-pavica-4-40000-cakovec_1_1_20261229_0601.csv",
+      "start": "2026-12-30T02:01:22.624212+00:00",
+      "end": "2026-12-30T02:01:25.645595+00:00",
+      "returncode": 0,
+      "receipt": "200 1315891 3.011473",
+      "error": "",
+      "sha256": "8152faf0c63d128a7f332bb4beb6d53f89add29caffe95bb612632d9126408c3"
+    },
+    {
+      "source": "centar",
+      "url": "https://www.centar-tehnike.hr/upload_data/digital_pricelists/public/web1/d4fa4506891da0d8bdf3c453b9694c1bb8ef4cf822c70d031d64113a2082767c/proizvodi-web-webshop-web1-148-20261229T012204.csv",
+      "start": "2026-12-30T02:01:27.752172+00:00",
+      "end": "2026-12-30T02:01:30.826985+00:00",
+      "returncode": 0,
+      "receipt": "200 1769669 3.050846",
+      "error": "",
+      "sha256": "8a1667fb61752c237b155cb9611970161cf79b041dc31f2bfca200ee2d901c6b"
+    },
+    {
+      "source": "zola",
+      "url": "https://zola.hr/cjenik/1683/csv",
+      "start": "2026-12-30T02:02:47.772092+00:00",
+      "end": "2026-12-30T02:02:50.885056+00:00",
+      "returncode": 0,
+      "receipt": "200 619678 3.099214",
+      "error": "",
+      "sha256": "a3a1f55788604ce6004b0e147b6caa7f32bd74c4b2a3814316cf0fbff972b71f"
+    },
+    {
+      "source": "sokoli",
+      "url": "https://shop.sokoli.hr/wp-content/uploads/sokoli-cjenici/cjenik-93439603835-web-trgovina-p-preradovica-15-31500-nasice-p1-roba-000558-20261229_0930.csv",
+      "start": "2026-12-30T02:02:52.993074+00:00",
+      "end": "2026-12-30T02:02:56.548686+00:00",
+      "returncode": 0,
+      "receipt": "200 3095023 3.526775",
+      "error": "",
+      "sha256": "269bbc7bec0ffcf5e27c8dfd29ef545fca699c9f46be58a5738daedfee8139ef"
+    }
+  ],
+  "direct_stock_source_subset": [
+    "bukal",
+    "centar",
+    "sokoli",
+    "tehno"
+  ],
+  "feed_sensitivity_pair": [
+    "bukal",
+    "centar"
+  ],
+  "exploratory_ink_references": {
+    "8715946643380": [
+      "C13T03V14A",
+      [
+        "black",
+        "crna"
+      ],
+      127
+    ],
+    "8715946643397": [
+      "C13T03V24A",
+      [
+        "cyan",
+        "cijan"
+      ],
+      70
+    ],
+    "8715946643403": [
+      "C13T03V34A",
+      [
+        "magenta"
+      ],
+      70
+    ],
+    "8715946643410": [
+      "C13T03V44A",
+      [
+        "yellow",
+        "\u017euta"
+      ],
+      70
+    ],
+    "8715946655840": [
+      "C13T00S14A",
+      [
+        "black",
+        "crna"
+      ],
+      65
+    ],
+    "8715946655857": [
+      "C13T00S24A",
+      [
+        "cyan",
+        "cijan"
+      ],
+      65
+    ],
+    "8715946655864": [
+      "C13T00S34A",
+      [
+        "magenta"
+      ],
+      65
+    ],
+    "8715946655871": [
+      "C13T00S44A",
+      [
+        "yellow",
+        "\u017euta"
+      ],
+      65
+    ]
+  }
+}

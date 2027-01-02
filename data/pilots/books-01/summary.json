@@ -1,0 +1,87 @@
+{
+  "purpose": "feasibility_only",
+  "plan": {
+    "id": "books-01",
+    "query": "The Great Gatsby",
+    "domains": [
+      "ergodebooks.com",
+      "massivebookshop.com",
+      "pastforward.org",
+      "whiterainbookhouse.com",
+      "trailheadbooks.com",
+      "surprisecastle.com"
+    ]
+  },
+  "started": "2026-12-23T22:44:08.851577+00:00",
+  "domains": {
+    "ergodebooks.com": {
+      "status": "ok",
+      "observed_at": "2026-12-23T22:44:13.638445+00:00",
+      "search_request_ms": 2541.59,
+      "products": 10,
+      "variants": 10,
+      "priced_usd": 10,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 0
+    },
+    "massivebookshop.com": {
+      "status": "ok",
+      "observed_at": "2026-12-23T22:44:16.574310+00:00",
+      "search_request_ms": 686.04,
+      "products": 10,
+      "variants": 10,
+      "priced_usd": 10,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 10
+    },
+    "pastforward.org": {
+      "status": "ok",
+      "observed_at": "2026-12-23T22:44:19.300711+00:00",
+      "search_request_ms": 451.94,
+      "products": 10,
+      "variants": 10,
+      "priced_usd": 10,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 10
+    },
+    "whiterainbookhouse.com": {
+      "status": "ok",
+      "observed_at": "2026-12-23T22:44:22.221950+00:00",
+      "search_request_ms": 675.52,
+      "products": 10,
+      "variants": 10,
+      "priced_usd": 10,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 10
+    },
+    "trailheadbooks.com": {
+      "status": "ok",
+      "observed_at": "2026-12-23T22:44:25.043976+00:00",
+      "search_request_ms": 482.29,
+      "products": 8,
+      "variants": 8,
+      "priced_usd": 8,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 3
+    },
+    "surprisecastle.com": {
+      "status": "ok",
+      "observed_at": "2026-12-23T22:44:28.004403+00:00",
+      "search_request_ms": 712.84,
+      "products": 10,
+      "variants": 10,
+      "priced_usd": 10,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 10
+    }
+  },
+  "refusals": [],
+  "billing_usd": null,
+  "candidate_groups": 0,
+  "exclusions": {
+    "needs_identity_review": 58
+  },
+  "variant_count": 58,
+  "finished": "2026-12-23T22:44:28.005683+00:00",
+  "records_sha256": "81594c0f84575e9c58743fc37cc1e74343b2e5bc7b989573a2985952062abf69"
+}

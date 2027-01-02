@@ -1,0 +1,241 @@
+{
+  "prior_ledger": "croatian-webshop-read-02.json",
+  "prior_ledger_sha256": "b52c5ab927622507df0bf8e91892476c57e7fd5504b6a68559509a07072cddba",
+  "collection_plan": {
+    "date": "2026-12-23",
+    "scope": "Same-date supplementary development screen; do not repeat original six archives. Neither stage is confirmation."
+  },
+  "additional_bounded_reads": [
+    {
+      "metadata_plan": {
+        "purpose": "One additional development-only date-pinned archive, ADM (explicit online retail publication); inspect exact source before one bounded CSV request. Do not repeat six previously downloaded archives.",
+        "date": "2026-12-23",
+        "requests": {
+          "adm": "https://www.adm.hr/Cjenik/"
+        },
+        "limits": {
+          "max_metadata_bytes": 4194304,
+          "max_csv_bytes": 25165824,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true,
+          "max_seconds": 60,
+          "stop_per_source_on_non200": true
+        }
+      },
+      "metadata_receipts": [
+        {
+          "source": "adm",
+          "url": "https://www.adm.hr/Cjenik/",
+          "start": "2026-12-28T02:15:05.866431+00:00",
+          "end": "2026-12-28T02:15:10.769377+00:00",
+          "returncode": 0,
+          "receipt": "200 342713 4.879699",
+          "error": "",
+          "sha256": "e7ffc0e4421b387662f3d2405806b3d2dd3f5501dc13b8fe1ca667aecd0db93b"
+        }
+      ],
+      "collection_plan": {
+        "date": "2026-12-23",
+        "scope": "ADM declared online store, dated archive literal href from successful publication page. Development only; no scores, no source data release. One no-retry/no-redirect CSV GET.",
+        "requests": {
+          "adm": "https://www.adm.hr/cjenik/INTERNET_TRGOVINA%2CPrilaz_V._Brajkovica_4_10020_Zagreb%2C0001%2C38%2C23.12.2026%2C07-40.csv"
+        },
+        "limits": {
+          "max_bytes": 25165824,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true
+        }
+      },
+      "csv_receipts": [
+        {
+          "source": "adm",
+          "url": "https://www.adm.hr/cjenik/INTERNET_TRGOVINA%2CPrilaz_V._Brajkovica_4_10020_Zagreb%2C0001%2C38%2C23.12.2026%2C07-40.csv",
+          "start": "2026-12-28T02:15:19.300815+00:00",
+          "end": "2026-12-28T02:15:22.812521+00:00",
+          "returncode": 0,
+          "receipt": "200 1102344 3.502508",
+          "error": "",
+          "sha256": "f7783b8d20e8d26d30e19e0a96448116d5607d9d66447162948b57cd2cea4ced"
+        }
+      ]
+    },
+    {
+      "metadata_plan": {
+        "purpose": "Bounded supplementary development-only archive screen for two unattempted declared electronics price-list pages; date fixed before receipt. Online scope explicit in price-list filename or publication, no physical-store substitutions. No retries or redirects.",
+        "date": "2026-12-23",
+        "requests": {
+          "racunala": "https://www.racunala.hr/Cjenik/",
+          "centar": "https://www.centar-tehnike.hr/cjenik-proizvoda/"
+        },
+        "limits": {
+          "max_metadata_bytes": 4194304,
+          "max_csv_bytes": 25165824,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true,
+          "max_seconds": 60,
+          "stop_per_source_on_non200": true
+        }
+      },
+      "metadata_receipts": [
+        {
+          "source": "racunala",
+          "url": "https://www.racunala.hr/Cjenik/",
+          "start": "2026-12-28T02:16:02.065296+00:00",
+          "end": "2026-12-28T02:16:06.669627+00:00",
+          "returncode": 0,
+          "receipt": "200 186970 4.594540",
+          "error": "",
+          "sha256": "9cad25d1dfe4cdc02fc494f4ca6dd66ecb4ef36ba172011ba013409e9cf0ade1"
+        },
+        {
+          "source": "centar",
+          "url": "https://www.centar-tehnike.hr/cjenik-proizvoda/",
+          "start": "2026-12-28T02:16:08.770927+00:00",
+          "end": "2026-12-28T02:16:13.130068+00:00",
+          "returncode": 0,
+          "receipt": "200 591889 4.344976",
+          "error": "",
+          "sha256": "15904b641ca737adf7caba2572e1d6f798e3d56ecaa68076913db59946ed5cd0"
+        }
+      ],
+      "collection_plan": {
+        "date": "2026-12-23",
+        "scope": "Two declared webshop archive hrefs visible on publication pages. One bounded GET each; no retries or redirects, development only.",
+        "requests": {
+          "racunala": "https://www.racunala.hr/cjenik/17235438781%2CINTERNET_TRGOVINA%2CUlica_A._Harambasica_14_10431_Strmec_S._Nedelja%2C0001%2CROBA%2C93%2C20261223_0730.csv",
+          "centar": "https://www.centar-tehnike.hr/upload_data/digital_pricelists/public/web1/340dc5d2db5e394f32d743da42bbe4efdd3e8e18e031243c6b06bb9b779354f1/proizvodi-web-webshop-web1-130-20261223T012204.csv"
+        },
+        "limits": {
+          "max_bytes": 25165824,
+          "max_seconds": 60,
+          "min_gap_seconds": 2.1,
+          "no_redirects": true,
+          "no_retries": true
+        }
+      },
+      "csv_receipts": [
+        {
+          "source": "racunala",
+          "url": "https://www.racunala.hr/cjenik/17235438781%2CINTERNET_TRGOVINA%2CUlica_A._Harambasica_14_10431_Strmec_S._Nedelja%2C0001%2CROBA%2C93%2C20261223_0730.csv",
+          "start": "2026-12-28T02:16:32.420049+00:00",
+          "end": "2026-12-28T02:16:37.793580+00:00",
+          "returncode": 0,
+          "receipt": "200 6889641 5.364567",
+          "error": "",
+          "sha256": "ea0ec1db2d90b556f735148fd0818ee1240804b24ab1be789a4f8218748603f9"
+        },
+        {
+          "source": "centar",
+          "url": "https://www.centar-tehnike.hr/upload_data/digital_pricelists/public/web1/340dc5d2db5e394f32d743da42bbe4efdd3e8e18e031243c6b06bb9b779354f1/proizvodi-web-webshop-web1-130-20261223T012204.csv",
+          "start": "2026-12-28T02:16:39.950942+00:00",
+          "end": "2026-12-28T02:16:43.737131+00:00",
+          "returncode": 0,
+          "receipt": "200 1770487 3.774697",
+          "error": "",
+          "sha256": "4ecaf897791d554d3224ff8aea4619b8189a42f79c66eabbeac157904bba9668"
+        }
+      ]
+    }
+  ],
+  "csv_receipts": [
+    {
+      "source": "bukal",
+      "url": "https://bukal.hr/wp-content/uploads/sidrena-cijena/cjenik/webshop_nikole-pavica-4-40000-cakovec_1_1_20261223_0600.csv",
+      "start": "2026-12-28T02:05:45.124062+00:00",
+      "end": "2026-12-28T02:05:48.841561+00:00",
+      "returncode": 0,
+      "receipt": "200 1307604 3.705891",
+      "error": "",
+      "sha256": "f572685410c5cda6a95bacf7c8b530605d0789a9c486dbc6bd8da3dad64b4e92"
+    },
+    {
+      "source": "futura",
+      "url": "https://servis.futura-it.hr/cjenik/70113857391_ZA_SVA_PRODAJNA_MJESTA_ROBA_000042_20261223_0631.csv",
+      "start": "2026-12-28T02:05:50.947137+00:00",
+      "end": "2026-12-28T02:05:54.441552+00:00",
+      "returncode": 0,
+      "receipt": "200 2261349 3.484399",
+      "error": "",
+      "sha256": "a5a3e5c9a7767d269a590fe4fd5b6d3e9a6e220eb381d96c5bf52033dc60a536"
+    },
+    {
+      "source": "komkom",
+      "url": "https://komkom.hr/cjenik/WEBSHOP_komkom-hr_WEB01_1_20261223_0700.csv",
+      "start": "2026-12-28T02:05:56.547710+00:00",
+      "end": "2026-12-28T02:05:59.693095+00:00",
+      "returncode": 0,
+      "receipt": "200 3787722 3.133454",
+      "error": "",
+      "sha256": "0d8a5b30cb79ee96170a2a086337b17ab4ec8716e34e4fc7725c6ecb7b6da6ed"
+    },
+    {
+      "source": "cyber",
+      "url": "https://cybershop.hr/index.php?route=extension/module/digital_pricelist/archive&file=cjenik_internetska-prodavaonica_https-cybershop-hr_web-01_pohrana-000038_20261223_073005.csv",
+      "start": "2026-12-28T02:06:01.803277+00:00",
+      "end": "2026-12-28T02:06:04.770923+00:00",
+      "returncode": 0,
+      "receipt": "200 1367222 2.954582",
+      "error": "",
+      "sha256": "71d7388030ab9a56046578ac5fcfda85812e8a87fd59c7798f75ae3388cee5df"
+    },
+    {
+      "source": "fibar",
+      "url": "https://fibar-informatika.hr/wp-content/uploads/cjenici/cjenik-2026-12-23.csv",
+      "start": "2026-12-28T02:06:06.873521+00:00",
+      "end": "2026-12-28T02:06:10.465438+00:00",
+      "returncode": 0,
+      "receipt": "200 4505253 3.575550",
+      "error": "",
+      "sha256": "f8da573448303012d00a558005f81a58f3103fbea9b5f0c62393bb021a762a50"
+    },
+    {
+      "source": "mp",
+      "url": "https://www.mp-elektronika.hr/index.php?route=information/objave_cjenika/download&file=MP-ELEKTRONIKA+SHOP+d.o.o._31869306709_ZA_SVA_PRODAJNA_MJESTA_cjenik_robe_37_20261223_0200&type=csv",
+      "start": "2026-12-28T02:06:12.578420+00:00",
+      "end": "2026-12-28T02:06:15.447446+00:00",
+      "returncode": 0,
+      "receipt": "200 256895 2.858650",
+      "error": "",
+      "sha256": "2334eef2dec7ca8fb03c4b6d84e587621800591dc38653e0ea85e5067878e99b"
+    },
+    {
+      "source": "adm",
+      "url": "https://www.adm.hr/cjenik/INTERNET_TRGOVINA%2CPrilaz_V._Brajkovica_4_10020_Zagreb%2C0001%2C38%2C23.12.2026%2C07-40.csv",
+      "start": "2026-12-28T02:15:19.300815+00:00",
+      "end": "2026-12-28T02:15:22.812521+00:00",
+      "returncode": 0,
+      "receipt": "200 1102344 3.502508",
+      "error": "",
+      "sha256": "f7783b8d20e8d26d30e19e0a96448116d5607d9d66447162948b57cd2cea4ced"
+    },
+    {
+      "source": "racunala",
+      "url": "https://www.racunala.hr/cjenik/17235438781%2CINTERNET_TRGOVINA%2CUlica_A._Harambasica_14_10431_Strmec_S._Nedelja%2C0001%2CROBA%2C93%2C20261223_0730.csv",
+      "start": "2026-12-28T02:16:32.420049+00:00",
+      "end": "2026-12-28T02:16:37.793580+00:00",
+      "returncode": 0,
+      "receipt": "200 6889641 5.364567",
+      "error": "",
+      "sha256": "ea0ec1db2d90b556f735148fd0818ee1240804b24ab1be789a4f8218748603f9"
+    },
+    {
+      "source": "centar",
+      "url": "https://www.centar-tehnike.hr/upload_data/digital_pricelists/public/web1/340dc5d2db5e394f32d743da42bbe4efdd3e8e18e031243c6b06bb9b779354f1/proizvodi-web-webshop-web1-130-20261223T012204.csv",
+      "start": "2026-12-28T02:16:39.950942+00:00",
+      "end": "2026-12-28T02:16:43.737131+00:00",
+      "returncode": 0,
+      "receipt": "200 1770487 3.774697",
+      "error": "",
+      "sha256": "4ecaf897791d554d3224ff8aea4619b8189a42f79c66eabbeac157904bba9668"
+    }
+  ],
+  "direct_stock_source_subset": [
+    "adm",
+    "bukal",
+    "centar"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "all_source_labels": {
+    "available_label_2_plus": 1446,
+    "available_label_3_plus": 10,
+    "available_label_4_plus": 0,
+    "brand_corroborated_2_plus": 3888,
+    "brand_corroborated_3_plus": 312,
+    "brand_corroborated_4_plus": 11,
+    "exact_title_2_plus": 2748,
+    "exact_title_3_plus": 203,
+    "exact_title_4_plus": 0,
+    "nonconflicting_stock_label_2_plus": 1194,
+    "nonconflicting_stock_label_3_plus": 0,
+    "nonconflicting_stock_label_4_plus": 0,
+    "posted_2_plus": 5953,
+    "posted_3_plus": 979,
+    "posted_4_plus": 61
+  },
+  "all_source_labels_upper_median_eur_bands": {
+    "100_to_under_500": 274,
+    "25_to_under_100": 349,
+    "500_or_more": 73,
+    "under_25": 283
+  },
+  "date": "2026-12-23",
+  "excluding_unattributed_marketplace": {
+    "available_label_2_plus": 16,
+    "available_label_3_plus": 0,
+    "available_label_4_plus": 0,
+    "brand_corroborated_2_plus": 1410,
+    "brand_corroborated_3_plus": 14,
+    "brand_corroborated_4_plus": 0,
+    "exact_title_2_plus": 1097,
+    "exact_title_3_plus": 0,
+    "exact_title_4_plus": 0,
+    "nonconflicting_stock_label_2_plus": 0,
+    "nonconflicting_stock_label_3_plus": 0,
+    "nonconflicting_stock_label_4_plus": 0,
+    "posted_2_plus": 3438,
+    "posted_3_plus": 87,
+    "posted_4_plus": 0
+  },
+  "excluding_unattributed_marketplace_upper_median_eur_bands": {
+    "100_to_under_500": 34,
+    "25_to_under_100": 33,
+    "500_or_more": 4,
+    "under_25": 16
+  },
+  "per_source": {
+    "bukal": {
+      "availability_field_values": {
+        "dostupno": 2854,
+        "nedostupno": 788
+      },
+      "counts": {
+        "available_label": 2854,
+        "candidate_gtins": 2854,
+        "explicit_unavailable": 788,
+        "no_unambiguous_valid_gtin": 1434,
+        "parsed_records": 5267,
+        "promotional_or_ambiguous": 191,
+        "valid_gtin_records": 3833
+      }
+    },
+    "cyber": {
+      "availability_field_values": {
+        "dostupno": 2720,
+        "nedostupno": 597
+      },
+      "counts": {
+        "available_label": 2720,
+        "available_label_but_on_request": 2720,
+        "candidate_gtins": 2720,
+        "duplicate_gtin_keys": 50,
+        "duplicate_gtin_rows": 101,
+        "explicit_unavailable": 597,
+        "missing_title_or_local_id": 3,
+        "no_unambiguous_valid_gtin": 1087,
+        "parsed_records": 4508,
+        "valid_gtin_records": 3421
+      }
+    },
+    "fibar": {
+      "availability_field_values": {
+        "unknown": 15651
+      },
+      "counts": {
+        "availability_unknown": 15651,
+        "candidate_gtins": 15651,
+        "duplicate_gtin_keys": 43,
+        "duplicate_gtin_rows": 86,
+        "no_unambiguous_valid_gtin": 16424,
+        "parsed_records": 33742,
+        "promotional_or_ambiguous": 1581,
+        "valid_gtin_records": 17318
+      }
+    },
+    "futura": {
+      "availability_field_values": {
+        "unknown": 2679
+      },
+      "counts": {
+        "availability_unknown": 2679,
+        "candidate_gtins": 2679,
+        "duplicate_gtin_keys": 33,
+        "duplicate_gtin_rows": 67,
+        "no_unambiguous_valid_gtin": 13622,
+        "parsed_records": 16368,
+        "valid_gtin_records": 2746
+      }
+    },
+    "komkom": {
+      "availability_field_values": {
+        "dostupno": 9099,
+        "nedostupno": 4402
+      },
+      "counts": {
+        "available_label": 9099,
+        "candidate_gtins": 9099,
+        "explicit_unavailable": 4402,
+        "no_unambiguous_valid_gtin": 3355,
+        "parsed_records": 17698,
+        "promotional_or_ambiguous": 842,
+        "valid_gtin_records": 14343
+      }
+    },
+    "mp": {
+      "availability_field_values": {},
+      "counts": {
+        "candidate_gtins": 0,
+        "no_unambiguous_valid_gtin": 2651,
+        "parsed_records": 2651
+      }
+    }
+  },
+  "stage": "development_only_online_posted_price_screen"
+}

@@ -1,0 +1,124 @@
+{
+  "all_source_labels": {
+    "available_label_2_plus": 0,
+    "available_label_3_plus": 0,
+    "available_label_4_plus": 0,
+    "brand_corroborated_2_plus": 39,
+    "brand_corroborated_3_plus": 0,
+    "brand_corroborated_4_plus": 0,
+    "exact_title_2_plus": 0,
+    "exact_title_3_plus": 0,
+    "exact_title_4_plus": 0,
+    "nonconflicting_stock_label_2_plus": 0,
+    "nonconflicting_stock_label_3_plus": 0,
+    "nonconflicting_stock_label_4_plus": 0,
+    "posted_2_plus": 47,
+    "posted_3_plus": 0,
+    "posted_4_plus": 0
+  },
+  "all_source_labels_upper_median_eur_bands": {},
+  "date": "2026-12-28",
+  "excluding_unattributed_marketplace": {
+    "available_label_2_plus": 0,
+    "available_label_3_plus": 0,
+    "available_label_4_plus": 0,
+    "brand_corroborated_2_plus": 39,
+    "brand_corroborated_3_plus": 0,
+    "brand_corroborated_4_plus": 0,
+    "exact_title_2_plus": 0,
+    "exact_title_3_plus": 0,
+    "exact_title_4_plus": 0,
+    "nonconflicting_stock_label_2_plus": 0,
+    "nonconflicting_stock_label_3_plus": 0,
+    "nonconflicting_stock_label_4_plus": 0,
+    "posted_2_plus": 47,
+    "posted_3_plus": 0,
+    "posted_4_plus": 0
+  },
+  "excluding_unattributed_marketplace_upper_median_eur_bands": {},
+  "nonadmitting_chipoteka_secondary_field_diagnostic": {
+    "all_source_labels": {
+      "available_label_2_plus": 0,
+      "available_label_3_plus": 0,
+      "available_label_4_plus": 0,
+      "brand_corroborated_2_plus": 709,
+      "brand_corroborated_3_plus": 0,
+      "brand_corroborated_4_plus": 0,
+      "exact_title_2_plus": 0,
+      "exact_title_3_plus": 0,
+      "exact_title_4_plus": 0,
+      "nonconflicting_stock_label_2_plus": 0,
+      "nonconflicting_stock_label_3_plus": 0,
+      "nonconflicting_stock_label_4_plus": 0,
+      "posted_2_plus": 798,
+      "posted_3_plus": 0,
+      "posted_4_plus": 0
+    },
+    "counts": {
+      "availability_unknown": 7141,
+      "candidate_gtins": 7141,
+      "duplicate_gtin_keys": 7,
+      "duplicate_gtin_rows": 14,
+      "model_like_secondary_candidates_before_other_filters": 7358,
+      "no_unambiguous_valid_gtin": 1831,
+      "parsed_records": 9515,
+      "promotional_or_ambiguous": 529,
+      "valid_gtin_records": 7684
+    },
+    "warning": "Candidate retrieval only; model-like secondary field is not proof of GTIN identity."
+  },
+  "per_source": {
+    "chipoteka": {
+      "availability_field_values": {
+        "unknown": 298
+      },
+      "counts": {
+        "availability_unknown": 298,
+        "candidate_gtins": 298,
+        "no_unambiguous_valid_gtin": 9189,
+        "parsed_records": 9515,
+        "promotional_or_ambiguous": 28,
+        "valid_gtin_records": 326
+      }
+    },
+    "elipso": {
+      "availability_field_values": {
+        "unknown": 10727
+      },
+      "counts": {
+        "availability_unknown": 10727,
+        "candidate_gtins": 10727,
+        "duplicate_gtin_keys": 9,
+        "duplicate_gtin_rows": 18,
+        "no_unambiguous_valid_gtin": 187,
+        "parsed_records": 10933,
+        "promotional_or_ambiguous": 1,
+        "valid_gtin_records": 10746
+      }
+    },
+    "printmedia": {
+      "availability_field_values": {},
+      "counts": {
+        "candidate_gtins": 0,
+        "no_unambiguous_valid_gtin": 8,
+        "parsed_records": 8
+      }
+    },
+    "zentro": {
+      "availability_field_values": {
+        "dostupno": 487,
+        "nije dostupno": 9
+      },
+      "counts": {
+        "available_label": 487,
+        "candidate_gtins": 487,
+        "explicit_unavailable": 9,
+        "no_unambiguous_valid_gtin": 53,
+        "parsed_records": 559,
+        "promotional_or_ambiguous": 10,
+        "valid_gtin_records": 506
+      }
+    }
+  },
+  "stage": "development_only_online_posted_price_screen"
+}

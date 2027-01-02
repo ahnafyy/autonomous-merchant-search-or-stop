@@ -1,0 +1,86 @@
+{
+  "started": "2026-12-24T02:07:02.141324+00:00",
+  "purpose": "identity_signal_feasibility_only",
+  "plan": {
+    "id": "books-05",
+    "purpose": "identity_signal_feasibility_only",
+    "domains": [
+      "ergodebooks.com",
+      "massivebookshop.com",
+      "pastforward.org",
+      "whiterainbookhouse.com"
+    ],
+    "editions": [
+      {
+        "isbn": "9780140280197",
+        "title": "The 48 Laws of Power",
+        "format": "paperback",
+        "author": "Robert Greene",
+        "publisher": "https://www.penguinrandomhouse.com/books/330912/the-48-laws-of-power-by-robert-greene/9780140280197/"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "domain": "ergodebooks.com",
+      "isbn": "9780140280197",
+      "status": "ok",
+      "observed_at": "2026-12-24T02:07:04.791665+00:00",
+      "search_request_ms": 396.64,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 0,
+      "candidates": 0
+    },
+    {
+      "domain": "massivebookshop.com",
+      "isbn": "9780140280197",
+      "status": "ok",
+      "observed_at": "2026-12-24T02:07:07.313505+00:00",
+      "search_request_ms": 322.41,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "pastforward.org",
+      "isbn": "9780140280197",
+      "status": "ok",
+      "observed_at": "2026-12-24T02:07:09.802534+00:00",
+      "search_request_ms": 285.18,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    },
+    {
+      "domain": "whiterainbookhouse.com",
+      "isbn": "9780140280197",
+      "status": "ok",
+      "observed_at": "2026-12-24T02:07:12.291870+00:00",
+      "search_request_ms": 287.08,
+      "products": 1,
+      "variants": 1,
+      "priced_usd": 1,
+      "explicit_codes": 0,
+      "sku_checksum_hints": 1,
+      "candidates": 1
+    }
+  ],
+  "refusals": [],
+  "billing_usd": null,
+  "candidates_by_isbn": {
+    "9780140280197": 3
+  },
+  "variants": 4,
+  "finished": "2026-12-24T02:07:12.292642+00:00",
+  "identities_sha256": "a026aaa11e3f891e72e64164e25c2e75f40650ee3d0b8dc565d3034cdb57c42a",
+  "quotes_sha256": "b819240aaffcc16bc08c4a3f9aeb364216ea12c3f4962df4f6543f5f7c5e72e1"
+}

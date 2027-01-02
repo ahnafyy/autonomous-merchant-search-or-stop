@@ -1,70 +1,81 @@
-\section{Is Another Search Worth It?}
+\section{Historical Replay and Exploratory Controls}
 \label{sec:results}
 
-Tables~\ref{tab:pandora-study} and~\ref{tab:ucp-pandora-study} report separately
-calibrated held-out comparisons across the declared inspection-cost sensitivity grid.
-Difference is adaptive policy minus costed search-all, so
-negative values favor the adaptive policy. The Shopify interval is product-clustered;
-the UCP interval is SKU-clustered, so repeated daily decks never become independent
-evidence.
+All results in this section describe the original, unverified groupings.
+The sign of a replay difference has no direct interpretation as a saving
+on a purchase of the same item.
 
-\begin{table}[htbp]
-  \centering
-  \small
-  \input{generated/pandora_study}
-  \caption{Held-out costly-search study on a frozen Shopify seller-deck snapshot.
-  Each row has four independent held-out product decks. Search-all opens every
-  available card and pays every declared inspection cost. Lower total acquisition
-  cost is better.}
-  \label{tab:pandora-study}
-\end{table}
-
-\begin{table}[htbp]
-  \centering
-  \small
-  \input{generated/ucp_pandora_study}
-  \caption{Held-out costly-search replay on the quality-included September UCP daily
-  panel. Each SKU and all of its dates are assigned together to calibration or
-  evaluation. Search-all opens every available card and pays every declared inspection
-  cost. Merchant domains are observed catalog cards, not verified checkout offers.
-  Lower total acquisition cost is better.}
-  \label{tab:ucp-pandora-study}
-\end{table}
-
-The UCP daily panel has a held-out interval favoring adaptive stopping in every
-registered real-dollar scenario when resampled by SKU. The smaller Shopify replay
-favors adaptive stopping in its long-horizon scenario, while its two lower-cost
-intervals remain inconclusive. The measured answer is therefore that adaptive stopping
-can earn its cost by avoiding unproductive remaining inspections, relative to always
-searching every available seller.
+\paragraph{Limiting search.}
+Table~\ref{tab:ucp-pandora-study} compares adaptive stopping with exhaustive
+search on a common ordering of sellers. All three paired intervals for
+normalized loss lie below zero. A difference is expressed in units of the
+deck median price. It is neither a dollar amount nor a percentage change
+relative to exhaustive search.
 % Claim UCP-PANDORA-REPLAY-001.
-% Claim PANDORA-ADVANTAGE-001.
-
-Cost sensitivity identifies the expected boundary. Table~\ref{tab:ucp-cost-sensitivity}
-holds the dated catalog-expansion provider-rate workload fixed and multiplies its
-complete per-inspection cost. At zero through one-tenth of the workload, adaptive and
-search-all have three distinct regions. At zero cost, search-all reliably has lower
-total cost, as free recall makes opening every feasible card weakly optimal. At
-one-hundredth and one-tenth of the workload, the interval crosses zero. At the current
-workload and ten times it,
-adaptive stopping reliably lowers total cost because it can stop before paying for
-low-value remaining inspections.
 
 \begin{table}[htbp]
-  \centering
-  \small
-  \input{generated/ucp_cost_sensitivity}
-  \caption{Held-out UCP recall-aware cost sensitivity. Multiples scale the complete
-  declared catalog-expansion workload, whose current $1\times$ cost is generated from
-  the dated provider rate card. Difference is adaptive minus costed search-all;
-  lower is better.}
-  \label{tab:ucp-cost-sensitivity}
+\centering
+\resizebox{\linewidth}{!}{\input{generated/ucp_pandora_study}}
+\caption{UCP replay. Differences are adaptive minus exhaustive normalized
+loss. Each SKU contributes once after averaging dates and seller orders.}
+\label{tab:ucp-pandora-study}
 \end{table}
 
+\paragraph{Is adaptation necessary?}
+Calibration chose a two-seller cap in every workload. Its normalized point
+estimate is lower than the adaptive estimate in all three, but each paired
+interval spans zero (Table~\ref{tab:controls}). These results establish
+neither superiority nor equivalence. A fixed cap can save inspection fees
+without using price history, so the exhaustive comparison alone cannot
+identify the value of reacting to prices.
+
+\paragraph{Changing the objective.}
+At the catalog-expansion cost, adaptive search opens fewer cards and lowers
+normalized loss, yet has a higher mean dollar cost than exhaustive search.
+Scaling by the deck median changes the weight on each dollar. The dollar
+comparison scores the same fitted policies without retuning them. It does
+not establish how a policy trained directly for dollar savings would perform.
+Against the two-seller cap, the exploratory dollar intervals favor adaptive
+search at the lowest workload and fixed search at the highest. The middle
+interval includes zero.
+% Claim UCP-DEPTH-CONTROL-001.
+
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{generated/controls}}
+\caption{Exploratory UCP controls. Opens is mean inspections. USD includes
+modeled fees. Each difference subtracts the row policy from adaptive search.
+Negative values favor adaptive search. The threshold is relative to the first
+quote. The oracle uses hindsight.}
+\label{tab:controls}
+\end{table}
+
+\paragraph{Cost sensitivity.}
+Holding the workload composition fixed and scaling its price changes the
+ranking (Table~\ref{tab:ucp-cost-sensitivity}). Exhaustive search wins at zero
+cost. At the two smallest positive multipliers the intervals include zero.
+At the reference cost and ten times that cost, adaptive search has lower
+normalized loss. These discrete tests do not locate an exact crossover.
 % Claim UCP-MARKET-RATE-SENSITIVITY-001.
 
-This result exercises calibration-only fitting and clustered evaluation on collected
-seller offers and catalog cards. It demonstrates the operational mechanism directly:
-continue when a further reveal is worth its price, and stop otherwise. A later study
-can broaden the sample and measure deployment-specific costs, but that is extension,
-not a prerequisite for reporting this one.
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{generated/ucp_cost_sensitivity}}
+\caption{UCP sensitivity to the inspection fee. Differences are normalized
+as in Table~\ref{tab:ucp-pandora-study}. Independent bootstrap seeds can
+give slightly different interval endpoints for the same reference estimate.}
+\label{tab:ucp-cost-sensitivity}
+\end{table}
+
+\paragraph{Exploratory Shopify replay.}
+Only the highest-cost interval excludes zero in favor of adaptive stopping.
+The small sample and revised matching rule limit generalization.
+% Claim PANDORA-ADVANTAGE-001.
+
+\begin{table}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{generated/pandora_study}}
+\caption{Shopify snapshot. The product count refers to held-out title clusters.
+Differences are adaptive minus exhaustive normalized loss.}
+\label{tab:pandora-study}
+\end{table}
