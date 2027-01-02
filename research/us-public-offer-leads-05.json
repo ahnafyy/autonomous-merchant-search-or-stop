@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "collection_date": "2027-01-01",
+  "role": "development_only_source_feasibility",
+  "claim_status": "not_confirmatory",
+  "retrieval_batch": "bounded-public-pages-2027-01-01-dji-mavic4-battery",
+  "product": {
+    "brand": "DJI",
+    "model": "CP.MA.00000845.01",
+    "title": "Mavic 4 Pro Intelligent Flight Battery",
+    "upc": "190021135352",
+    "pack": "single battery where page exposes in-box quantity",
+    "condition": "not consistently observable"
+  },
+  "offers": [
+    {
+      "seller_domain": "bhphotovideo.com",
+      "seller_role": "retailer_authorized_dealer",
+      "price_usd": 178.99,
+      "availability": "in_stock",
+      "delivery_evidence": "page displayed delivery to Des Moines, IA",
+      "identity_evidence": "MFR CP.MA.00000845.01 and UPC 190021135352; 6654mAh/95Wh; one battery in items included",
+      "url": "https://www.bhphotovideo.com/c/product/1886935-REG/dji_cp_ma_00000845_01_intelligent_flight_battery_for.html/overview"
+    },
+    {
+      "seller_domain": "abt.com",
+      "seller_role": "retailer",
+      "price_usd": 199,
+      "availability": "add_to_cart_observed",
+      "delivery_evidence": "page displayed shipping to San Jose, CA with estimated Jan 8",
+      "identity_evidence": "model CP.MA.00000845.01, UPC 190021135352, one battery in box, 6654mAh",
+      "url": "https://www.abt.com/DJI-Mavic-4-Pro-Intelligent-Flight-Battery-CP.MA.00000845.01/p/244378.html"
+    },
+    {
+      "seller_domain": "adorama.com",
+      "seller_role": "retailer",
+      "price_usd": null,
+      "availability": "not_observable_in_open_page",
+      "identity_evidence": "MFR CP.MA.00000845.01; 95Wh Mavic 4 Pro battery",
+      "freshness_evidence": "page opened in this batch; visible reviews mention prior backorder but no current stock field",
+      "url": "https://www.adorama.com/dji-mavic-4-pro-intelligent-flight-battery/p/djimavic4ifb?emailprice=t"
+    },
+    {
+      "seller_domain": "volatusdrones.com",
+      "seller_role": "retailer",
+      "price_usd": 259,
+      "availability": "contact_to_purchase",
+      "identity_evidence": "SKU CP.MA.00000845.01; 6654mAh/95Wh; one battery in box",
+      "url": "https://volatusdrones.com/products/dji-mavic-4-pro-intelligent-flight-battery"
+    },
+    {
+      "seller_domain": "dronenerds.com",
+      "seller_role": "retailer_authorized_dealer",
+      "price_usd": 265,
+      "availability": "reserve_2_to_4_weeks",
+      "delivery_evidence": "page advertises USA shipping",
+      "identity_evidence": "SKU CP.MA.00000845.01, UPC 190021135352, Mavic 4 Pro compatibility, one battery",
+      "url": "https://www.dronenerds.com/collections/dji-mavic-4/products/dji-mavic-4-pro-intelligent-flight-battery"
+    },
+    {
+      "seller_domain": "lambda-tek.com",
+      "seller_role": "retailer",
+      "price_usd": 208.64,
+      "price_basis": "inc_vat; page also shows 173.87 before VAT",
+      "availability": "stock_field_uncertain",
+      "delivery_evidence": "URL is a US-region listing; destination delivery not verified",
+      "identity_evidence": "Mfr CP.MA.00000845.01; page lists DJI Mavic 4 Pro battery",
+      "url": "https://www.lambda-tek.com/shop/?catid=4031&condition=&itemsperpage=50&keywords=&level3_uid=&maxprice=&mfr_uid=&minprice=&ordering=price&orientation=down&region=US&searchString=&show="
+    }
+  ],
+  "source_evidence": {
+    "manufacturer_reference": "Retailer pages consistently identify DJI Mavic 4 Pro battery MFR CP.MA.00000845.01; no separate manufacturer product page was used in this bounded pass.",
+    "opened_pages": 6,
+    "exact_model_pages": 6,
+    "explicit_positive_stock_or_cart_signals": 3,
+    "explicit_us_delivery_signals": 3,
+    "price_observations": 4
+  },
+  "screen_result": {
+    "exact_variant_matches": 6,
+    "third_party_retailer_pages": 6,
+    "explicit_positive_stock_or_cart_signals": 3,
+    "independent_corporate_ownership_verified": false,
+    "same_snapshot_observation": false,
+    "us_destination_stock_verified": false,
+    "admitted_to_policy_scoring": false,
+    "prospective_frame_admitted": false,
+    "loss_reasons": [
+      "no shared observation timestamp across retailer pages",
+      "corporate independence and common upstream supply were not independently adjudicated",
+      "Adorama exposed identity but not current price or stock in opened content",
+      "Volatus requires contact to purchase and did not expose stock",
+      "DroneNerds showed a 2-4 week reserve window rather than immediate stock",
+      "LambdaTek uses a VAT-inclusive price basis and did not verify US destination delivery",
+      "condition and unit basis are not uniformly structured"
+    ]
+  }
+}
