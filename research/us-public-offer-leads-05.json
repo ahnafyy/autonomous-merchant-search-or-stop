@@ -74,7 +74,7 @@
     "exact_model_pages": 6,
     "explicit_positive_stock_or_cart_signals": 3,
     "explicit_us_delivery_signals": 3,
-    "price_observations": 4
+    "price_observations": 5
   },
   "screen_result": {
     "exact_variant_matches": 6,
