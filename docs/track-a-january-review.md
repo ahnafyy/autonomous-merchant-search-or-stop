@@ -96,3 +96,140 @@ selection. No new products or prospectively scored observations were added.
 See [referee assessment](track-a-referee-review.md) and the aggregate
 [forecast audit](../research/live-forecast-audit.json). The critical path
 remains independent fresh US data and durable anonymous access.
+
+## January 1 · author-review gate and planning for the live decision
+
+The five retained US public-page lead files record 24 offer-page entries,
+22 with visible price fields and 12 labeled in stock. These are recorded
+entries, not a complete request log or independently verified offers.
+Manufacturer store entries, stale pages, alternate delivery destinations,
+shared contacts, conflicting identifiers, preorder and contact-to-purchase
+signals are not silently counted as eligible seller offers. The earlier
+Crayola check above is separate. None of the five newer lead sets clears the
+same-observation, unit, condition, owner and US-destination gate. Do not
+repeat any of these screens or use their prices to estimate policy effects.
+The 4,925 archive codes are still a distinct exploratory sensitivity.
+
+### What precision can the accessible aggregates support?
+
+The publicly linked `scripts/quote_counts.json` gives the rank patterns
+000, 001, 011 and 012 for 30 historical reference-screened products.
+Six products have a unique minimum (011 or 012). With a uniformly random
+ordering of three labeled sellers, a third quote strictly improves the best
+of the first two precisely when the unique minimum is last. Thus there are
+12 winning orders among 180, but only six unique-low products among 30.
+For a new population of independent complete three-quote products,
+write the unique-low probability as q. The marginal third-quote win
+probability is q/3, rather than the success probability of 180
+independent Bernoulli trials.
+
+At the observed q = 0.20, an illustrative product-level Wilson interval
+scaled by one third is 3.17–12.44%. This is an independence sensitivity
+calculation, not valid inference for the screened historical cohort.
+For a hypothetical 95% normal planning half-width h on the marginal win
+rate, the independent-product count is ceil(z² q(1−q)/(9h²)),
+where z is the 97.5th normal percentile.
+
+| Target win-rate half-width | At development q = 0.20 | Worst-case Bernoulli variance |
+| --- | ---: | ---: |
+| 3 percentage points | 76 | 119 |
+| 2 percentage points | 171 | 267 |
+| 1 percentage point | 683 | 1,068 |
+
+These are illustrative counts of eligible distinct products, not chosen
+sample sizes, power to establish economic superiority, or estimates of
+source eligibility. They exclude calibration products and any design
+effect or missingness inflation. The historical rate is not a population
+estimate. The dollar endpoint requires paired product losses, which
+depend on the size of the rare wins; the aggregate count certificate
+cannot estimate their variance or the variability of refitting. Use
+the separate verified development templates and the existing
+`scripts/plan_reviewed_precision.py` simulator after valid inputs exist;
+the earlier Croatian results must not supply a US variance estimate.
+
+Run `python -I -S scripts/us_live_precision.py` to reproduce the
+illustrative calculations using only the existing rank counts. The
+independent offline check also ran
+`python -I -S scripts/verify_quote_comparison.py` in a clean directory
+with only the pinned checker, its aggregate input, and the expected
+summary. It reproduced all nine comparable fields exactly, including
+the 30 products, 180 calls, both Brier scores and zero revised advantage
+against the tuned cap. No private source rows or services were used.
+This verifies arithmetic conditional on the aggregates, not their
+source authenticity, provenance, or permission to redistribute.
+
+### Draft prospective final-inspection protocol (not frozen)
+
+Keep the original US study and existing multi-seller configuration.
+The following prospective comparison operationalizes the central live
+question without silently substituting a new estimator or market.
+
+* Admit single-unit, new, exact-variant offers for the same defined US
+  delivery destination, price basis and observation window. Record full
+  provenance, observed timestamp, stock and the independently adjudicated
+  corporate owner. Document shared distributors separately. Do not infer
+  geographic eligibility from USD. Require durable, permitted reviewer
+  access before a source is accepted. Exclude every previously examined
+  product, alias, pilot, and developmental item from the evaluation frame.
+* Construct the sampling frame without price outcomes, stratify by category,
+  predeclared price bands (using permitted frame information) and coverage
+  of three versus four or more owners. Choose an exact three-seller subset
+  by a fixed price-blind seeded ordering of canonical owner identifiers
+  if more than three qualify. Keep the full four-plus-seller path for
+  the existing separately reported multi-step comparator. Freeze all
+  eligible product IDs, sample strata, observation slots, owner maps,
+  exclusions, seeds, and the disposition of absent offers. No replacements
+  chosen after seeing prices. Complete the full planned observation
+  window, including at least 30 calendar days as required by the existing
+  prospective lock, before evaluation. Never backdate.
+* Calibrate on earlier, disjoint products. On each complete three-quote
+  episode evaluate the shipped live rule conditional on the first two
+  quotes versus a fixed two/three cap selected once by mean dollar loss
+  on calibration products at the identical fee and retailer order.
+  Keep the original adaptive estimator, calibrated depth, first, two,
+  all, and parallel-all comparisons from the broader prospective plan;
+  the order-invariant alternative and constant held-out forecast are
+  secondary and not replacements for the shipped policy. Freeze
+  minimum support and abstention fallback on calibration only.
+* For a final decision let G be the positive reduction offered by the last
+  seller, c its incremental retrieval cost, and d the decision to inspect.
+  The paired improvement over the fixed cap with inspection decision k is
+  (d−k)(G−c) minus any incremental policy computation costs. Use dollars,
+  equal product weighting, identical seller order, dated quotes and full
+  price availability for replay; keep decisions blind to the last quote.
+  Separately compare end-to-end serial versus parallel acquisition,
+  including the fees of every launched call, only exposed delay, and
+  token/API/application charges without double counting. Use measured
+  telemetry where available and explicitly label assumed cost scenarios.
+* Before scoring, select an economically relevant dollar margin and
+  determine calibration/evaluation sizes prospectively from paired loss
+  variability, calibration refits, eligibility attrition and shared
+  seller/date sensitivity. Freeze the comparison and all cost parameters.
+  Use paired product-cluster resampling with calibration refits, seller
+  and time dependence diagnostics, predeclared group/time splits,
+  forecast calibration and influential-product removal. Report directional
+  improvements, losses, and inconclusive estimates; absence of significance
+  is not equivalence. Report all exclusions and missing slots.
+
+### Author-review versus journal-submission gate
+
+The [current call](https://onlinelibrary.wiley.com/page/journal/15405915/homepage/call-for-papers/agentic-era-decisions)
+and its [Track A Author Guide](https://onlinelibrary.wiley.com/pb-assets/assets/15405915/DSJ_TrackA_AuthorGuide_final-1787068727193.pdf)
+(rechecked January 1 Central time) allow formal models and observational
+or simulation research, but require accessible inputs, an anonymized
+submission channel, a structured Level 1 file, a 300–500 word Artifact
+Note and an open-license deposit commitment upon acceptance. January 15
+is the fast-track deadline; rolling Track A remains available.
+
+On the current pinned parent, push run 53234115539 and PR run 53234119623
+both passed evidence, packages, site and manuscript jobs. The initially
+delayed PR manuscript installation finished; its manuscript artifact is
+18441655348. The January review predecessor checks 52901002858 and
+52901009381 also passed all four jobs. The current Artifact Note has
+498 whitespace-separated words including its heading. The author can
+review the internal package; this does not establish anonymous external
+access, source-level reconstruction, permission to share underlying inputs,
+or fresh empirical validity. A signed deposit commitment and author
+review of the AI and submission disclosures are not yet available.
+The author review deadline remains January 4; do not confuse a successful
+build or a partial offline reconstruction with submission readiness.

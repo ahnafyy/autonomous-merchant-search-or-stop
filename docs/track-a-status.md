@@ -1448,3 +1448,20 @@ Record [the release-safe lead](../research/us-public-offer-leads-04.json) once, 
 A new development screen checked DJI part `CP.MA.00000845.01` and UPC `190021135352` across six public retailer pages. All six exposed the same Mavic 4 Pro battery identity. B&H and Abt exposed immediate purchase/US delivery signals; DroneNerds exposed USA shipping with a 2–4 week reserve window; Volatus required contact to purchase; Adorama exposed identity without current price or stock; and LambdaTek used a VAT-inclusive price basis with US destination delivery unverified.
 
 This is stronger cross-retailer identity coverage, but it still fails the study gate: no shared observation timestamp, independent corporate-owner/upstream adjudication, consistently structured condition/unit fields, or verified destination-specific stock across three independent owners. Record [the release-safe lead](../research/us-public-offer-leads-05.json) once, keep it developmental, and exclude it from policy scoring and the prospective frame. No retries, API calls, paid services or checkout actions were used.
+
+### January 1 · final-inspection precision and review gate
+
+The corrected DJI parent a592700 now has successful push and pull-request
+CI (53234115539 and 53234119623); the delayed manuscript job completed.
+Verified the four-file aggregate checker independently in a clean local
+directory with isolated Python and no private inputs. The [January review
+handoff](track-a-january-review.md) now records the exact three-seller
+rare-win identity, illustrative product-level precision scenarios, the
+source-admission funnel, a draft prospective final-inspection comparison,
+and current Track A requirements. The new executable precision check is
+development-only. It calculates illustrative win-rate precision, not
+dollar-effect power or a study lock. No new catalog queries, prospective
+scores, markets, or changes to runtime defaults. A durable permitted source,
+verified product-level evidence, an economic margin and anonymous input
+access remain required. Do not repeat the five recorded page screens;
+complete the independent claim audit and author-review package by January 4.
